@@ -13,7 +13,7 @@ interface HeroSectionProps {
   brand?: StudioBrandConfig;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({
+export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
   onOpenBrief,
   onOpenShowreel,
   copy = DEFAULT_SITE_COPY,
@@ -237,4 +237,4 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
     </section>
   );
-};
+});

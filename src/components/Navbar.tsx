@@ -18,17 +18,19 @@ const NAV_LINKS = [
   { label: 'Reviews', href: '#reviews' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({
+export const Navbar: React.FC<NavbarProps> = React.memo(({
   isDark,
   onToggleDark,
   onOpenBrief,
   brand = STUDIO_BRAND,
 }) => {
   const [scrolled, setScrolled] = React.useState(false);
+  const scrolledRef = React.useRef(false);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    setScrolled(latest > 48);
+    const next = latest > 48;
+    if (next !== scrolledRef.current) { scrolledRef.current = next; setScrolled(next); }
   });
 
   return (
@@ -109,4 +111,4 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
     </header>
   );
-};
+});

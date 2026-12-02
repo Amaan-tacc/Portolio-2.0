@@ -35,7 +35,7 @@ interface ExpertiseAndProcessProps {
   copy?: SiteCopyConfig;
 }
 
-export const ExpertiseAndProcess: React.FC<ExpertiseAndProcessProps> = ({
+export const ExpertiseAndProcess: React.FC<ExpertiseAndProcessProps> = React.memo(({
   onScopeService,
   services = SERVICE_DISCIPLINES,
   processSteps = PROCESS_STEPS,
@@ -294,4 +294,4 @@ export const ExpertiseAndProcess: React.FC<ExpertiseAndProcessProps> = ({
       </section>
     </div>
   );
-};
+});

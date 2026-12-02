@@ -8,7 +8,7 @@ interface MobileDockProps {
   onOpenBrief: () => void;
 }
 
-export const MobileDock: React.FC<MobileDockProps> = ({
+export const MobileDock: React.FC<MobileDockProps> = React.memo(({
   isDark,
   onToggleDark,
   onOpenBrief,
@@ -68,4 +68,4 @@ export const MobileDock: React.FC<MobileDockProps> = ({
       </motion.button>
     </motion.nav>
   );
-};
+});

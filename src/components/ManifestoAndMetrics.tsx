@@ -65,7 +65,7 @@ const AnimatedCounter: React.FC<{ target: number; suffix: string }> = ({ target,
   );
 };
 
-export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = ({
+export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = React.memo(({
   manifestoText = DEFAULT_SITE_COPY.manifestoText,
   metrics = STUDIO_METRICS,
   sectors = TRUSTED_SECTORS,
@@ -196,4 +196,4 @@ export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = ({
       </div>
     </section>
   );
-};
+});

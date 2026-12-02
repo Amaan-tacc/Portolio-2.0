@@ -10,7 +10,7 @@ interface FooterCTAProps {
   copy?: SiteCopyConfig;
 }
 
-export const FooterCTA: React.FC<FooterCTAProps> = ({
+export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
   onOpenBrief,
   brand = STUDIO_BRAND,
   copy = DEFAULT_SITE_COPY,
@@ -219,4 +219,4 @@ export const FooterCTA: React.FC<FooterCTAProps> = ({
       </div>
     </motion.footer>
   );
-};
+});

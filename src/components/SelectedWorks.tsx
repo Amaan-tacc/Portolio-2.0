@@ -1,8 +1,10 @@
+import { useArchiveMotion } from '../lib/useArchiveMotion';
 import { responsiveImage } from '../lib/responsiveImage';
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import {
   AnimatePresence,
   motion,
+  MotionStyle,
   useInView,
   useReducedMotion,
   useScroll,
@@ -38,7 +40,8 @@ interface StackedProjectCardProps {
   onRequestSimilar: (niche: NicheId) => void;
 }
 
-const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
+const LegacyStackedProjectCard: React.FC<StackedProjectCardProps> = (props) => {
+  const {
   study,
   index,
   total,
@@ -46,11 +49,9 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
   ownSlotRef,
   onSelectCaseStudy,
   onRequestSimilar,
-}) => {
+} = props;
   const isLast = index === total - 1;
   const reducedMotion = useReducedMotion();
-  const layerRef = useRef<HTMLElement>(null);
-  const nearViewport = useInView(layerRef, { margin: "400px 0px" });
 
   // Measure the NEXT card's non-sticky top marker entering from below over this card.
   // Scrolling up immediately lowers overlapProgress and restores full 100% brightness & scale.
@@ -70,12 +71,24 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
   const imageScale = useTransform(overlapProgress, [0, 1], [1.05, 1]);
   const imageY = useTransform(overlapProgress, [0, 1], [-10, 12]);
 
+  return <StackedCardView {...props} articleStyle={{ scale, opacity, y: cardY, filter }} imageStyle={{ y: imageY, scale: imageScale }} />;
+};
+
+interface StackedCardViewProps extends StackedProjectCardProps {
+  articleStyle?: MotionStyle;
+  imageStyle?: MotionStyle;
+  native?: boolean;
+}
+const StackedCardView: React.FC<StackedCardViewProps> = ({ study, index, total, ownSlotRef, onSelectCaseStudy, onRequestSimilar, articleStyle, imageStyle, native = false }) => {
+  const layerRef = useRef<HTMLElement>(null);
+  const nearViewport = useInView(layerRef, { margin: '150px 0px' });
   return (
     <>
       <div
         ref={ownSlotRef}
         className={`h-0 w-full pointer-events-none ${index > 0 ? 'mt-6 sm:mt-14' : ''}`}
         aria-hidden="true"
+        style={native ? { viewTimelineName: `--stack-${index}`, viewTimelineAxis: 'block', height: 1, marginBottom: -1 } as React.CSSProperties : undefined}
       />
 
       <div
@@ -87,8 +100,8 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
       >
         <motion.article
           ref={layerRef}
-          style={{ scale, opacity, y: cardY, filter, willChange: nearViewport ? "transform, filter" : "auto" }}
-          className="group rounded-[22px] md:rounded-[40px] bg-white/92 dark:bg-[#1E1F23]/90 backdrop-blur-2xl border border-black/10 dark:border-white/14 ring-1 ring-inset ring-white/95 dark:ring-white/10 overflow-hidden shadow-[0_22px_55px_-12px_rgba(28,29,30,0.14)] dark:shadow-[0_26px_65px_rgba(0,0,0,0.58)] origin-top will-change-transform hover:border-black/22 dark:hover:border-white/28 transition-colors duration-300"
+          style={{ ...articleStyle, willChange: nearViewport && index < total - 1 ? "transform, filter" : "auto" }}
+          className={`${native && index < total - 1 ? 'native-stack-card ' : ''}group rounded-[22px] md:rounded-[40px] bg-white/92 dark:bg-[#1E1F23]/90 backdrop-blur-2xl border border-black/10 dark:border-white/14 ring-1 ring-inset ring-white/95 dark:ring-white/10 overflow-hidden shadow-[0_22px_55px_-12px_rgba(28,29,30,0.14)] dark:shadow-[0_26px_65px_rgba(0,0,0,0.58)] origin-top will-change-transform hover:border-black/22 dark:hover:border-white/28 transition-colors duration-300`}
         >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -167,12 +180,12 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
                 className="relative w-full h-[185px] sm:h-[290px] lg:h-full rounded-[16px] md:rounded-[28px] bg-[#ECECEF] dark:bg-[#111215] border border-black/10 dark:border-white/12 ring-1 ring-inset ring-white/75 dark:ring-white/10 overflow-hidden cursor-pointer shadow-inner"
               >
                 <motion.img
-                  style={{ y: imageY, scale: imageScale }}
+                  style={imageStyle}
                   src={study.heroImage}
                       {...responsiveImage(study.heroImage, '(min-width: 1024px) 55vw, 95vw')}
                   alt={`${study.title} — ${study.roleTag}`}
                   loading="lazy"
-                  className="w-full h-[112%] -mt-[4%] object-cover will-change-transform transition-transform duration-700 ease-out group-hover:scale-105"
+                  className={`${native ? 'native-stack-image ' : ''}w-full h-[112%] -mt-[4%] object-cover will-change-transform transition-transform duration-700 ease-out group-hover:scale-105`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-white/5 pointer-events-none" />
               </div>
@@ -184,7 +197,13 @@ const StackedProjectCard: React.FC<StackedProjectCardProps> = ({
   );
 };
 
-export const SelectedWorks: React.FC<SelectedWorksProps> = ({
+const NativeStackedProjectCard: React.FC<StackedProjectCardProps> = props => {
+  const timeline = `--stack-${Math.min(props.index + 1, props.total - 1)}`;
+  const style = { animationTimeline: timeline, animationRange: 'cover 36% cover calc(100% - 110px)' } as MotionStyle;
+  return <StackedCardView {...props} native articleStyle={style} imageStyle={style} />;
+};
+
+export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
   activeFilter,
   onFilterChange,
   onSelectCaseStudy,
@@ -193,6 +212,9 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
   reelGallery = REEL_GALLERY,
   copy = DEFAULT_SITE_COPY,
 }) => {
+  const reducedMotion = useReducedMotion();
+  const nativeStack = !reducedMotion && !(import.meta.env.DEV && new URLSearchParams(location.search).has('legacy')) && typeof CSS !== 'undefined' && CSS.supports('animation-timeline', '--stack-0') && CSS.supports('timeline-scope', '--stack-0') && CSS.supports('animation-range', 'cover 36% cover calc(100% - 110px)');
+  const StackedProjectCard = nativeStack ? NativeStackedProjectCard : LegacyStackedProjectCard;
   const reelSectionRef = useRef<HTMLElement>(null);
 
   const filteredStudies = React.useMemo(
@@ -210,9 +232,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
 
   const stripRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const pauseUntil = useRef(0);
-  const hovering = useRef(false);
-  const focused = useRef(false);
+  const archive = useArchiveMotion(stripRef, trackRef, reelGallery);
   const drag = useRef({ active: false, start: 0, left: 0, moved: false });
   const { scrollYProgress: reelScroll } = useScroll({
     target: reelSectionRef,
@@ -221,60 +241,10 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
   const smoothReelScroll = useSpring(reelScroll, { stiffness: 100, damping: 24 });
   const reelShiftX = useTransform(smoothReelScroll, [0, 1], [-100, 100]);
 
-  useEffect(() => {
-    const strip = stripRef.current;
-    const track = trackRef.current;
-    if (!strip || !track) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-    let last = 0;
-    let visible = false;
-    let cycle = 0;
-    let position = strip.scrollLeft;
-    let speed = 1;
-    // Cache dimensions rather than measuring layout on every animation frame.
-    const resize = new ResizeObserver(() => {
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      cycle = (track.scrollWidth + gap) / 2;
-    });
-    resize.observe(track);
-    const tick = (now: number) => {
-      const elapsed = last ? Math.min(now - last, 50) : 0;
-      last = now;
-      // Ease between speeds independently of frame rate; hovering never stops the reel.
-      const targetSpeed = hovering.current ? 0.4 : 1;
-      const previousSpeed = speed;
-      const decay = Math.exp(-elapsed / 280);
-      speed = targetSpeed + (previousSpeed - targetSpeed) * decay;
-      const distanceTime = targetSpeed * elapsed + (previousSpeed - targetSpeed) * 280 * (1 - decay);
-      if (!reduced.matches && !focused.current && !drag.current.active && now > pauseUntil.current && cycle > 0) {
-        position += distanceTime * cycle / 44000;
-        if (position >= cycle) position %= cycle;
-        strip.scrollLeft = position;
-      } else {
-        position = strip.scrollLeft;
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      cancelAnimationFrame(frame);
-      last = 0;
-      position = strip.scrollLeft;
-      if (visible && !document.hidden) frame = requestAnimationFrame(tick);
-    });
-    const onVisibility = () => {
-      cancelAnimationFrame(frame); last = 0;
-      if (visible && !document.hidden) frame = requestAnimationFrame(tick);
-    };
-    observer.observe(strip);
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => { cancelAnimationFrame(frame); resize.disconnect(); observer.disconnect(); document.removeEventListener('visibilitychange', onVisibility); };
-  }, [reelGallery]);
 
   const scrollArchive = (direction: number) => {
     const el = stripRef.current;
-    pauseUntil.current = performance.now() + 1800;
+    archive.pause(1800);
     if (el) el.scrollBy({ left: direction * el.clientWidth * 0.65, behavior: 'smooth' });
   };
 
@@ -287,6 +257,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
     <>
       <section
         id="work"
+        style={nativeStack ? { timelineScope: slotRefs.map((_, index) => `--stack-${index}`).join(', ') } as React.CSSProperties : undefined}
         className="scroll-mt-20 sm:scroll-mt-24 relative overflow-clip py-12 sm:py-22 studio-work-band text-[#1C1D1E] dark:text-white rounded-[26px] md:rounded-[52px] mx-2 sm:mx-4 border border-black/12 dark:border-white/14 ring-1 ring-inset ring-white/90 dark:ring-white/10 transition-colors duration-500"
       >
         <div
@@ -392,15 +363,15 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
           <motion.div style={{ x: reelShiftX }} className="will-change-transform">
         <div ref={stripRef} data-lenis-prevent role="region" aria-label="Project image gallery" tabIndex={0}
           onKeyDown={e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); scrollArchive(e.key === 'ArrowRight' ? 1 : -1); } }}
-          onPointerEnter={e => { if (e.pointerType === 'mouse') hovering.current = true; }}
-          onFocusCapture={e => { focused.current = (e.target as HTMLElement).matches(':focus-visible'); }}
-          onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) focused.current = false; }}
-          onWheel={() => { pauseUntil.current = performance.now() + 1800; }}
-          onPointerDown={e => { pauseUntil.current = performance.now() + 60000; if (e.pointerType !== 'mouse' || e.button !== 0) return; drag.current = {active: true, start: e.clientX, left: e.currentTarget.scrollLeft, moved: false}; }}
+          onPointerEnter={e => { if (e.pointerType === 'mouse') archive.hover(true); }}
+          onFocusCapture={e => { archive.focus((e.target as HTMLElement).matches(':focus-visible')); }}
+          onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) archive.focus(false); }}
+          onWheel={() => { archive.pause(1800); }}
+          onPointerDown={e => { archive.pause(60000); if (e.pointerType !== 'mouse' || e.button !== 0) return; drag.current = {active: true, start: e.clientX, left: e.currentTarget.scrollLeft, moved: false}; }}
           onPointerMove={e => { const d = drag.current; if (!d.active) return; const delta = e.clientX - d.start; if (Math.abs(delta) > 6) { d.moved = true; e.currentTarget.setPointerCapture(e.pointerId); e.currentTarget.scrollLeft = d.left - delta; } }}
-          onPointerUp={e => { pauseUntil.current = performance.now() + 1800; drag.current.active = false; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); }}
-          onPointerCancel={() => { pauseUntil.current = performance.now() + 1800; drag.current.active = false; }}
-          onPointerLeave={() => { hovering.current = false; drag.current.active = false; }}
+          onPointerUp={e => { archive.pause(1800); drag.current.active = false; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); }}
+          onPointerCancel={() => { archive.pause(1800); drag.current.active = false; }}
+          onPointerLeave={() => { archive.hover(false); if (drag.current.active) archive.pause(1800); drag.current.active = false; }}
           onClickCapture={e => { if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); drag.current.moved = false; } }}
           className="archive-scroll overflow-x-auto cursor-grab active:cursor-grabbing select-none">
             <div ref={trackRef} className="flex w-max items-stretch gap-3.5 sm:gap-5">
@@ -441,4 +412,4 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
       </section>
     </>
   );
-};
+});

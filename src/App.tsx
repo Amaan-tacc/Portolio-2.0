@@ -93,16 +93,19 @@ export default function App() {
   useEffect(() => {
     let disposed = false;
     let cleanup = () => {};
-    const timer = window.setTimeout(() => {
+    const load = () => {
       import('./lib/studioCms').then(cms => {
         if (disposed) return;
         const a = cms.subscribeToSiteContent(setSiteContent);
         const b = cms.subscribeToProjects(setProjects);
         cleanup = () => { a(); b(); };
       }).catch(error => console.warn('Using bundled studio content.', error));
-    }, 100);
-    return () => { disposed = true; window.clearTimeout(timer); cleanup(); };
-  }, []);
+    };
+    // Keep SDK parsing out of the initial reveal; live CMS subscriptions are unchanged.
+    const idle = !isAdminRoute && 'requestIdleCallback' in window;
+    const timer = idle ? window.requestIdleCallback(load, { timeout: 2000 }) : window.setTimeout(load, isAdminRoute ? 0 : 500);
+    return () => { disposed = true; if (idle) window.cancelIdleCallback(timer); else window.clearTimeout(timer); cleanup(); };
+  }, [isAdminRoute]);
 
   // CSS effects keep their exact styling/timing; invisible loops need no GPU work.
   useEffect(() => {
@@ -135,12 +138,29 @@ export default function App() {
     });
     lenisRef.current = lenis;
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
+    let rafId = 0, previous = 0, clock = 0;
+    let advancing = false;
+    const wake = () => {
+      if (!rafId && !advancing && !document.hidden && !lenis.isStopped) rafId = window.requestAnimationFrame(raf);
     };
-    rafId = window.requestAnimationFrame(raf);
+    const raf = (time: number) => {
+      rafId = 0;
+      // A logical clock avoids a large time jump on the first frame after idle.
+      clock += previous ? time - previous : 1000 / 60;
+      previous = time;
+      advancing = true;
+      lenis.raf(clock);
+      advancing = false;
+      if (lenis.isScrolling === 'smooth') wake();
+      else previous = 0;
+    };
+    const virtualScrollCleanup = lenis.on('virtual-scroll', wake);
+    const scrollCleanup = lenis.on('scroll', wake);
+    const visibility = () => {
+      if (document.hidden) { cancelAnimationFrame(rafId); rafId = 0; previous = 0; }
+      else wake();
+    };
+    document.addEventListener('visibilitychange', visibility);
 
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
@@ -150,11 +170,13 @@ export default function App() {
       e.preventDefault();
       if (hash === '#' || hash === '#hero-top') {
         lenis.scrollTo(0, { duration: 1.15 });
+        wake();
         return;
       }
       const section = document.querySelector(hash);
       if (section instanceof HTMLElement) {
         lenis.scrollTo(section, { offset: -84, duration: 1.15 });
+        wake();
       }
     };
 
@@ -163,6 +185,8 @@ export default function App() {
     return () => {
       document.removeEventListener('click', handleAnchorClick);
       window.cancelAnimationFrame(rafId);
+      virtualScrollCleanup(); scrollCleanup();
+      document.removeEventListener('visibilitychange', visibility);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -185,10 +209,13 @@ export default function App() {
     restDelta: 0.001,
   });
 
-  const handleOpenBrief = (niche?: NicheId) => {
+  const handleOpenBrief = useCallback((niche?: NicheId) => {
     setPrefilledNiche(niche ?? null);
     setBriefOpen(true);
-  };
+  }, []);
+  const openBrief = useCallback(() => handleOpenBrief(), [handleOpenBrief]);
+  const openReel = useCallback(() => setShowreelOpen(true), []);
+  const toggleTheme = useCallback(() => setIsDark(previous => !previous), []);
 
   const navigateHome = () => {
     if (window.location.hash === '#/admin') {
@@ -205,7 +232,7 @@ export default function App() {
         {isAdminRoute ? (
           <Suspense fallback={<div className="p-8">Loading studio…</div>}><AdminPortal
             isDark={isDark}
-            onToggleDark={() => setIsDark((prev) => !prev)}
+            onToggleDark={toggleTheme}
             siteContent={siteContent}
             projects={projects}
             onNavigateHome={navigateHome}
@@ -231,15 +258,15 @@ export default function App() {
             <div className="relative z-10">
               <Navbar
                 isDark={isDark}
-                onToggleDark={() => setIsDark((prev) => !prev)}
-                onOpenBrief={() => handleOpenBrief()}
+                onToggleDark={toggleTheme}
+                onOpenBrief={openBrief}
                 brand={siteContent.brand}
               />
 
               <main>
                 <HeroSection
-                  onOpenBrief={() => handleOpenBrief()}
-                  onOpenShowreel={() => setShowreelOpen(true)}
+                  onOpenBrief={openBrief}
+                  onOpenShowreel={openReel}
                   onSelectCaseStudy={setSelectedCaseStudy}
                   copy={siteContent.copy}
                   brand={siteContent.brand}
@@ -255,14 +282,14 @@ export default function App() {
                   activeFilter={activeFilter}
                   onFilterChange={setActiveFilter}
                   onSelectCaseStudy={setSelectedCaseStudy}
-                  onRequestSimilar={(niche) => handleOpenBrief(niche)}
+                  onRequestSimilar={handleOpenBrief}
                   projects={projects}
                   reelGallery={siteContent.reelGallery}
                   copy={siteContent.copy}
                 />
 
                 <ExpertiseAndProcess
-                  onScopeService={(niche) => handleOpenBrief(niche)}
+                  onScopeService={handleOpenBrief}
                   services={siteContent.services}
                   processSteps={siteContent.processSteps}
                   testimonials={siteContent.testimonials}
@@ -280,15 +307,15 @@ export default function App() {
 
             <MobileDock
               isDark={isDark}
-              onToggleDark={() => setIsDark((prev) => !prev)}
-              onOpenBrief={() => handleOpenBrief()}
+              onToggleDark={toggleTheme}
+              onOpenBrief={openBrief}
             />
 
             <Suspense fallback={null}>
             {reelMounted && <ShowreelModal
               isOpen={showreelOpen}
               onClose={closeReel}
-              onStartProject={(niche) => handleOpenBrief(niche)}
+              onStartProject={handleOpenBrief}
               brand={siteContent.brand}
               services={siteContent.services}
             />}
@@ -298,7 +325,7 @@ export default function App() {
             {caseMounted && <CaseStudyDrawer
               study={selectedCaseStudy}
               onClose={closeCase}
-              onRequestSimilar={(niche) => handleOpenBrief(niche)}
+              onRequestSimilar={handleOpenBrief}
             />}
 
             </Suspense>
