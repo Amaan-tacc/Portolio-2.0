@@ -1,3 +1,4 @@
+import { buildPortfolio, updateReel } from './portfolioUpdate';
 import {
   CaseStudy,
   NicheTab,
@@ -46,7 +47,7 @@ export const DEFAULT_SITE_COPY: SiteCopyConfig = {
   manifestoText:
     'Clear briefs. Sharp direction. One team from first concept to final files—trusted by clients worldwide.',
   workEyebrow: 'Selected Work',
-  workHeading: 'Recent client projects.',
+  workHeading: 'Selected projects.',
   reelEyebrow: 'Archive',
   reelHeading: 'Selected frames across niches.',
   reelSubtext: 'Click any visual to inspect its project',
@@ -133,7 +134,7 @@ export const TRUSTED_SECTORS: string[] = [
   'Team Direction',
 ];
 
-export const CASE_STUDIES: CaseStudy[] = [
+const ORIGINAL_CASE_STUDIES: CaseStudy[] = [
   {
     id: 'creating-talents',
     indexNumber: '01',
@@ -355,7 +356,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-export const REEL_GALLERY: ReelVisualItem[] = [
+export const CASE_STUDIES: CaseStudy[] = buildPortfolio(ORIGINAL_CASE_STUDIES);
+
+const ORIGINAL_REEL_GALLERY: ReelVisualItem[] = [
   {
     id: 'reel-1',
     title: 'Bluoom Signage',
@@ -413,6 +416,8 @@ export const REEL_GALLERY: ReelVisualItem[] = [
     caseStudyId: 'de-fontein-print',
   },
 ];
+
+export const REEL_GALLERY: ReelVisualItem[] = updateReel(ORIGINAL_REEL_GALLERY);
 
 export const SERVICE_DISCIPLINES: ServiceDiscipline[] = [
   {

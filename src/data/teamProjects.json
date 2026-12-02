@@ -1,0 +1,959 @@
+[
+  {
+    "id": "team-porcelain-study",
+    "indexNumber": "08",
+    "sortOrder": 20,
+    "title": "Porcelain study",
+    "client": "Amaanity team · Selected work",
+    "niche": "game-assets",
+    "nicheLabel": "Game Art & 3D",
+    "roleTag": "3D materials & lighting",
+    "summary": "Blue-and-white porcelain, built around surface detail.",
+    "challenge": "Keep the pattern readable across curved ceramic surfaces.",
+    "solution": "Our team developed the material and lighting, then rendered the set from two views.",
+    "outcomeMetric": "Ceramic set visualization",
+    "outcomeContext": "Created by the Amaanity team. Selected artwork and project development.",
+    "deliverables": [
+      "3D surfacing",
+      "Material detail",
+      "Studio lighting"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f0001.webp",
+    "galleryImages": [
+      "/assets/team/f0001.webp",
+      "/assets/team/f0002.webp"
+    ],
+    "specs": [
+      "3D materials & lighting",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P01"
+    ]
+  },
+  {
+    "id": "team-corner-supermarket",
+    "indexNumber": "09",
+    "sortOrder": 21,
+    "title": "Corner supermarket",
+    "client": "Amaanity team · Selected work",
+    "niche": "game-assets",
+    "nicheLabel": "Game Art & 3D",
+    "roleTag": "3D environment",
+    "summary": "A small storefront with a complete sense of place.",
+    "challenge": "Make a compact building readable from an isometric camera.",
+    "solution": "Our team assembled the storefront, street props and materials into a cohesive scene.",
+    "outcomeMetric": "Isometric environment study",
+    "outcomeContext": "Created by the Amaanity team. Selected artwork and project development.",
+    "deliverables": [
+      "Environment modelling",
+      "Materials",
+      "Scene assembly"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f0047.webp",
+    "galleryImages": [
+      "/assets/team/f0047.webp",
+      "/assets/team/f0048.webp"
+    ],
+    "specs": [
+      "3D environment",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P03"
+    ]
+  },
+  {
+    "id": "team-product-in-focus",
+    "indexNumber": "10",
+    "sortOrder": 22,
+    "title": "Product in focus",
+    "client": "Amaanity team · Selected work",
+    "niche": "game-assets",
+    "nicheLabel": "Game Art & 3D",
+    "roleTag": "3D product visualization",
+    "summary": "Perfume, audio and eyewear through light and materials.",
+    "challenge": "Give different products a clear shape and material identity.",
+    "solution": "Our team used controlled lighting, considered camera angles and contrasting surfaces across four product renders.",
+    "outcomeMetric": "Four product visualizations",
+    "outcomeContext": "Created by the Amaanity team. Selected artwork and project development.",
+    "deliverables": [
+      "Product rendering",
+      "Lighting",
+      "Material development"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f0146.webp",
+    "galleryImages": [
+      "/assets/team/f0146.webp",
+      "/assets/team/f0147.webp",
+      "/assets/team/f0149.webp",
+      "/assets/team/f0148.webp"
+    ],
+    "specs": [
+      "3D product visualization",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P06"
+    ]
+  },
+  {
+    "id": "team-urban-neighbourhood",
+    "indexNumber": "11",
+    "sortOrder": 23,
+    "title": "Urban neighbourhood",
+    "client": "Amaanity team · Selected work",
+    "niche": "game-assets",
+    "nicheLabel": "Game Art & 3D",
+    "roleTag": "3D environment",
+    "summary": "Streets, storefronts and a connected urban scene.",
+    "challenge": "Build a neighbourhood that feels coherent at street and district scale.",
+    "solution": "Our team combined buildings, roads and repeated scene elements into a complete environment.",
+    "outcomeMetric": "Neighbourhood environment",
+    "outcomeContext": "Created by the Amaanity team. Selected artwork and project development.",
+    "deliverables": [
+      "3D modelling",
+      "Scene assembly",
+      "Environment materials"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f0173.webp",
+    "galleryImages": [
+      "/assets/team/f0173.webp",
+      "/assets/team/f0174.webp"
+    ],
+    "specs": [
+      "3D environment",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P07"
+    ]
+  },
+  {
+    "id": "team-made-for-the-road",
+    "indexNumber": "12",
+    "sortOrder": 24,
+    "title": "Made for the road",
+    "client": "Amaanity team · Selected work",
+    "niche": "print-packaging",
+    "nicheLabel": "Print & Large-format",
+    "roleTag": "Apparel graphics",
+    "summary": "Travel and biker illustrations designed to wear.",
+    "challenge": "Give a collection a shared feel without repeating the same graphic.",
+    "solution": "Our team developed distinct travel and biker graphics and explored their placement on apparel.",
+    "outcomeMetric": "Apparel illustration collection",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "T-shirt graphics",
+      "Illustration",
+      "Print placement"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f0202.webp",
+    "galleryImages": [
+      "/assets/team/f0202.webp",
+      "/assets/team/f0203.webp",
+      "/assets/team/f0201.webp"
+    ],
+    "specs": [
+      "Apparel graphics",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P08"
+    ]
+  },
+  {
+    "id": "team-cat-clinic-at-cherry-hill",
+    "indexNumber": "13",
+    "sortOrder": 25,
+    "title": "Cat Clinic at Cherry Hill",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Brand identity",
+    "summary": "A friendly cat mark for a veterinary identity.",
+    "challenge": "Make a clinic identity approachable and recognizable at a glance.",
+    "solution": "Our team paired an expressive cat silhouette with a compact wordmark.",
+    "outcomeMetric": "Clinic logo & applications",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Logo design",
+      "Wordmark",
+      "Brand applications"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/cat-clinic-workwear.webp",
+    "galleryImages": [
+      "/assets/team/cat-clinic-workwear.webp",
+      "/assets/team/f0205.webp",
+      "/assets/team/f0206.webp",
+      "/assets/team/f0204.webp"
+    ],
+    "specs": [
+      "Brand identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P09"
+    ]
+  },
+  {
+    "id": "team-mascotboy",
+    "indexNumber": "14",
+    "sortOrder": 26,
+    "title": "MascotBoy",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Team brand identity",
+    "summary": "One lion character across identity, web and content.",
+    "challenge": "Carry the same character and personality across a brand.",
+    "solution": "Our team developed the mascot, logo lockups and supporting brand graphics.",
+    "outcomeMetric": "Character-led identity",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Mascot design",
+      "Logo lockups",
+      "Web graphics"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/mascotboy-workwear.webp",
+    "galleryImages": [
+      "/assets/team/mascotboy-workwear.webp",
+      "/assets/team/f0221.webp",
+      "/assets/team/f0219.webp",
+      "/assets/team/f0218.webp"
+    ],
+    "specs": [
+      "Team brand identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P11"
+    ]
+  },
+  {
+    "id": "team-onetrip",
+    "indexNumber": "15",
+    "sortOrder": 27,
+    "title": "OneTrip",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Brand identity",
+    "summary": "A compact mark with a clear blue-and-orange signature.",
+    "challenge": "Make the symbol and name work as one recognizable identity.",
+    "solution": "Our team developed the mark, wordmark and coordinated visual applications.",
+    "outcomeMetric": "Identity & applications",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Logo design",
+      "Identity system",
+      "Stationery"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f0355.webp",
+    "galleryImages": [
+      "/assets/team/f0355.webp",
+      "/assets/team/f0356.webp",
+      "/assets/team/f0358.webp"
+    ],
+    "specs": [
+      "Brand identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P13"
+    ]
+  },
+  {
+    "id": "team-saber-pixel",
+    "indexNumber": "16",
+    "sortOrder": 28,
+    "title": "Saber Pixel",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Brand identity",
+    "summary": "A pixel-built symbol with a bold red signature.",
+    "challenge": "Keep an identity recognizable from small icon to wide header.",
+    "solution": "Our team carried the geometric mark through the wordmark, banner and identity applications.",
+    "outcomeMetric": "Logo & digital identity",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Logo design",
+      "Brand icon",
+      "Digital header"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f0366.webp",
+    "galleryImages": [
+      "/assets/team/f0366.webp",
+      "/assets/team/f0367.webp",
+      "/assets/team/f0369.webp",
+      "/assets/team/f0370.webp",
+      "/assets/team/f0371.webp"
+    ],
+    "specs": [
+      "Brand identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P14"
+    ]
+  },
+  {
+    "id": "team-trancio-siciliano",
+    "indexNumber": "17",
+    "sortOrder": 29,
+    "title": "Trancio Siciliano",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Illustrated identity",
+    "summary": "A character-rich badge with a distinctly Sicilian feel.",
+    "challenge": "Bring character and food cues together in one compact mark.",
+    "solution": "Our team combined illustration and lettering into a detailed circular brand badge.",
+    "outcomeMetric": "Illustrated food identity",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Illustrated logo",
+      "Lettering",
+      "Brand applications"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/trancio-takeaway.webp",
+    "galleryImages": [
+      "/assets/team/trancio-takeaway.webp",
+      "/assets/team/f0420.webp",
+      "/assets/team/f0425.webp"
+    ],
+    "specs": [
+      "Illustrated identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P17"
+    ]
+  },
+  {
+    "id": "team-fashion-districts",
+    "indexNumber": "18",
+    "sortOrder": 30,
+    "title": "Fashion Districts",
+    "client": "Amaanity team · Visual development",
+    "niche": "game-assets",
+    "nicheLabel": "Game Art & 3D",
+    "roleTag": "Game concept art",
+    "summary": "Distinct boutiques. Characters with their own style.",
+    "challenge": "Give different fashion settings a consistent visual language.",
+    "solution": "Our team explored boutique environments, dressing spaces and character looks as part of the project development.",
+    "outcomeMetric": "Environments & character concepts",
+    "outcomeContext": "Created by the Amaanity team. Selected artwork and project development.",
+    "deliverables": [
+      "Environment concepts",
+      "Character design",
+      "Visual development"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f0469.webp",
+    "galleryImages": [
+      "/assets/team/f0469.webp",
+      "/assets/team/f0470.webp",
+      "/assets/team/f0471.webp",
+      "/assets/team/f0472.webp",
+      "/assets/team/f0474.webp"
+    ],
+    "specs": [
+      "Game concept art",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P19"
+    ]
+  },
+  {
+    "id": "team-glacier-canyon",
+    "indexNumber": "19",
+    "sortOrder": 31,
+    "title": "Glacier canyon",
+    "client": "Amaanity team · Selected work",
+    "niche": "game-assets",
+    "nicheLabel": "Game Art & 3D",
+    "roleTag": "Environment painting",
+    "summary": "Cold light, deep space and a clear focal point.",
+    "challenge": "Create scale and depth through light, shape and atmosphere.",
+    "solution": "Our team built the landscape around layered forms and a controlled lighting direction.",
+    "outcomeMetric": "Environment concept painting",
+    "outcomeContext": "Created by the Amaanity team. Selected artwork and project development.",
+    "deliverables": [
+      "Environment painting",
+      "Composition",
+      "Color & lighting"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f0547.webp",
+    "galleryImages": [
+      "/assets/team/f0547.webp"
+    ],
+    "specs": [
+      "Environment painting",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P20"
+    ]
+  },
+  {
+    "id": "team-saltanat-of-dust",
+    "indexNumber": "20",
+    "sortOrder": 32,
+    "title": "Saltanat of Dust",
+    "client": "Amaanity team · Thesis / concept project",
+    "niche": "game-assets",
+    "nicheLabel": "Game Art & 3D",
+    "roleTag": "World-building · thesis project",
+    "summary": "A world developed through local research, characters and places.",
+    "challenge": "Turn architectural and cultural research into a consistent fictional world.",
+    "solution": "Our team developed characters, environments, props, vehicles and an art book, connecting sketches to finished 2D and 3D work.",
+    "outcomeMetric": "World-building & visual development",
+    "outcomeContext": "Created by the Amaanity team. Thesis project; presented as visual development.",
+    "deliverables": [
+      "Character turnarounds",
+      "Environment concepts",
+      "Props & vehicles",
+      "Art-book layout"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f0659.webp",
+    "galleryImages": [
+      "/assets/team/f0659.webp",
+      "/assets/team/f0665.webp",
+      "/assets/team/f0662.webp",
+      "/assets/team/f0671.webp",
+      "/assets/team/f0664.webp",
+      "/assets/team/saltanat-artbook-20.webp",
+      "/assets/team/saltanat-artbook-31.webp"
+    ],
+    "specs": [
+      "World-building · thesis project",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P21"
+    ]
+  },
+  {
+    "id": "team-helmet-concept",
+    "indexNumber": "21",
+    "sortOrder": 33,
+    "title": "Helmet concept",
+    "client": "Amaanity team · Selected work",
+    "niche": "game-assets",
+    "nicheLabel": "Game Art & 3D",
+    "roleTag": "Game prop design",
+    "summary": "A strong silhouette, worked through in color and material.",
+    "challenge": "Give a small prop a readable shape and distinct material treatment.",
+    "solution": "Our team developed the helmet from initial sketch to a finished color render.",
+    "outcomeMetric": "Prop concept",
+    "outcomeContext": "Created by the Amaanity team. Selected artwork and project development.",
+    "deliverables": [
+      "Prop illustration",
+      "Sketch development",
+      "Material rendering"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f1342.webp",
+    "galleryImages": [
+      "/assets/team/f1342.webp"
+    ],
+    "specs": [
+      "Game prop design",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P24"
+    ]
+  },
+  {
+    "id": "team-solitaire-ui",
+    "indexNumber": "22",
+    "sortOrder": 34,
+    "title": "Solitaire UI",
+    "client": "Amaanity team · Selected work",
+    "niche": "game-assets",
+    "nicheLabel": "Game Art & 3D",
+    "roleTag": "Mobile game interface",
+    "summary": "Gameplay, rewards and settings in one compact visual system.",
+    "challenge": "Make game states easy to distinguish on a small screen.",
+    "solution": "Our team designed the gameplay layout and the win, out-of-moves and settings states.",
+    "outcomeMetric": "Four connected UI states",
+    "outcomeContext": "Created by the Amaanity team. Selected artwork and project development.",
+    "deliverables": [
+      "Gameplay UI",
+      "Reward state",
+      "Failure state",
+      "Settings"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f1451.webp",
+    "galleryImages": [
+      "/assets/team/f1451.webp",
+      "/assets/team/f1452.webp",
+      "/assets/team/f1453.webp",
+      "/assets/team/f1454.webp"
+    ],
+    "specs": [
+      "Mobile game interface",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P30"
+    ]
+  },
+  {
+    "id": "team-learning-through-character",
+    "indexNumber": "23",
+    "sortOrder": 35,
+    "title": "Learning through character",
+    "client": "Amaanity team · Selected work",
+    "niche": "illustration",
+    "nicheLabel": "Illustration",
+    "roleTag": "Educational illustration",
+    "summary": "A friendly lion developed for a mirror-face learning product.",
+    "challenge": "Keep a teaching character expressive across practical variations.",
+    "solution": "Our team developed the lion illustration and brushing variations through multiple iterations.",
+    "outcomeMetric": "Educational character variants",
+    "outcomeContext": "Created by the Amaanity team. Selected artwork and project development.",
+    "deliverables": [
+      "Character illustration",
+      "Pose variations",
+      "Revision development"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f1559.webp",
+    "galleryImages": [
+      "/assets/team/f1559.webp",
+      "/assets/team/f1560.webp",
+      "/assets/team/f1592.webp"
+    ],
+    "specs": [
+      "Educational illustration",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P35"
+    ]
+  },
+  {
+    "id": "team-bolter-auto-service",
+    "indexNumber": "24",
+    "sortOrder": 36,
+    "title": "Bolter Auto Service",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Mascot identity",
+    "summary": "A mechanic mascot made to work across service branding.",
+    "challenge": "Give a technical service a clear and friendly visual face.",
+    "solution": "Our team developed the dog mechanic, primary logo and alternate tool-based lockup.",
+    "outcomeMetric": "Mascot & logo family",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Mascot design",
+      "Logo lockups",
+      "Workwear applications"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/bolter-workwear.webp",
+    "galleryImages": [
+      "/assets/team/bolter-workwear.webp",
+      "/assets/team/f1754.webp",
+      "/assets/team/f1756.webp",
+      "/assets/team/f1747.webp",
+      "/assets/team/f1748.webp"
+    ],
+    "specs": [
+      "Mascot identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P48"
+    ]
+  },
+  {
+    "id": "team-boulder",
+    "indexNumber": "25",
+    "sortOrder": 37,
+    "title": "Boulder",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Mascot identity",
+    "summary": "A bold bull character with a strong, compact identity.",
+    "challenge": "Keep a detailed character legible as part of a brand mark.",
+    "solution": "Our team developed the mascot, wordmark and coordinated applications.",
+    "outcomeMetric": "Character-led brand identity",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Mascot illustration",
+      "Logo design",
+      "Brand applications"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/boulder-workwear.webp",
+    "galleryImages": [
+      "/assets/team/boulder-workwear.webp",
+      "/assets/team/f1769.webp",
+      "/assets/team/f1774.webp",
+      "/assets/team/f1766.webp",
+      "/assets/team/f1767.webp"
+    ],
+    "specs": [
+      "Mascot identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P49"
+    ]
+  },
+  {
+    "id": "team-dragon-village",
+    "indexNumber": "26",
+    "sortOrder": 38,
+    "title": "Dragon Village",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Mascot identity",
+    "summary": "A playful dragon, from early sketch to brand character.",
+    "challenge": "Build a character with enough personality to carry an identity.",
+    "solution": "Our team developed the dragon, refined the wordmark and connected the final mark to supporting applications.",
+    "outcomeMetric": "Dragon mascot & identity",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Character development",
+      "Wordmark",
+      "Merchandise concepts"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/dragon-merchandise.webp",
+    "galleryImages": [
+      "/assets/team/dragon-merchandise.webp",
+      "/assets/team/f1806.webp",
+      "/assets/team/f1802.webp",
+      "/assets/team/f1788.webp",
+      "/assets/team/f1789.webp"
+    ],
+    "specs": [
+      "Mascot identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P50"
+    ]
+  },
+  {
+    "id": "team-monster-of-land",
+    "indexNumber": "27",
+    "sortOrder": 39,
+    "title": "Monster of Land",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Mascot identity",
+    "summary": "An astronaut creature with a playful brand signature.",
+    "challenge": "Keep a character and its wordmark working together at different sizes.",
+    "solution": "Our team developed the mascot illustration and matching logo lockup.",
+    "outcomeMetric": "Mascot & wordmark",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Character illustration",
+      "Logo lockup",
+      "Brand applications"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f1945.webp",
+    "galleryImages": [
+      "/assets/team/f1945.webp",
+      "/assets/team/f1946.webp",
+      "/assets/team/f1948.webp",
+      "/assets/team/f1949.webp"
+    ],
+    "specs": [
+      "Mascot identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P54"
+    ]
+  },
+  {
+    "id": "team-the-clean-genius",
+    "indexNumber": "28",
+    "sortOrder": 40,
+    "title": "The Clean Genius",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Service brand identity",
+    "summary": "A scientist mascot carried through to a service vehicle.",
+    "challenge": "Make a detailed character recognizable across small marks and large surfaces.",
+    "solution": "Our team developed responsive logo lockups, a scientist mascot and vehicle-branding applications.",
+    "outcomeMetric": "Identity & vehicle concepts",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Mascot design",
+      "Responsive logos",
+      "Vehicle livery",
+      "Workwear"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/clean-genius-van.webp",
+    "galleryImages": [
+      "/assets/team/clean-genius-van.webp",
+      "/assets/team/f1990.webp",
+      "/assets/team/f1966.webp",
+      "/assets/team/f1988.webp",
+      "/assets/team/f1989.webp"
+    ],
+    "specs": [
+      "Service brand identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P55"
+    ]
+  },
+  {
+    "id": "team-thunder-birds",
+    "indexNumber": "29",
+    "sortOrder": 41,
+    "title": "Thunder Birds",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Sports identity",
+    "summary": "A team identity made for jerseys and match-day gear.",
+    "challenge": "Keep the mark clear on different sports surfaces.",
+    "solution": "Our team developed the identity and explored its use across jerseys and a match ball.",
+    "outcomeMetric": "Sports identity applications",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Sports logo",
+      "Jersey application",
+      "Match-ball application"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f2006.webp",
+    "galleryImages": [
+      "/assets/team/f2006.webp",
+      "/assets/team/f2005.webp",
+      "/assets/team/f2000.webp"
+    ],
+    "specs": [
+      "Sports identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P56"
+    ]
+  },
+  {
+    "id": "team-zia-chicken",
+    "indexNumber": "30",
+    "sortOrder": 42,
+    "title": "Zia Chicken",
+    "client": "Amaanity team · Selected work",
+    "niche": "brand-identity",
+    "nicheLabel": "Brand Identity",
+    "roleTag": "Bilingual mascot identity",
+    "summary": "One character. English and Urdu brand expressions.",
+    "challenge": "Keep a brand recognizable across two writing systems.",
+    "solution": "Our team paired the chicken mascot with English and Urdu lockups and food-retail applications.",
+    "outcomeMetric": "Bilingual identity",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Mascot design",
+      "English lockup",
+      "Urdu lockup",
+      "Retail applications"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/zia-takeaway.webp",
+    "galleryImages": [
+      "/assets/team/zia-takeaway.webp",
+      "/assets/team/f2016.webp",
+      "/assets/team/f2024.webp",
+      "/assets/team/f2041.webp",
+      "/assets/team/f2042.webp"
+    ],
+    "specs": [
+      "Bilingual mascot identity",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P57"
+    ]
+  },
+  {
+    "id": "team-fear-of-failure",
+    "indexNumber": "31",
+    "sortOrder": 43,
+    "title": "Fear of Failure",
+    "client": "Amaanity team · Selected work",
+    "niche": "print-packaging",
+    "nicheLabel": "Print & Large-format",
+    "roleTag": "Illustrated poster",
+    "summary": "A bilingual poster built around one clear idea.",
+    "challenge": "Make the message and illustration work together without competing.",
+    "solution": "Our team combined illustration and bilingual typography in a focused poster composition.",
+    "outcomeMetric": "Illustrated poster",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Poster composition",
+      "Illustration",
+      "Bilingual typography"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f2153.webp",
+    "galleryImages": [
+      "/assets/team/f2153.webp",
+      "/assets/team/f2152.webp"
+    ],
+    "specs": [
+      "Illustrated poster",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P60"
+    ]
+  },
+  {
+    "id": "team-meras-e-zil",
+    "indexNumber": "32",
+    "sortOrder": 44,
+    "title": "Meras-e-Zil",
+    "client": "Amaanity team · Selected work",
+    "niche": "print-packaging",
+    "nicheLabel": "Print & Large-format",
+    "roleTag": "Exhibition print design",
+    "summary": "A connected banner and invitation for a thesis exhibition.",
+    "challenge": "Carry an exhibition identity across very different print sizes.",
+    "solution": "Our team adapted the visual language to the entrance banner and invitation.",
+    "outcomeMetric": "Exhibition print set",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Large-format banner",
+      "Invitation design",
+      "Print layout"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f2159.webp",
+    "galleryImages": [
+      "/assets/team/f2159.webp",
+      "/assets/team/f2162.webp",
+      "/assets/team/f2157.webp",
+      "/assets/team/f2158.webp"
+    ],
+    "specs": [
+      "Exhibition print design",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P61"
+    ]
+  },
+  {
+    "id": "team-branding-in-motion",
+    "indexNumber": "33",
+    "sortOrder": 45,
+    "title": "Branding in motion",
+    "client": "Amaanity team · Selected work",
+    "niche": "print-packaging",
+    "nicheLabel": "Print & Large-format",
+    "roleTag": "Vehicle livery",
+    "summary": "Arcade, Fixit and PupMania across full vehicle surfaces.",
+    "challenge": "Keep a brand readable across doors, panels and viewing angles.",
+    "solution": "Our team developed distinct vehicle graphics and considered how each identity wraps around the vehicle.",
+    "outcomeMetric": "Three vehicle-livery presentations",
+    "outcomeContext": "Created by the Amaanity team. Applications shown are design presentations.",
+    "deliverables": [
+      "Vehicle graphics",
+      "Brand application",
+      "Large-format layout"
+    ],
+    "accentHex": "#F8B033",
+    "heroImage": "/assets/team/f2240.webp",
+    "galleryImages": [
+      "/assets/team/f2240.webp",
+      "/assets/team/f2241.webp",
+      "/assets/team/f2242.webp"
+    ],
+    "specs": [
+      "Vehicle livery",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P66"
+    ]
+  },
+  {
+    "id": "team-illustration-lettering",
+    "indexNumber": "35",
+    "sortOrder": 48,
+    "title": "Illustration & lettering",
+    "client": "Amaanity team · Selected illustration",
+    "niche": "illustration",
+    "nicheLabel": "Illustration",
+    "roleTag": "Portraits, nature & lettering",
+    "summary": "Distinct styles, connected by careful drawing and color.",
+    "challenge": "Let each subject have its own visual language while keeping the composition clear.",
+    "solution": "Our team explored portraits, birds, editorial scenes, graphic illustration and Urdu lettering across these selected pieces.",
+    "outcomeMetric": "Selected team illustrations",
+    "outcomeContext": "A collection of separate team projects and studies. Presented together to show range.",
+    "deliverables": [
+      "Portrait illustration",
+      "Nature illustration",
+      "Editorial composition",
+      "Urdu lettering"
+    ],
+    "accentHex": "#429AD4",
+    "heroImage": "/assets/team/f1467.webp",
+    "galleryImages": [
+      "/assets/team/f1462.webp",
+      "/assets/team/f1467.webp",
+      "/assets/team/f1510.webp",
+      "/assets/team/f1532.webp",
+      "/assets/team/f1622.webp",
+      "/assets/team/f1648.webp",
+      "/assets/team/f1680.webp",
+      "/assets/team/f1685.webp",
+      "/assets/team/f1701.webp",
+      "/assets/team/f1702.webp",
+      "/assets/team/f2215.webp",
+      "/assets/team/f1507.webp"
+    ],
+    "specs": [
+      "Illustration",
+      "Team work"
+    ],
+    "reviewProjectIds": [
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P39",
+      "P43",
+      "P44",
+      "P45",
+      "P46",
+      "P65"
+    ]
+  }
+]

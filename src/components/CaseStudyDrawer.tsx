@@ -1,4 +1,4 @@
-import { responsiveImage } from '../lib/responsiveImage';
+import { WorkVisual } from './WorkVisual';
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, Check, X } from 'lucide-react';
@@ -123,20 +123,16 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                 <div className="p-2 sm:p-2.5 rounded-[22px] sm:rounded-[26px] bg-black/[0.045] dark:bg-white/[0.045] backdrop-blur-2xl border border-black/10 dark:border-white/12 ring-1 ring-inset ring-white/45 dark:ring-white/10 shadow-sm">
                   <div className="rounded-[16px] sm:rounded-[20px] overflow-hidden bg-[#F4F4F4] dark:bg-[#141517] aspect-[16/10] relative">
                     <AnimatePresence mode="wait">
-                      <motion.img
-                        key={activeImage}
-                        src={activeImage}
-                      {...responsiveImage(activeImage, '(min-width: 768px) 700px, 95vw')}
-                        alt={`${study.title} view ${activeImageIdx + 1}`}
-                        initial={{ opacity: 0, scale: 1.04 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.98 }}
-                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                        className="w-full h-full object-cover"
-                      />
+                      <motion.div key={activeImage} className="absolute inset-0" initial={{ opacity: 0, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
+                        <WorkVisual src={activeImage} sizes="(min-width: 768px) 700px, 95vw" alt={`${study.title} view ${activeImageIdx + 1}`} />
+                      </motion.div>
                     </AnimatePresence>
                   </div>
                 </div>
+
+                <a href={activeImage} target="_blank" rel="noopener noreferrer" className="inline-block text-xs sm:text-sm text-[#68696A] dark:text-white/65 underline underline-offset-4 hover:text-[#95600B] dark:hover:text-[#F8B033] transition-colors">
+                  Open full-size image
+                </a>
 
                 {study.galleryImages.length > 1 && (
                   <div className="grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-2.5">
@@ -145,6 +141,8 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                       return (
                         <motion.button
                           key={imgUrl}
+                          aria-label={`Show ${study.title} view ${idx + 1}`}
+                          aria-pressed={active}
                           type="button"
                           whileHover={{ scale: 1.04 }}
                           whileTap={{ scale: 0.96 }}
@@ -152,14 +150,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                           className="relative rounded-xl p-1 bg-black/[0.04] dark:bg-white/[0.05] backdrop-blur-md border border-black/10 dark:border-white/12 aspect-[4/3] cursor-pointer"
                         >
                           <div className="w-full h-full rounded-lg overflow-hidden">
-                            <img
-                              src={imgUrl}
-                      {...responsiveImage(imgUrl, '(min-width: 768px) 130px, 22vw')}
-                              alt={`${study.title} thumbnail ${idx + 1}`}
-                              className={`w-full h-full object-cover transition-opacity duration-300 ${
-                                active ? 'opacity-100' : 'opacity-55 hover:opacity-90'
-                              }`}
-                            />
+                            <WorkVisual src={imgUrl} sizes="(min-width: 768px) 130px, 22vw" alt={`${study.title} thumbnail ${idx + 1}`} thumbnail className={active ? 'opacity-100' : 'opacity-65 hover:opacity-100 transition-opacity'} />
                           </div>
                           {active && (
                             <motion.span
@@ -220,7 +211,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
               {/* Deliverables Checklist with Staggered Reveal */}
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#68696A] dark:text-white/50 mb-3">
-                  Delivered Scope
+                  Project scope
                 </h3>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                   {study.deliverables.map((item, i) => (

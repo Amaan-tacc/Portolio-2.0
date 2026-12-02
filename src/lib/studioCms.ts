@@ -1,3 +1,4 @@
+import { updateReel } from '../data/portfolioUpdate';
 import type { User } from 'firebase/auth';
 import {
   collection,
@@ -164,6 +165,7 @@ export function normalizeSiteContentBundle(
     copy: {
       ...DEFAULT_SITE_CONTENT.copy,
       ...(input.copy || {}),
+      workHeading: !input.copy?.workHeading || input.copy.workHeading === 'Recent client projects.' ? 'Selected projects.' : input.copy.workHeading,
     },
     metrics:
       Array.isArray(input.metrics) && input.metrics.length > 0
@@ -185,7 +187,7 @@ export function normalizeSiteContentBundle(
       ? input.testimonials.slice(0, 12)
       : DEFAULT_SITE_CONTENT.testimonials,
     reelGallery: Array.isArray(input.reelGallery)
-      ? input.reelGallery.slice(0, 20)
+      ? updateReel(input.reelGallery.slice(0, 20))
       : DEFAULT_SITE_CONTENT.reelGallery,
   };
 }
@@ -244,7 +246,21 @@ export function subscribeToProjects(
         };
       });
       items.sort((a, b) => (a.sortOrder ?? 99) - (b.sortOrder ?? 99));
-      onUpdate(items, true);
+      // Preserve CMS edits, adding newly published bundled cases until they are saved in the CMS.
+      const byId = new Map(items.map(p => [p.id, p]));
+      for (const project of CASE_STUDIES) if (!byId.has(project.id)) byId.set(project.id, project);
+      // Migrate only the known old sample/image mixtures; custom CMS artwork is retained.
+      const migrated = [...byId.values()].map(p => {
+        const bundled = CASE_STUDIES.find(item => item.id === p.id);
+        if (!bundled) return p;
+        if (p.id === 'game-art-pipeline' && p.heroImage.includes('/game-art.jpg')) return bundled;
+        if (p.id === 'ennoshi-bluoom-print' && p.title === 'EnnoShi & Print') return bundled;
+        if (p.id === 'far-organics-packaging') return {...p,galleryImages:p.galleryImages.filter(url => !url.includes('ennoshi'))};
+        if (p.id === 'de-fontein-print') return {...p,galleryImages:[...new Set([...p.galleryImages,...bundled.galleryImages])].slice(0,12)};
+        return p;
+      });
+      migrated.sort((a,b) => (a.sortOrder ?? 99)-(b.sortOrder ?? 99));
+      onUpdate(migrated.map((p,i) => ({...p,indexNumber:String(i+1).padStart(2,'0')})), true);
     },
     (error) => {
       console.warn('Projects listener fallback:', error.message);

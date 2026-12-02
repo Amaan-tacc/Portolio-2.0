@@ -1,0 +1,39 @@
+import teamRecords from './teamProjects.json';
+import type { CaseStudy, ReelVisualItem } from '../types/studio';
+
+export const TEAM_CASE_STUDIES: CaseStudy[] = teamRecords.map(({ reviewProjectIds: _source, ...project }) => project as CaseStudy);
+
+const gallery = '/assets/amaanity/gallery/';
+const additions: CaseStudy[] = [
+  { id: 'bluoom-identity', title: 'Bluoom', niche: 'brand-identity', nicheLabel: 'Brand Identity', roleTag: 'Identity & applications', summary: 'A bold identity carried through signs, stationery and apparel.', client: 'Bluoom', challenge: 'Keep the mark recognizable across different physical applications.', solution: 'We carried the identity through a reception sign, business cards and headwear.', outcomeMetric: 'Identity applications', outcomeContext: 'Design presentations showing the identity in use.', deliverables: ['Signage applications', 'Business cards', 'Headwear'], heroImage: gallery+'bluoom-01__bluoom-reception-sign.webp', galleryImages: [gallery+'bluoom-01__bluoom-reception-sign.webp',gallery+'bluoom-01__02.webp',gallery+'bluoom-01__03.webp'] },
+  { id: 'copacetic-identity', title: 'Copacetic Connections', niche: 'brand-identity', nicheLabel: 'Brand Identity', roleTag: 'Identity & applications', summary: 'A friendly identity across glass, stationery and merchandise.', client: 'Copacetic Connections', challenge: 'Make the identity feel welcoming across physical and everyday surfaces.', solution: 'We applied the mark to glass signage, a coordinated stationery set and tote bags.', outcomeMetric: 'Identity applications', outcomeContext: 'Design presentations showing the identity in use.', deliverables: ['Glass signage', 'Stationery', 'Tote bags'], heroImage: gallery+'social-01__copacetic-glass-sign.webp', galleryImages: [gallery+'social-01__copacetic-glass-sign.webp',gallery+'social-01__copacetic-mockup.webp',gallery+'social-01__05.webp'] },
+  { id: 'cafe-menu-design', title: 'At the table', niche: 'print-packaging', nicheLabel: 'Print & Packaging', roleTag: 'Café menu design', summary: 'Clear categories and an easy reading rhythm for a café menu.', client: 'Hospitality design', challenge: 'Help customers scan a varied drinks menu without losing the café’s character.', solution: 'We organized the choices through consistent type, spacing and category hierarchy.', outcomeMetric: 'Coordinated menu layouts', outcomeContext: 'Menu designs shown in tabletop presentations.', deliverables: ['Menu layout', 'Typography', 'Print design'], heroImage: gallery+'menu-01__cafe-menu-pair.webp', galleryImages: [gallery+'menu-01__cafe-menu-pair.webp',gallery+'menu-01__cafe-menu-table.webp',gallery+'menu-01__cafe-menu-detail.webp'] },
+  { id: 'technical-guides', title: 'Technical, made readable', niche: 'print-packaging', nicheLabel: 'Information Design', roleTag: 'Technical document design', summary: 'NGINX and Azure concepts organized for clear reading.', client: 'Technical communication', challenge: 'Give technical information a clear hierarchy across diagrams and supporting text.', solution: 'We built structured pages that connect headings, diagrams and explanations.', outcomeMetric: 'Technical guide layouts', outcomeContext: 'Document design; product names identify the subject matter.', deliverables: ['Document layout', 'Diagram hierarchy', 'Information design'], heroImage: gallery+'technical-01__technical-overview.webp', galleryImages: [gallery+'technical-01__technical-overview.webp',gallery+'technical-01__technical-guide.webp',gallery+'technical-01__technical-desk.webp'] },
+].map((p, i) => ({ ...p, indexNumber: String(i+40), sortOrder: 60+i, accentHex:'#F8B033', specs:[p.roleTag, 'Selected work'] } as CaseStudy));
+
+export function buildPortfolio(base: CaseStudy[]): CaseStudy[] {
+  const saltanat = TEAM_CASE_STUDIES.find(p => p.id === 'team-saltanat-of-dust')!;
+  const existing = base.map(p => {
+    if (p.id === 'game-art-pipeline') return { ...saltanat, id:p.id, sortOrder:4, indexNumber:'04' };
+    if (p.id === 'de-fontein-print') return { ...p, roleTag:'Educational print & illustration', galleryImages:[p.galleryImages[0], '/assets/team/f1703.webp','/assets/team/f1705.webp','/assets/team/f1704.webp', ...p.galleryImages.slice(1)], deliverables:[...p.deliverables,'Reading guides & bookmarks'], summary:'Classroom posters, reading aids and illustrated print for a returning client.' };
+    if (p.id === 'far-organics-packaging') return { ...p, galleryImages:p.galleryImages.filter(url => !url.includes('ennoshi')), sortOrder:6 };
+    if (p.id === 'ennoshi-bluoom-print') return { ...p, title:'EnnoShi', client:'EnnoShi', roleTag:'Identity & retail applications', summary:'A restrained identity across cartons, stationery and signage.', challenge:'Carry one identity across retail and showroom applications.', solution:'We applied the identity to retail cartons, signage and stationery.', outcomeMetric:'Coordinated identity applications', outcomeContext:'Brand applications shown as design presentations.', deliverables:['Retail carton presentation','Showroom signage','Stationery'], galleryImages:[gallery+'enno-01__ennoshi-retail-cartons.webp',gallery+'enno-01__ennoshi-showroom-sign.webp',gallery+'enno-01__05.webp'] };
+    return p;
+  });
+  const clean = TEAM_CASE_STUDIES.find(p => p.id === 'team-the-clean-genius')!;
+  const merged = [...existing, ...TEAM_CASE_STUDIES.filter(p => p.id !== saltanat.id).map(p => p.id === clean.id ? {...p,sortOrder:5}:p), ...additions];
+  return merged.sort((a,b) => (a.sortOrder ?? 99)-(b.sortOrder ?? 99)).map((p,i) => ({...p,indexNumber:String(i+1).padStart(2,'0')}));
+}
+
+export function updateReel(items: ReelVisualItem[]): ReelVisualItem[] {
+  const fixed = items.map(item => {
+    if (item.id === 'reel-1') return {...item,caseStudyId:'bluoom-identity'};
+    if (item.id === 'reel-6') return {...item,caseStudyId:'copacetic-identity'};
+    if (item.id === 'reel-7') return {...item,caseStudyId:'cafe-menu-design'};
+    if (item.id === 'reel-4' || item.image.endsWith('/game-art.jpg')) return {...item,title:'Saltanat of Dust',image:'/assets/team/f0659.webp',caseStudyId:'game-art-pipeline'};
+    return item;
+  });
+  const picks = ['team-fashion-districts','team-the-clean-genius','team-product-in-focus','team-branding-in-motion','team-illustration-lettering'];
+  const extra = picks.map(id => TEAM_CASE_STUDIES.find(p => p.id===id)!).filter(Boolean).map(p => ({id:'reel-'+p.id,title:p.title,nicheLabel:p.nicheLabel,image:p.heroImage,caseStudyId:p.id}));
+  return [...fixed,...extra.filter(p => !fixed.some(item => item.id===p.id))].slice(0,20);
+}

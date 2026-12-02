@@ -1,5 +1,5 @@
+import { WorkVisual } from './WorkVisual';
 import { useArchiveMotion } from '../lib/useArchiveMotion';
-import { responsiveImage } from '../lib/responsiveImage';
 import React, { useRef } from 'react';
 import {
   AnimatePresence,
@@ -157,6 +157,7 @@ const StackedCardView: React.FC<StackedCardViewProps> = ({ study, index, total, 
                     whileTap={{ scale: 0.96 }}
                     transition={{ type: 'spring', stiffness: 280, damping: 24 }}
                     onClick={() => onSelectCaseStudy(study)}
+                    aria-label={`View ${study.title} project`}
                     className="group/btn inline-flex items-center gap-2 rounded-full bg-[#1C1D1E] dark:bg-white/90 backdrop-blur-xl ring-1 ring-inset ring-white/15 dark:ring-white/45 text-white dark:text-[#1C1D1E] px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold hover:bg-[#F8B033] dark:hover:bg-[#F8B033] hover:text-[#1C1D1E] transition-colors duration-350 ease-out cursor-pointer"
                   >
                     <span>View Project</span>
@@ -177,16 +178,13 @@ const StackedCardView: React.FC<StackedCardViewProps> = ({ study, index, total, 
             <div className="lg:col-span-7 p-2.5 pt-0 sm:p-4 sm:pt-0 lg:p-5 flex">
               <div
                 onClick={() => onSelectCaseStudy(study)}
+                role="button" tabIndex={0} aria-label={`Open ${study.title}`}
+                onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelectCaseStudy(study); } }}
                 className="relative w-full h-[185px] sm:h-[290px] lg:h-full rounded-[16px] md:rounded-[28px] bg-[#ECECEF] dark:bg-[#111215] border border-black/10 dark:border-white/12 ring-1 ring-inset ring-white/75 dark:ring-white/10 overflow-hidden cursor-pointer shadow-inner"
               >
-                <motion.img
-                  style={imageStyle}
-                  src={study.heroImage}
-                      {...responsiveImage(study.heroImage, '(min-width: 1024px) 55vw, 95vw')}
-                  alt={`${study.title} — ${study.roleTag}`}
-                  loading="lazy"
-                  className={`${native ? 'native-stack-image ' : ''}w-full h-[112%] -mt-[4%] object-cover will-change-transform transition-transform duration-700 ease-out group-hover:scale-105`}
-                />
+                <motion.div style={imageStyle} className={`${native ? 'native-stack-image ' : ''}absolute inset-0 will-change-transform transition-transform duration-700 ease-out group-hover:scale-[1.025]`}>
+                  <WorkVisual src={study.heroImage} sizes="(min-width: 1024px) 55vw, 95vw" alt={`${study.title} — ${study.roleTag}`} />
+                </motion.div>
                 <div className="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-white/5 pointer-events-none" />
               </div>
             </div>
@@ -225,9 +223,19 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
     [activeFilter, projects]
   );
 
+  const [page, setPage] = React.useState(0);
+  React.useEffect(() => setPage(0), [activeFilter]);
+  const pageCount = Math.max(1, Math.ceil(filteredStudies.length / 6));
+  const currentPage = Math.min(page, pageCount - 1);
+  const visibleStudies = React.useMemo(() => filteredStudies.slice(currentPage * 6, currentPage * 6 + 6), [filteredStudies, currentPage]);
+  const turnPage = (next: number) => {
+    setPage(Math.max(0, Math.min(pageCount - 1, next)));
+    document.getElementById('work')?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
+  };
+
   const slotRefs = React.useMemo(
-    () => filteredStudies.map(() => React.createRef<HTMLDivElement>()),
-    [filteredStudies]
+    () => visibleStudies.map(() => React.createRef<HTMLDivElement>()),
+    [visibleStudies]
   );
 
   const stripRef = useRef<HTMLDivElement>(null);
@@ -320,14 +328,14 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
 
           <div className="mt-7 sm:mt-10 pb-4 sm:pb-6">
             <AnimatePresence>
-              {filteredStudies.map((study, index) => {
+              {visibleStudies.map((study, index) => {
                 const nextSlot = index + 1 < slotRefs.length ? slotRefs[index + 1] : null;
                 return (
                   <StackedProjectCard
                     key={study.id}
                     study={study}
                     index={index}
-                    total={filteredStudies.length}
+                    total={visibleStudies.length}
                     ownSlotRef={slotRefs[index]}
                     nextSlotRef={nextSlot}
                     onSelectCaseStudy={onSelectCaseStudy}
@@ -337,6 +345,13 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
               })}
             </AnimatePresence>
           </div>
+          <nav aria-label="Project pages" className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-black/10 dark:border-white/15">
+            <p className="text-sm text-[#68696A] dark:text-white/65" aria-live="polite">{filteredStudies.length ? currentPage * 6 + 1 : 0}–{Math.min((currentPage + 1) * 6, filteredStudies.length)} of {filteredStudies.length} projects</p>
+            {pageCount > 1 && <div className="flex gap-3">
+              <button type="button" disabled={currentPage === 0} onClick={() => turnPage(currentPage - 1)} className="rounded-full border border-current px-5 py-2.5 text-sm disabled:opacity-30 disabled:cursor-default hover:enabled:bg-[#F8B033] hover:enabled:text-[#1C1D1E] transition-colors cursor-pointer">Previous</button>
+              <button type="button" disabled={currentPage >= pageCount - 1} onClick={() => turnPage(currentPage + 1)} className="rounded-full border border-current px-5 py-2.5 text-sm disabled:opacity-30 disabled:cursor-default hover:enabled:bg-[#F8B033] hover:enabled:text-[#1C1D1E] transition-colors cursor-pointer">Next projects</button>
+            </div>}
+          </nav>
         </div>
       </section>
 
@@ -385,14 +400,9 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
                   className="group relative shrink-0 w-[200px] sm:w-[330px] h-[165px] sm:h-[250px] p-2 sm:p-2.5 rounded-[20px] sm:rounded-[28px] bg-white/55 dark:bg-white/[0.06] backdrop-blur-2xl border border-black/8 dark:border-white/14 ring-1 ring-inset ring-white/45 dark:ring-white/10 shadow-sm hover:shadow-xl cursor-pointer text-left will-change-transform"
                 >
                   <div className="relative w-full h-full rounded-[14px] sm:rounded-[20px] overflow-hidden bg-[#141518]">
-                    <img
-                      src={item.image}
-                      {...responsiveImage(item.image, '(min-width: 640px) 330px, 200px')}
-                      alt={item.title}
-                      draggable={false}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                    />
+                    <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.025]">
+                      <WorkVisual src={item.image} sizes="(min-width: 640px) 330px, 200px" alt={item.title} thumbnail />
+                    </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-85 group-hover:opacity-100 transition-opacity duration-300" />
                     <div className="absolute bottom-2.5 left-2.5 right-2.5 rounded-xl bg-black/40 backdrop-blur-xl ring-1 ring-inset ring-white/18 px-3 py-1.5 sm:py-2 text-white transition-transform duration-300 group-hover:-translate-y-0.5">
                       <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#F8B033] font-semibold">
