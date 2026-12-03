@@ -16,7 +16,7 @@ export function ReviewRows({ reviews }: { reviews: Testimonial[] }) {
     if (!visible || paused || reduced || reviews.length < 2) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) { setDirection(1); setPage(value => value + 1); }
-    }, 9000);
+    }, 5000);
     return () => window.clearInterval(timer);
   }, [visible, paused, reduced, reviews.length, page]);
   if (!reviews.length) return null;
@@ -37,7 +37,7 @@ export function ReviewRows({ reviews }: { reviews: Testimonial[] }) {
         <AnimatePresence mode="wait" initial={false} custom={direction}>
           <motion.blockquote key={review.id} custom={direction} className="review-stage-quote"
             variants={{ enter: d => ({ opacity: 0, x: reduced ? 0 : d * 55 }), center: { opacity: 1, x: 0 }, exit: d => ({ opacity: 0, x: reduced ? 0 : d * -55 }) }}
-            initial="enter" animate="center" exit="exit" transition={{ duration: reduced ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}
+            initial="enter" animate="center" exit="exit" transition={{ duration: reduced ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
             drag={reviews.length > 1 ? 'x' : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.12}
             onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 45 || Math.abs(info.velocity.x) > 450) move(info.offset.x < 0 ? 1 : -1); }}>
             <p className="font-display">{words.slice(0, start).join(' ')}{' '}<span className="review-stage-highlight">{words.slice(start, end).join(' ')}</span>{' '}{words.slice(end).join(' ')}</p>

@@ -8,12 +8,14 @@ interface FooterCTAProps {
   onOpenBrief: (niche?: NicheId) => void;
   brand?: StudioBrandConfig;
   copy?: SiteCopyConfig;
+  compact?: boolean;
 }
 
 export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
   onOpenBrief,
   brand = STUDIO_BRAND,
   copy = DEFAULT_SITE_COPY,
+  compact=false,
 }) => {
   const [copied, setCopied] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
@@ -38,7 +40,7 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
 
   return (
     <motion.footer
-      id="contact"
+      id="studio-footer"
       ref={footerRef}
       style={{ scale: footerScale, y: footerY }}
       className="relative overflow-clip studio-dark-band text-white rounded-t-[28px] md:rounded-t-[56px] pt-12 sm:pt-22 pb-28 md:pb-10 origin-bottom will-change-transform border-t border-white/12 ring-1 ring-inset ring-white/10"
@@ -52,6 +54,7 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
         className="absolute inset-0 studio-grain-texture opacity-[0.09] mix-blend-overlay pointer-events-none"
       />
       <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8">
+        {!compact && <>
         <div className="pb-10 sm:pb-16 border-b border-white/12">
           <div className="text-xs font-semibold uppercase tracking-[0.16em] text-white/50 mb-3 sm:mb-4">
             {copy.footerEyebrow}
@@ -84,6 +87,7 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
           </p>
         </div>
 
+        </>}
         <div className="py-10 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 text-sm">
           <div>
             <img
@@ -166,18 +170,18 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
             </div>
             <ul className="space-y-2.5 text-white/80">
               <li>
-                <a href="#work" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
+                <a href="/work/" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
                   Selected Work
                 </a>
               </li>
               <li>
-                <a href="#specialties" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
+                <a href="/work/#capabilities" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
                   Services
                 </a>
               </li>
               <li>
-                <a href="#about" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
-                  About Amaan
+                <a href="/studio/" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
+                  The studio
                 </a>
               </li>
               <li>

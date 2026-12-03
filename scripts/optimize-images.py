@@ -18,8 +18,6 @@ for source in sorted((public / 'assets').rglob('*')):
     with Image.open(source) as image:
         image = ImageOps.exif_transpose(image)
         width, height = image.size
-        if width <= 480:
-            continue
         key = sha256(source.read_bytes()).hexdigest()[:16]
         candidates = []
         for size in (480, 960, 1440):

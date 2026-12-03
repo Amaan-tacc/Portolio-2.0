@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Layers, LayoutGrid, Moon, Sun, User } from 'lucide-react';
+import { ArrowUpRight, Home, Layers, LayoutGrid, Moon, Sun, User } from 'lucide-react';
 
 interface MobileDockProps {
   isDark: boolean;
@@ -21,8 +21,9 @@ export const MobileDock: React.FC<MobileDockProps> = React.memo(({
       aria-label="Mobile Bottom Dock Navigation"
       className="fixed bottom-3 left-3 right-3 z-40 md:hidden flex items-center justify-between gap-1 px-2 py-1.5 rounded-full bg-white/68 dark:bg-[#1E2025]/72 backdrop-blur-2xl border border-black/10 dark:border-white/14 ring-1 ring-inset ring-white/45 dark:ring-white/12 shadow-2xl"
     >
+      <a href="/" className="dock-home flex-1 flex flex-col items-center justify-center py-1.5 text-[10px] font-semibold rounded-full hover:bg-black/5 dark:hover:bg-white/10"><Home className="w-4 h-4 mb-0.5"/><span>Home</span></a>
       <a
-        href="#work"
+        href="/work/"
         className="flex-1 flex flex-col items-center justify-center py-1.5 text-[10px] font-semibold text-[#1C1D1E] dark:text-white/85 hover:text-[#F8B033] transition-all duration-300 ease-out rounded-full hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
       >
         <LayoutGrid className="w-4 h-4 mb-0.5" />
@@ -30,19 +31,11 @@ export const MobileDock: React.FC<MobileDockProps> = React.memo(({
       </a>
 
       <a
-        href="#specialties"
-        className="flex-1 flex flex-col items-center justify-center py-1.5 text-[10px] font-semibold text-[#1C1D1E] dark:text-white/85 hover:text-[#F8B033] transition-all duration-300 ease-out rounded-full hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
-      >
-        <Layers className="w-4 h-4 mb-0.5" />
-        <span>Services</span>
-      </a>
-
-      <a
-        href="#about"
+        href="/studio/"
         className="flex-1 flex flex-col items-center justify-center py-1.5 text-[10px] font-semibold text-[#1C1D1E] dark:text-white/85 hover:text-[#F8B033] transition-all duration-300 ease-out rounded-full hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
       >
         <User className="w-4 h-4 mb-0.5" />
-        <span>About</span>
+        <span>Studio</span>
       </a>
 
       <button

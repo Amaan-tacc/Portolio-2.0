@@ -42,7 +42,7 @@ export const DEFAULT_SITE_COPY: SiteCopyConfig = {
   heroScrollLabel: 'Scroll to Watch Intro',
   videoBadgeLabel: 'Watch Services Overview',
   videoEyebrow: 'Founder Video · Muhammad Amaan',
-  videoHeadline: 'How our six services take your idea from brief to launch',
+  videoHeadline: 'Meet the person leading your project',
   videoCtaLabel: 'Watch video',
   manifestoText:
     'Clear briefs. Sharp direction. One team from first concept to final files—trusted by clients worldwide.',
@@ -52,7 +52,7 @@ export const DEFAULT_SITE_COPY: SiteCopyConfig = {
   reelHeading: 'Selected frames across niches.',
   reelSubtext: 'Click any visual to inspect its project',
   specialtiesEyebrow: 'What We Do',
-  specialtiesHeading: 'Six specialties. One team.',
+  specialtiesHeading: 'Design around your brief.',
   specialtiesSubtitle:
     'Branding, UI/UX, books, print, game art & illustration under one roof.',
   aboutEyebrow: 'Muhammad Amaan · Creative Lead',
@@ -158,9 +158,9 @@ const ORIGINAL_CASE_STUDIES: CaseStudy[] = [
       'Print-ready PDF preflight',
     ],
     accentHex: '#AED9E0',
-    heroImage: '/assets/amaanity/work/creating-talents.webp',
+    heroImage: '/assets/refined/books-wide-v3.webp',
     galleryImages: [
-      '/assets/amaanity/gallery/lead-01__academic-interior-mockup.webp',
+      '/assets/refined/books-wide-v3.webp',
       '/assets/amaanity/gallery/lead-01__books-covers-mockup.webp',
       '/assets/amaanity/gallery/lead-01__brochure-mockup.webp',
       '/assets/amaanity/gallery/lead-01__happy-interior-mockup.webp',
@@ -190,9 +190,9 @@ const ORIGINAL_CASE_STUDIES: CaseStudy[] = [
       'Rollout mockups',
     ],
     accentHex: '#F8B033',
-    heroImage: '/assets/amaanity/work/westvue.webp',
+    heroImage: '/assets/refined/westvue-wide-v2.webp',
     galleryImages: [
-      '/assets/amaanity/gallery/brand-01__08.webp',
+      '/assets/refined/westvue-wide-v2.webp',
       '/assets/amaanity/gallery/brand-01__03.webp',
       '/assets/amaanity/gallery/brand-01__05.webp',
       '/assets/amaanity/gallery/brand-01__09.webp',
@@ -349,7 +349,7 @@ const ORIGINAL_CASE_STUDIES: CaseStudy[] = [
     galleryImages: [
       '/assets/amaanity/gallery/enno-01__ennoshi-retail-cartons.webp',
       '/assets/amaanity/gallery/bluoom-01__bluoom-reception-sign.webp',
-      '/assets/amaanity/gallery/menu-01__cafe-menu-pair.webp',
+      '/assets/refined/cafe-menus-wide-v2.webp',
       '/assets/amaanity/gallery/technical-01__technical-overview.webp',
     ],
     specs: ['Cartons', 'Signage & Menus', 'Print Prep'],
@@ -575,9 +575,9 @@ export const DEFAULT_SITE_CONTENT: SiteContentBundle = {
 };
 
 export const STUDIO_ASSET_LIBRARY: { label: string; url: string }[] = [
-  { label: 'WestVue Brand', url: '/assets/amaanity/work/westvue.webp' },
+  { label: 'WestVue Brand', url: '/assets/refined/westvue-wide-v2.webp' },
   { label: 'QuickGrade UI/UX', url: '/assets/amaanity/work/quickgrade.webp' },
-  { label: 'Creating Talents Books', url: '/assets/amaanity/work/creating-talents.webp' },
+  { label: 'Creating Talents Books', url: '/assets/refined/books-wide-v3.webp' },
   { label: 'FAR Organics Packaging', url: '/assets/amaanity/work/far-organics.webp' },
   { label: 'Game Asset Kit', url: '/assets/amaanity/work/game-art.jpg' },
   { label: 'EnnoShi Print', url: '/assets/amaanity/work/ennoshi.webp' },
@@ -585,7 +585,7 @@ export const STUDIO_ASSET_LIBRARY: { label: string; url: string }[] = [
   { label: 'Copacetic Identity', url: '/assets/amaanity/work/copacetic.webp' },
   { label: 'Café Print Menu', url: '/assets/amaanity/work/cafe-menu.webp' },
   { label: 'Math Poster Mockup', url: '/assets/amaanity/gallery/print-01__maths-poster-mockup.webp' },
-  { label: 'Academic Interior', url: '/assets/amaanity/gallery/lead-01__academic-interior-mockup.webp' },
+  { label: 'Academic Interior', url: '/assets/refined/books-wide-v3.webp' },
   { label: 'Book Covers Mockup', url: '/assets/amaanity/gallery/lead-01__books-covers-mockup.webp' },
   { label: 'FAR Aloe Jars', url: '/assets/amaanity/gallery/pack-01__far-aloe-jars.webp' },
   { label: 'FAR Clay Jars', url: '/assets/amaanity/gallery/pack-01__far-clay-jars.webp' },

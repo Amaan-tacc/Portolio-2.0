@@ -222,12 +222,11 @@
       "Web graphics"
     ],
     "accentHex": "#F8B033",
-    "heroImage": "/assets/team/mascotboy-workwear.webp",
+    "heroImage": "/assets/team/mascotboy-workwear-v2.webp",
     "galleryImages": [
-      "/assets/team/mascotboy-workwear.webp",
+      "/assets/team/mascotboy-workwear-v2.webp",
       "/assets/team/f0221.webp",
-      "/assets/team/f0219.webp",
-      "/assets/team/f0218.webp"
+      "/assets/team/f0219.webp"
     ],
     "specs": [
       "Team brand identity",

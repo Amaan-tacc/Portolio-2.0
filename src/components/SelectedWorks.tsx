@@ -28,6 +28,7 @@ interface SelectedWorksProps {
   projects?: CaseStudy[];
   reelGallery?: ReelVisualItem[];
   copy?: SiteCopyConfig;
+  featured?: boolean;
 }
 
 interface StackedProjectCardProps {
@@ -63,23 +64,22 @@ const LegacyStackedProjectCard: React.FC<StackedProjectCardProps> = (props) => {
   const scale = useTransform(overlapProgress, [0, 1], [1, isLast ? 1 : 0.94]);
   const opacity = useTransform(overlapProgress, [0, 0.35, 1], [1, 1, isLast ? 1 : 0.84]);
   const cardY = useTransform(overlapProgress, [0, 1], [0, isLast ? 0 : -12]);
-  const filter = useTransform(overlapProgress, value => {
-    if (isLast || reducedMotion) return 'blur(0px)';
-    const amount = Math.max(0, (value - 0.12) / 0.88) * 10;
-    return `blur(${amount.toFixed(2)}px)`;
-  });
+  const blurOpacity=useTransform(overlapProgress,value=>isLast||reducedMotion?0:Math.max(0,Math.min(1,(value-.12)/.88)));
+  const sharpOpacity=useTransform(blurOpacity,value=>1-value);
   const imageScale = useTransform(overlapProgress, [0, 1], [1.05, 1]);
   const imageY = useTransform(overlapProgress, [0, 1], [-10, 12]);
 
-  return <StackedCardView {...props} articleStyle={{ scale, opacity, y: cardY, filter }} imageStyle={{ y: imageY, scale: imageScale }} />;
+  return <StackedCardView {...props} articleStyle={{ scale, opacity, y: cardY }} sharpStyle={{opacity:sharpOpacity}} blurStyle={{opacity:blurOpacity}} imageStyle={{ y: imageY, scale: imageScale }} />;
 };
 
 interface StackedCardViewProps extends StackedProjectCardProps {
   articleStyle?: MotionStyle;
+  sharpStyle?: MotionStyle;
+  blurStyle?: MotionStyle;
   imageStyle?: MotionStyle;
   native?: boolean;
 }
-const StackedCardView: React.FC<StackedCardViewProps> = ({ study, index, total, ownSlotRef, onSelectCaseStudy, onRequestSimilar, articleStyle, imageStyle, native = false }) => {
+const StackedCardView: React.FC<StackedCardViewProps> = ({ study, index, total, ownSlotRef, onSelectCaseStudy, onRequestSimilar, articleStyle, imageStyle, sharpStyle, blurStyle, native = false }) => {
   const layerRef = useRef<HTMLElement>(null);
   const nearViewport = useInView(layerRef, { margin: '150px 0px' });
   return (
@@ -100,16 +100,22 @@ const StackedCardView: React.FC<StackedCardViewProps> = ({ study, index, total, 
       >
         <motion.article
           ref={layerRef}
-          style={{ ...articleStyle, willChange: nearViewport && index < total - 1 ? "transform, filter" : "auto" }}
-          className={`${native && index < total - 1 ? 'native-stack-card ' : ''}group rounded-[22px] md:rounded-[40px] bg-white/92 dark:bg-[#1E1F23]/90 backdrop-blur-2xl border border-black/10 dark:border-white/14 ring-1 ring-inset ring-white/95 dark:ring-white/10 overflow-hidden shadow-[0_22px_55px_-12px_rgba(28,29,30,0.14)] dark:shadow-[0_26px_65px_rgba(0,0,0,0.58)] origin-top will-change-transform hover:border-black/22 dark:hover:border-white/28 transition-colors duration-300`}
+          style={{ ...articleStyle, willChange: nearViewport && index < total - 1 ? "transform" : "auto" }}
+          className={`${native && index < total - 1 ? 'native-stack-card ' : ''}group stack-composite rounded-[22px] md:rounded-[40px] bg-white dark:bg-[#1E1F23] border border-black/10 dark:border-white/14 ring-1 ring-inset ring-white/95 dark:ring-white/10 overflow-hidden shadow-[0_22px_55px_-12px_rgba(28,29,30,0.14)] dark:shadow-[0_26px_65px_rgba(0,0,0,0.58)] origin-top will-change-transform hover:border-black/22 dark:hover:border-white/28 transition-colors duration-300`}
         >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[470px]"
-          >
+          <motion.div className="stack-sharp" style={sharpStyle}>
+            <ProjectCardContent study={study} onSelectCaseStudy={onSelectCaseStudy} onRequestSimilar={onRequestSimilar} imageStyle={imageStyle} native={native}/>
+          </motion.div>
+          {index < total-1 && <motion.div className="stack-blurred" aria-hidden="true" inert style={blurStyle}>
+            <ProjectCardContent study={study} onSelectCaseStudy={onSelectCaseStudy} onRequestSimilar={onRequestSimilar}/>
+          </motion.div>}
+        </motion.article>
+      </div>
+    </>
+  );
+};
+
+const ProjectCardContent = ({study,onSelectCaseStudy,onRequestSimilar,imageStyle,native=false}: Pick<StackedCardViewProps,'study'|'onSelectCaseStudy'|'onRequestSimilar'|'imageStyle'|'native'>) => <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[470px]">
             {/* Left Info Column */}
             <div className="lg:col-span-5 p-4 sm:p-8 lg:p-10 flex flex-col justify-between">
               <div>
@@ -136,20 +142,6 @@ const StackedCardView: React.FC<StackedCardViewProps> = ({ study, index, total, 
               </div>
 
               <div className="mt-4 sm:mt-8 pt-3.5 sm:pt-5 border-t border-black/10 dark:border-white/12 space-y-3.5 sm:space-y-5">
-                <div>
-                  <div className="flex items-center gap-2 text-xs sm:text-lg font-bold tracking-tight text-[#1C1D1E] dark:text-white">
-                    <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0"
-                      style={{ backgroundColor: study.accentHex }}
-                      aria-hidden="true"
-                    />
-                    <span>{study.outcomeMetric}</span>
-                  </div>
-                  <div className="text-[11px] sm:text-xs text-[#68696A] dark:text-white/55 mt-0.5 sm:mt-1">
-                    {study.specs.join(' · ')}
-                  </div>
-                </div>
-
                 <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
                   <motion.button
                     type="button"
@@ -168,7 +160,7 @@ const StackedCardView: React.FC<StackedCardViewProps> = ({ study, index, total, 
                     onClick={() => onRequestSimilar(study.niche)}
                     className="text-xs sm:text-sm font-medium text-[#434445] dark:text-white/75 hover:text-[#1C1D1E] dark:hover:text-[#F8B033] border-b border-black/25 dark:border-white/25 hover:border-[#1C1D1E] dark:hover:border-[#F8B033] pb-0.5 transition-colors duration-300 ease-out cursor-pointer"
                   >
-                    Book Similar
+                    Discuss your project
                   </button>
                 </div>
               </div>
@@ -182,22 +174,18 @@ const StackedCardView: React.FC<StackedCardViewProps> = ({ study, index, total, 
                 onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelectCaseStudy(study); } }}
                 className="relative w-full h-[185px] sm:h-[290px] lg:h-full rounded-[16px] md:rounded-[28px] bg-[#ECECEF] dark:bg-[#111215] border border-black/10 dark:border-white/12 ring-1 ring-inset ring-white/75 dark:ring-white/10 overflow-hidden cursor-pointer shadow-inner"
               >
-                <motion.div style={imageStyle} className={`${native ? 'native-stack-image ' : ''}absolute inset-0 will-change-transform transition-transform duration-700 ease-out group-hover:scale-[1.025]`}>
+                <motion.div style={imageStyle} className={`${native ? 'native-stack-image ' : ''}absolute inset-[5%] will-change-transform transition-transform duration-700 ease-out group-hover:scale-[1.025]`}>
                   <WorkVisual src={study.heroImage} sizes="(min-width: 1024px) 55vw, 95vw" alt={`${study.title} — ${study.roleTag}`} />
                 </motion.div>
                 <div className="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-white/5 pointer-events-none" />
               </div>
             </div>
-          </motion.div>
-        </motion.article>
-      </div>
-    </>
-  );
-};
+
+</div>;
 
 const NativeStackedProjectCard: React.FC<StackedProjectCardProps> = props => {
   const timeline = `--stack-${Math.min(props.index + 1, props.total - 1)}`;
-  const style = { animationTimeline: timeline, animationRange: 'cover 36% cover calc(100% - 110px)' } as MotionStyle;
+  const style = { animationTimeline: timeline, animationRange: 'cover 36% cover calc(100% - 110px)', '--stack-timeline':timeline } as MotionStyle;
   return <StackedCardView {...props} native articleStyle={style} imageStyle={style} />;
 };
 
@@ -209,6 +197,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
   projects = CASE_STUDIES,
   reelGallery = REEL_GALLERY,
   copy = DEFAULT_SITE_COPY,
+  featured = false,
 }) => {
   const reducedMotion = useReducedMotion();
   const nativeStack = !reducedMotion && !(import.meta.env.DEV && new URLSearchParams(location.search).has('legacy')) && typeof CSS !== 'undefined' && CSS.supports('animation-timeline', '--stack-0') && CSS.supports('timeline-scope', '--stack-0') && CSS.supports('animation-range', 'cover 36% cover calc(100% - 110px)');
@@ -218,9 +207,9 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
   const filteredStudies = React.useMemo(
     () =>
       activeFilter === 'all'
-        ? projects
+        ? featured ? projects.slice(0,4) : projects
         : projects.filter((item) => item.niche === activeFilter),
-    [activeFilter, projects]
+    [activeFilter, projects, featured]
   );
 
   const [page, setPage] = React.useState(0);
@@ -292,7 +281,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
               </h2>
             </div>
 
-            <div
+            {!featured && <div
               role="tablist"
               aria-label="Filter projects by specialty"
               className="flex flex-nowrap items-center gap-4 sm:gap-5 xl:gap-4 2xl:gap-5 overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-0.5 shrink-0"
@@ -323,7 +312,8 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
                   </button>
                 );
               })}
-            </div>
+            </div>}
+            {featured && <a href="/work/" className="studio-button">Explore all projects</a>}
           </div>
 
           <div className="mt-7 sm:mt-10 pb-4 sm:pb-6">
@@ -345,13 +335,13 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
               })}
             </AnimatePresence>
           </div>
-          <nav aria-label="Project pages" className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-black/10 dark:border-white/15">
+          {!featured && <nav aria-label="Project pages" className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-black/10 dark:border-white/15">
             <p className="text-sm text-[#68696A] dark:text-white/65" aria-live="polite">{filteredStudies.length ? currentPage * 6 + 1 : 0}–{Math.min((currentPage + 1) * 6, filteredStudies.length)} of {filteredStudies.length} projects</p>
             {pageCount > 1 && <div className="flex gap-3">
               <button type="button" disabled={currentPage === 0} onClick={() => turnPage(currentPage - 1)} className="rounded-full border border-current px-5 py-2.5 text-sm disabled:opacity-30 disabled:cursor-default hover:enabled:bg-[#F8B033] hover:enabled:text-[#1C1D1E] transition-colors cursor-pointer">Previous</button>
               <button type="button" disabled={currentPage >= pageCount - 1} onClick={() => turnPage(currentPage + 1)} className="rounded-full border border-current px-5 py-2.5 text-sm disabled:opacity-30 disabled:cursor-default hover:enabled:bg-[#F8B033] hover:enabled:text-[#1C1D1E] transition-colors cursor-pointer">Next projects</button>
             </div>}
-          </nav>
+          </nav>}
         </div>
       </section>
 

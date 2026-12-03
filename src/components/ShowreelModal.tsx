@@ -168,7 +168,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
                         Covering {activeService.number} / {activeService.title}
                       </div>
                       <h3 className="font-display text-xl sm:text-4xl font-bold tracking-tight text-white">
-                        One studio. {safeServices.length} specialties built around your goals.
+                        Specialist designers, brought together around your project.
                       </h3>
                       <p className="mt-2 text-xs sm:text-base text-white/75 leading-relaxed max-w-lg">
                         {activeService.tagline}

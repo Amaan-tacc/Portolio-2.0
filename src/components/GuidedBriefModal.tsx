@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, Check, Copy, Mail, X } from 'lucide-react';
 import { SERVICE_DISCIPLINES, STUDIO_BRAND } from '../data/studioData';
@@ -61,9 +61,15 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
   const [submitted, setSubmitted] = useState(false);
   const [sendState, setSendState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [sendError, setSendError] = useState('');
+  const sendingRef=useRef(false);
+  const dialogRef=useRef<HTMLDivElement>(null);
+  const [previewSent,setPreviewSent]=useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
 
   useEffect(() => {
+    if (isOpen) {
+      setSendState('idle');setSendError('');setSubmitted(false);setPreviewSent(false);
+    }
     if (isOpen && prefilledNiche) {
       setSubmitted(false);
       setForm((prev) => ({
@@ -82,14 +88,20 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
   }, [form]);
 
   useEffect(() => {
+    if(!isOpen)return;
+    const previous=document.activeElement as HTMLElement;
+    const background=[...document.querySelectorAll<HTMLElement>('.studio-canvas-bg > *')].filter(node=>!node.contains(dialogRef.current));const oldInert=background.map(node=>node.inert);background.forEach(node=>node.inert=true);
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !sendingRef.current) onClose();
+      if(e.key==='Tab'){const nodes=dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input,textarea,[tabindex="0"]');if(!nodes?.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
     };
+    const timer=isOpen?setTimeout(()=>dialogRef.current?.focus(),80):undefined;
     if (isOpen) {
       window.addEventListener('keydown', handleEsc);
       document.body.style.overflow = 'hidden';
     }
     return () => {
+      clearTimeout(timer);background.forEach((node,i)=>node.inert=oldInert[i]);previous?.focus();
       window.removeEventListener('keydown', handleEsc);
       document.body.style.overflow = '';
     };
@@ -108,7 +120,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
     }
   };
 
-  const validateAndSubmit = (e: React.FormEvent) => {
+  const validateAndSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: {
       name?: string;
@@ -122,10 +134,10 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
     }
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(form.email.trim())) {
-      nextErrors.email = 'Please enter a valid work email address.';
+      nextErrors.email = 'Please enter a valid email address.';
     }
-    if (form.niches.length === 0) {
-      nextErrors.niches = 'Select at least one studio specialty.';
+    if (form.niches.length === 0 && form.details.trim().length < 20) {
+      nextErrors.niches = 'Choose a service, or describe your project in the notes.';
     }
     if (form.budget === 'Custom' && !form.customBudget.trim()) {
       nextErrors.customBudget = 'Please enter your custom budget amount.';
@@ -133,13 +145,12 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      requestAnimationFrame(()=>dialogRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
 
     setErrors({});
-    setSendState('idle');
-    setSendError('');
-    setSubmitted(true);
+    await handleSendBrief();
   };
 
   const resolvedBudget =
@@ -155,7 +166,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
     `Client Name: ${form.name}`,
     `Email: ${form.email}`,
     form.organization ? `Company / Organization: ${form.organization}` : null,
-    `Specialties Needed: ${selectedLabels}`,
+    `Services requested: ${selectedLabels}`,
     `Target Timeline: ${form.timeline}`,
     `Estimated Budget: ${resolvedBudget}`,
     form.details ? `Project Notes: ${form.details}` : null,
@@ -164,21 +175,23 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
     .join('\n');
 
   const handleSendBrief = async () => {
-    if (sendState === 'sending' || sendState === 'sent') return;
+    if (sendingRef.current || sendState === 'sent') return;
+    sendingRef.current=true;
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
     setSendState('sending'); setSendError('');
     try {
       const response = await fetch('/api/brief.php', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        signal:controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: form.name, email: form.email, brief: formattedBriefText }),
       });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'Unable to send. Please try again.');
-      setSendState('sent');
-      window.localStorage.removeItem(STORAGE_KEY);
+      setPreviewSent(result.preview===true);setSendState('sent');setSubmitted(true);requestAnimationFrame(()=>dialogRef.current?.focus());
+      try{window.localStorage.removeItem(STORAGE_KEY);}catch{/* Delivery already succeeded. */}
     } catch (error) {
       setSendState('error');
-      setSendError(error instanceof Error ? error.message : 'Unable to send. Please try again.');
-    }
+      setSendError(error instanceof DOMException && error.name==='AbortError' ? 'The request timed out. Please contact us before retrying if you are unsure it arrived.' : 'Your brief could not be sent. Your details are still here—please try again or email '+brand.email+'.');
+    } finally{clearTimeout(timeout);sendingRef.current=false;}
   };
 
   const handleCopySummary = async () => {
@@ -198,14 +211,14 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label="Start a Project Brief"
+          aria-labelledby="brief-title"
         >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            onClick={onClose}
+            onClick={()=>{if(!sendingRef.current)onClose();}}
             className="fixed inset-0 bg-black/65 backdrop-blur-xl"
           />
 
@@ -215,6 +228,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
             exit={{ opacity: 0, scale: 0.95, y: 18 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             data-lenis-prevent
+            ref={dialogRef}
             tabIndex={-1}
             className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto overscroll-contain [touch-action:pan-y] rounded-[24px] sm:rounded-[28px] bg-white/88 dark:bg-[#191B1E]/88 backdrop-blur-2xl text-[#1C1D1E] dark:text-white shadow-2xl border border-black/10 dark:border-white/14 ring-1 ring-inset ring-white/45 dark:ring-white/10"
           >
@@ -224,8 +238,8 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                 <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#68696A] dark:text-white/55">
                   Amaanity Studio · Brief
                 </div>
-                <h2 className="font-display text-lg sm:text-2xl font-bold tracking-tight mt-0.5">
-                  {submitted ? 'Project Brief Ready' : 'Start a Project'}
+                <h2 id="brief-title" className="font-display text-lg sm:text-2xl font-bold tracking-tight mt-0.5">
+                  {submitted ? (previewSent?'Preview complete':'Brief sent') : 'Tell us about your project'}
                 </h2>
               </div>
               <motion.button
@@ -233,7 +247,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                 whileHover={{ scale: 1.08, rotate: 90 }}
                 whileTap={{ scale: 0.92 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                onClick={onClose}
+                onClick={()=>{if(!sendingRef.current)onClose();}}
                 aria-label="Close project brief modal"
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/55 dark:bg-white/10 backdrop-blur-xl border border-black/10 dark:border-white/15 ring-1 ring-inset ring-white/45 dark:ring-white/10 flex items-center justify-center hover:bg-[#1C1D1E] dark:hover:bg-white hover:text-white dark:hover:text-[#1C1D1E] transition-colors duration-300 ease-out cursor-pointer"
               >
@@ -246,19 +260,19 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                 <div className="rounded-2xl bg-[#F8B033] p-5 sm:p-6 text-[#1C1D1E] ring-1 ring-inset ring-white/35">
                   <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider mb-2">
                     <Check className="w-4 h-4" />
-                    <span>{sendState === 'sent' ? 'Brief sent' : 'Brief ready to send'}</span>
+                    <span>{previewSent?'Local preview · no email sent':'Brief sent'}</span>
                   </div>
                   <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
                     Thank you, {form.name}.
                   </h3>
                   <p className="mt-1.5 text-xs sm:text-sm text-black/85 leading-relaxed">
-                    {sendState === 'sent' ? 'Your brief has been submitted. We’ll reply to your email within 24 hours.' : 'Review your brief, then send it directly to our inbox below.'}
+                    {previewSent?'The submission flow worked. This local preview does not send real email.':'Your brief has been sent to Amaan. We’ll reply to the email address you provided.'}
                   </p>
                 </div>
 
                 <div className="rounded-2xl bg-white/60 dark:bg-white/[0.06] backdrop-blur-xl border border-black/10 dark:border-white/12 ring-1 ring-inset ring-white/45 dark:ring-white/10 p-4 sm:p-5 space-y-2 text-xs sm:text-sm">
                   <div className="flex justify-between gap-4">
-                    <span className="text-[#68696A] dark:text-white/55">Specialties</span>
+                    <span className="text-[#68696A] dark:text-white/55">Services</span>
                     <span className="font-semibold text-right">{selectedLabels}</span>
                   </div>
                   <div className="flex justify-between gap-4">
@@ -278,13 +292,6 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                 {sendError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{sendError}</p>}
                 <div aria-live="polite" className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                   <button
-                    type="button" onClick={handleSendBrief} disabled={sendState === 'sending' || sendState === 'sent'}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#1C1D1E]/90 dark:bg-white/90 backdrop-blur-xl ring-1 ring-inset ring-white/20 dark:ring-black/10 text-white dark:text-[#1C1D1E] px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold hover:bg-[#F8B033] dark:hover:bg-[#F8B033] hover:text-[#1C1D1E] hover:scale-[1.03] active:scale-[0.97] transition-all duration-350 ease-out"
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>{sendState === 'sending' ? 'Sending…' : sendState === 'sent' ? 'Brief sent ✓' : 'Send to amaan@amaanity.com'}</span>
-                  </button>
-                  <button
                     type="button"
                     onClick={handleCopySummary}
                     className="inline-flex items-center gap-2 rounded-full bg-white/55 dark:bg-white/[0.07] backdrop-blur-xl border border-black/10 dark:border-white/14 ring-1 ring-inset ring-white/45 dark:ring-white/10 px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold hover:bg-white/85 dark:hover:bg-white/16 active:scale-95 transition-all duration-300 ease-out cursor-pointer"
@@ -301,20 +308,14 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                       </>
                     )}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="text-xs sm:text-sm font-medium text-[#68696A] dark:text-white/60 hover:text-[#1C1D1E] dark:hover:text-white transition-colors duration-300 ease-out px-2 py-2 cursor-pointer"
-                  >
-                    Edit Details
-                  </button>
+                  <button type="button" className="studio-button" onClick={onClose}>Done</button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={validateAndSubmit} className="p-4 sm:p-8 space-y-5 sm:space-y-6" noValidate>
+              <form aria-busy={sendState==='sending'} onSubmit={validateAndSubmit} className="p-4 sm:p-8 space-y-5 sm:space-y-6" noValidate><fieldset disabled={sendState==='sending'} className="contents">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-[#68696A] dark:text-white/55 mb-2">
-                    1. Specialties *
+                    1. What do you need?
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {activeServices.map((service) => {
@@ -323,6 +324,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                         <button
                           key={service.id}
                           type="button"
+                          aria-pressed={selected}
                           onClick={() => toggleNiche(service.id)}
                           className={`flex items-center justify-between gap-3 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-left text-xs sm:text-sm font-medium border backdrop-blur-xl ring-1 ring-inset transition-all duration-300 ease-out cursor-pointer ${
                             selected
@@ -353,6 +355,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                         <button
                           key={option}
                           type="button"
+                          aria-pressed={form.timeline===option}
                           onClick={() => setForm((prev) => ({ ...prev, timeline: option }))}
                           className={`w-full rounded-xl px-3.5 sm:px-4 py-2 sm:py-2.5 text-left text-xs sm:text-sm font-medium border backdrop-blur-xl ring-1 ring-inset transition-all duration-300 ease-out cursor-pointer tabular-nums ${
                             form.timeline === option
@@ -377,6 +380,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                         return (
                           <button
                             key={option}
+                            aria-pressed={active}
                             type="button"
                             onClick={() => {
                               setForm((prev) => ({ ...prev, budget: option }));
@@ -417,6 +421,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                                   setErrors((prev) => ({ ...prev, customBudget: undefined }));
                                 }
                               }}
+                              aria-label="Custom budget" maxLength={100}
                               placeholder="Enter custom value (e.g. $800 or $22k)"
                               className="w-full rounded-xl border border-[#1C1D1E] dark:border-[#F8B033] bg-white/80 dark:bg-white/[0.06] backdrop-blur-md px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm text-[#1C1D1E] dark:text-white focus:outline-none tabular-nums"
                             />
@@ -438,10 +443,10 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                       htmlFor="brief-name"
                       className="block text-xs font-bold uppercase tracking-wider text-[#68696A] dark:text-white/55 mb-1.5"
                     >
-                      Your Name *
+                      Your name *
                     </label>
                     <input
-                      id="brief-name"
+                      id="brief-name" autoComplete="name" maxLength={100} aria-invalid={!!errors.name}
                       type="text"
                       value={form.name}
                       onChange={(e) => {
@@ -461,10 +466,10 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                       htmlFor="brief-email"
                       className="block text-xs font-bold uppercase tracking-wider text-[#68696A] dark:text-white/55 mb-1.5"
                     >
-                      Work Email *
+                      Email *
                     </label>
                     <input
-                      id="brief-email"
+                      id="brief-email" autoComplete="email" maxLength={254} aria-invalid={!!errors.email}
                       type="email"
                       value={form.email}
                       onChange={(e) => {
@@ -488,7 +493,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                     Company / Studio (Optional)
                   </label>
                   <input
-                    id="brief-org"
+                    id="brief-org" autoComplete="organization" maxLength={150}
                     type="text"
                     value={form.organization}
                     onChange={(e) => setForm((prev) => ({ ...prev, organization: e.target.value }))}
@@ -505,7 +510,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                     Project Notes
                   </label>
                   <textarea
-                    id="brief-details"
+                    id="brief-details" maxLength={8000}
                     rows={3}
                     value={form.details}
                     onChange={(e) => setForm((prev) => ({ ...prev, details: e.target.value }))}
@@ -514,22 +519,23 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                   />
                 </div>
 
+                {sendError && <p role="alert" className="text-sm font-medium">{sendError}</p>}
                 <div className="pt-3 flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-t border-black/10 dark:border-white/12">
                   <span className="text-xs text-[#68696A] dark:text-white/55">
-                    Reply from {brand.email} within 24h
+                    Sends directly to {brand.email}
                   </span>
                   <motion.button
-                    type="submit"
+                    type="submit" disabled={sendState==='sending'}
                     whileHover={{ scale: 1.03, y: -1 }}
                     whileTap={{ scale: 0.96 }}
                     transition={{ type: 'spring', stiffness: 280, damping: 24 }}
                     className="group inline-flex items-center gap-2 rounded-full bg-[#1C1D1E]/90 dark:bg-white/92 backdrop-blur-xl ring-1 ring-inset ring-white/20 dark:ring-black/10 text-white dark:text-[#1C1D1E] px-6 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold hover:bg-[#F8B033] dark:hover:bg-[#F8B033] hover:text-[#1C1D1E] transition-colors duration-350 ease-out cursor-pointer"
                   >
-                    <span>Generate Project Brief</span>
+                    <span>{sendState==='sending'?'Sending…':'Generate & send brief'}</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </motion.button>
                 </div>
-              </form>
+              </fieldset></form>
             )}
           </motion.div>
         </div>

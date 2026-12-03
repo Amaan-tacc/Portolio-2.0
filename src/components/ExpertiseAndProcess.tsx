@@ -35,27 +35,10 @@ interface ExpertiseAndProcessProps {
   copy?: SiteCopyConfig;
 }
 
-export const ExpertiseAndProcess: React.FC<ExpertiseAndProcessProps> = React.memo(({
-  onScopeService,
-  services = SERVICE_DISCIPLINES,
-  processSteps = PROCESS_STEPS,
-  testimonials = TESTIMONIALS,
-  brand = STUDIO_BRAND,
-  copy = DEFAULT_SITE_COPY,
-}) => {
-  const [expandedId, setExpandedId] = useState<NicheId | null>('brand-identity');
-
-  const aboutRef = useRef<HTMLElement>(null);
-  const { scrollYProgress: aboutScroll } = useScroll({
-    target: aboutRef,
-    offset: ['start end', 'end start'],
-  });
-  const smoothAboutScroll = useSpring(aboutScroll, { stiffness: 100, damping: 24 });
-  const avatarImgY = useTransform(smoothAboutScroll, [0, 1], [6, 0]);
-
-  return (
-    <div className="bg-transparent text-[#1C1D1E] dark:text-white transition-colors duration-500">
-      {/* Section 1: Sticky Left Heading + Slow Expandable Capabilities */}
+export const ExpertiseAndProcess: React.FC<ExpertiseAndProcessProps> = (props) => <><ServicesSection {...props}/><StudioAbout {...props}/><ReviewsSection {...props}/></>;
+export const ServicesSection: React.FC<ExpertiseAndProcessProps> = ({onScopeService, services=SERVICE_DISCIPLINES, copy=DEFAULT_SITE_COPY}) => {
+ const [expandedId,setExpandedId]=useState<NicheId|null>('brand-identity');
+ return (<div>      {/* Section 1: Sticky Left Heading + Slow Expandable Capabilities */}
       <section
         id="specialties"
         className="scroll-mt-20 sm:scroll-mt-24 py-12 sm:py-20 border-t border-[#DEDEDE] dark:border-white/10"
@@ -181,7 +164,18 @@ export const ExpertiseAndProcess: React.FC<ExpertiseAndProcessProps> = React.mem
         </div>
       </section>
 
-      {/* Section 2: Centered Founder Card + Staggered Process Steps */}
+</div>);
+};
+export const StudioAbout: React.FC<ExpertiseAndProcessProps> = ({brand=STUDIO_BRAND,copy=DEFAULT_SITE_COPY,processSteps=PROCESS_STEPS}) => {
+  const aboutRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: aboutScroll } = useScroll({
+    target: aboutRef,
+    offset: ['start end', 'end start'],
+  });
+  const smoothAboutScroll = useSpring(aboutScroll, { stiffness: 100, damping: 24 });
+  const avatarImgY = useTransform(smoothAboutScroll, [0, 1], [6, 0]);
+
+ return (<div>      {/* Section 2: Centered Founder Card + Staggered Process Steps */}
       <section
         ref={aboutRef}
         id="about"
@@ -250,7 +244,7 @@ export const ExpertiseAndProcess: React.FC<ExpertiseAndProcessProps> = React.mem
             </div>
           </motion.div>
 
-          <div>
+          <div id="process" className="scroll-mt-28">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -271,7 +265,9 @@ export const ExpertiseAndProcess: React.FC<ExpertiseAndProcessProps> = React.mem
         </div>
       </section>
 
-      {/* Section 3: Client Proof */}
+</div>);
+};
+export const ReviewsSection: React.FC<ExpertiseAndProcessProps> = ({copy=DEFAULT_SITE_COPY,testimonials=TESTIMONIALS}) => (<div>      {/* Section 3: Client Proof */}
       <section id="reviews" className="scroll-mt-20 sm:scroll-mt-24 py-12 sm:py-20">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
           <motion.div
@@ -291,7 +287,4 @@ export const ExpertiseAndProcess: React.FC<ExpertiseAndProcessProps> = React.mem
 
           <ReviewRows reviews={testimonials} />
         </div>
-      </section>
-    </div>
-  );
-});
+      </section></div>);

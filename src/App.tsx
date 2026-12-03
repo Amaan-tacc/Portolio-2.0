@@ -3,17 +3,18 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { motion, MotionConfig, useScroll, useSpring } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { MobileDock } from './components/MobileDock';
-import { HeroSection } from './components/HeroSection';
-import { ManifestoAndMetrics } from './components/ManifestoAndMetrics';
-import { SelectedWorks } from './components/SelectedWorks';
-import { ExpertiseAndProcess } from './components/ExpertiseAndProcess';
 import { FooterCTA } from './components/FooterCTA';
-const CaseStudyDrawer = lazy(() => import('./components/CaseStudyDrawer').then(m => ({ default: m.CaseStudyDrawer })));
+const HomePage=lazy(()=>import('./pages/HomePage'));
+const WorkPage=lazy(()=>import('./pages/WorkPage'));
+const ProjectPage=lazy(()=>import('./pages/ProjectPage'));
+const AboutPage=lazy(()=>import('./pages/StudioPage'));
+const NotFoundPage=lazy(()=>import('./pages/StudioPages').then(m=>({default:m.NotFoundPage})));
+import { navigateTo, projectHref, useStudioRouter } from './lib/studioRouter';
 const GuidedBriefModal = lazy(() => import('./components/GuidedBriefModal').then(m => ({ default: m.GuidedBriefModal })));
 const ShowreelModal = lazy(() => import('./components/ShowreelModal').then(m => ({ default: m.ShowreelModal })));
 const AdminPortal = lazy(() => import('./components/AdminPortal').then(m => ({ default: m.AdminPortal })));
@@ -23,12 +24,7 @@ import { CaseStudy, NicheId, SiteContentBundle } from './types/studio';
 
 const THEME_STORAGE_KEY = 'amaanity_theme_mode';
 
-function isCurrentlyAdminRoute(): boolean {
-  if (typeof window === 'undefined') return false;
-  const path = window.location.pathname.replace(/\/+$/, '');
-  return path === '/admin' || window.location.hash === '#/admin';
-}
-
+function safeDecode(value:string) {try{return decodeURIComponent(value);}catch{return '';}}
 function useOpened(open: boolean) {
   const [opened, setOpened] = useState(open);
   useEffect(() => { if (open) setOpened(true); }, [open]);
@@ -47,21 +43,19 @@ export default function App() {
     }
   });
 
-  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => isCurrentlyAdminRoute());
+  const route=useStudioRouter();
+  const isAdminRoute=route.pathname==='/admin'||route.hash==='#/admin';
   const [siteContent, setSiteContent] = useState<SiteContentBundle>(DEFAULT_SITE_CONTENT);
   const [projects, setProjects] = useState<CaseStudy[]>(CASE_STUDIES);
 
-  const [activeFilter, setActiveFilter] = useState<'all' | NicheId>('all');
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
+  const setSelectedCaseStudy=useCallback((study:CaseStudy)=>navigateTo(projectHref(study.id)),[]);
   const [briefOpen, setBriefOpen] = useState(false);
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [prefilledNiche, setPrefilledNiche] = useState<NicheId | null>(null);
   const briefMounted = useOpened(briefOpen);
   const reelMounted = useOpened(showreelOpen);
-  const caseMounted = useOpened(selectedCaseStudy !== null);
   const closeBrief = useCallback(() => setBriefOpen(false), []);
   const closeReel = useCallback(() => setShowreelOpen(false), []);
-  const closeCase = useCallback(() => setSelectedCaseStudy(null), []);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -78,17 +72,55 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Listen to browser navigation for hidden /admin URL
-  useEffect(() => {
-    const syncRoute = () => setIsAdminRoute(isCurrentlyAdminRoute());
-    window.addEventListener('popstate', syncRoute);
-    window.addEventListener('hashchange', syncRoute);
-    return () => {
-      window.removeEventListener('popstate', syncRoute);
-      window.removeEventListener('hashchange', syncRoute);
-    };
-  }, []);
+  useLayoutEffect(()=>{
+    setBriefOpen(false);setShowreelOpen(false);
+    const saved=history.state?.studioScroll||0;
+    const restore=()=>{lenisRef.current?.resize();window.scrollTo({top:saved,behavior:'instant'});lenisRef.current?.scrollTo(saved,{immediate:true});};
+    restore();document.getElementById('main-content')?.focus({preventScroll:true});
+    const root=document.getElementById('main-content');
+    const observer=new MutationObserver(()=>{if(root&&!root.querySelector('.page-loading')){requestAnimationFrame(restore);observer.disconnect();}});
+    if(root?.querySelector('.page-loading'))observer.observe(root,{childList:true,subtree:true});
+    return()=>observer.disconnect();
+  },[route.pathname,route.search]);
 
+  useEffect(()=>{
+    // Preserve old incoming section links by sending them to their new home.
+    const old:Record<string,string>={'#work':'/work/','#specialties':'/work/#capabilities','#about':'/studio/','#reviews':'/#reviews','#contact':'/studio/#contact'};
+    if(route.pathname==='/'&&route.hash&&old[route.hash]&&route.hash!=='#reviews')navigateTo(old[route.hash],true);
+  },[route.pathname,route.hash]);
+
+  useEffect(()=>{
+    const aliases:Record<string,string>={'/about':'/studio/','/contact':'/studio/#contact','/services':'/work/#capabilities'};
+    if(aliases[route.pathname])navigateTo(aliases[route.pathname],true);
+  },[route.pathname]);
+
+  useEffect(()=>{
+    const project=route.pathname.startsWith('/work/')?projects.find(p=>route.pathname===`/work/${p.id}`):null;
+    const titles:Record<string,string>={'/':'Amaanity Studio — Design from brief to final files','/work':'Design portfolio & services — Amaanity Studio','/studio':'Amaanity Design Studio — Team & contact'};
+    document.querySelector('meta[name="robots"]')?.setAttribute('content',project||titles[route.pathname]?'index,follow,max-image-preview:large':'noindex,follow');
+    document.title=project?`${project.title} — Amaanity Studio`:titles[route.pathname]||'Page not found — Amaanity';
+    const description=project?.summary || (route.pathname==='/work'?'Explore branding, books, print, digital products, game art and illustration by the Amaanity team.':route.pathname==='/studio'?'Start your design project with Amaanity. Contact Muhammad Amaan by email or WhatsApp, or send a project brief.':'A connected design team for brand identities, books, print, digital products, game art and illustration.');
+    document.querySelector('meta[name="description"]')?.setAttribute('content',description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);
+    const url='https://amaanity.com'+(route.pathname==='/'?'/':route.pathname+'/');
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href',url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content',url);
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content','https://amaanity.com'+(project?.heroImage||'/assets/amaanity/work/westvue.webp'));
+  },[route.pathname,projects]);
+
+  useEffect(()=>{
+    if(!route.hash || route.hash==='#/admin')return;
+    const scrollTarget=()=>{
+      const node=document.getElementById(route.hash.slice(1));
+      if(!node)return;
+      requestAnimationFrame(()=>{lenisRef.current?.resize();lenisRef.current?.scrollTo(node,{immediate:true,offset:-100});if(!lenisRef.current)node.scrollIntoView();});
+      observer.disconnect();
+    };
+    const observer=new MutationObserver(scrollTarget);
+    observer.observe(document.getElementById('root')!,{childList:true,subtree:true});scrollTarget();
+    return()=>observer.disconnect();
+  },[route.pathname,route.hash]);
   // Verify Firestore connection and subscribe to live CMS documents
   useEffect(() => {
     let disposed = false;
@@ -120,8 +152,13 @@ export default function App() {
       sync();
     }, { rootMargin: '150px' });
     elements.forEach(el => observer.observe(el));
+    const mutation=new MutationObserver(()=>{
+      document.querySelectorAll<HTMLElement>('.animate-marquee-left, .animate-marquee-right, .animate-ping').forEach(el=>{if(!visibility.has(el)){visibility.set(el,false);observer.observe(el);}});
+      visibility.forEach((_,el)=>{if(!el.isConnected){observer.unobserve(el);visibility.delete(el);}});
+    });
+    mutation.observe(document.getElementById('root')!,{childList:true,subtree:true});
     document.addEventListener('visibilitychange', sync);
-    return () => { observer.disconnect(); document.removeEventListener('visibilitychange', sync); };
+    return () => { mutation.disconnect(); observer.disconnect(); document.removeEventListener('visibilitychange', sync); };
   }, [isAdminRoute]);
 
   // Smooth inertial momentum scrolling on the public portfolio only
@@ -194,13 +231,13 @@ export default function App() {
 
   // Pause background inertial scroll when overlays are open
   useEffect(() => {
-    const hasModal = selectedCaseStudy !== null || briefOpen || showreelOpen;
+    const hasModal = briefOpen || showreelOpen;
     if (hasModal) {
       lenisRef.current?.stop();
     } else {
       lenisRef.current?.start();
     }
-  }, [selectedCaseStudy, briefOpen, showreelOpen]);
+  }, [briefOpen, showreelOpen]);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -217,20 +254,16 @@ export default function App() {
   const openReel = useCallback(() => setShowreelOpen(true), []);
   const toggleTheme = useCallback(() => setIsDark(previous => !previous), []);
 
-  const navigateHome = () => {
-    if (window.location.hash === '#/admin') {
-      window.location.hash = '';
-    }
-    window.history.pushState({}, '', '/');
-    setIsAdminRoute(false);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  };
+  const navigateHome=()=>navigateTo('/');
+  const refinedContent={...siteContent,copy:{...siteContent.copy,heroHeadingMain:'Good design.',heroHeadingHighlight:'Well delivered.',heroHeadingHighlightRoll:'Made together.',heroSubtitle:'Branding, books, print and game art. Made by our team, led by Amaan.',heroSecondaryCta:'Explore the work',videoHeadline:'Meet the person leading your project',videoEyebrow:'Muhammad Amaan / Founder & Creative Lead',videoBadgeLabel:'Meet your creative lead',heroScrollLabel:'Meet the studio',manifestoText:'You bring the brief. We design, refine and deliver.',specialtiesHeading:'Design around your brief.',specialtiesSubtitle:'From a single illustration to a complete brand or book series. Tell us what you need to make.',workHeading:'Selected work.',footerSubtitle:'Tell Amaan what you have in mind.',reviewsHeading:'Client reviews.',reviewsEyebrow:'In their words',footerTagline:'Branding · Books · Print · Digital design · Game art · Illustration'}};
+  const pageProps={projects,content:refinedContent,onOpenBrief:handleOpenBrief,onOpenReel:openReel,onSelectProject:setSelectedCaseStudy,search:route.search};
+  const page=route.pathname==='/'?<HomePage {...pageProps}/>:route.pathname==='/work'?<WorkPage {...pageProps}/>:route.pathname.startsWith('/work/')?<ProjectPage {...pageProps} projectId={safeDecode(route.pathname.slice(6))}/>:route.pathname==='/studio'?<AboutPage {...pageProps}/>:route.pathname==='/about'||route.pathname==='/contact'||route.pathname==='/services'?<div className="page-loading" role="status">Opening the studio...</div>:<NotFoundPage/>;
 
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         {isAdminRoute ? (
-          <Suspense fallback={<div className="p-8">Loading studio…</div>}><AdminPortal
+          <Suspense fallback={<div className="p-8">Loading studioâ€¦</div>}><AdminPortal
             isDark={isDark}
             onToggleDark={toggleTheme}
             siteContent={siteContent}
@@ -256,52 +289,26 @@ export default function App() {
             />
 
             <div className="relative z-10">
+              <a className="skip-link" href="#main-content">Skip to content</a>
               <Navbar
+                currentPath={route.pathname}
                 isDark={isDark}
                 onToggleDark={toggleTheme}
                 onOpenBrief={openBrief}
                 brand={siteContent.brand}
               />
 
-              <main>
-                <HeroSection
-                  onOpenBrief={openBrief}
-                  onOpenShowreel={openReel}
-                  onSelectCaseStudy={setSelectedCaseStudy}
-                  copy={siteContent.copy}
-                  brand={siteContent.brand}
-                />
-
-                <ManifestoAndMetrics
-                  manifestoText={siteContent.copy.manifestoText}
-                  metrics={siteContent.metrics}
-                  sectors={siteContent.sectors}
-                />
-
-                <SelectedWorks
-                  activeFilter={activeFilter}
-                  onFilterChange={setActiveFilter}
-                  onSelectCaseStudy={setSelectedCaseStudy}
-                  onRequestSimilar={handleOpenBrief}
-                  projects={projects}
-                  reelGallery={siteContent.reelGallery}
-                  copy={siteContent.copy}
-                />
-
-                <ExpertiseAndProcess
-                  onScopeService={handleOpenBrief}
-                  services={siteContent.services}
-                  processSteps={siteContent.processSteps}
-                  testimonials={siteContent.testimonials}
-                  brand={siteContent.brand}
-                  copy={siteContent.copy}
-                />
+              <main id="main-content" tabIndex={-1}>
+                <Suspense fallback={<div className="page-loading" role="status">Loading the studio…</div>}>
+                  <motion.div key={route.pathname} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} transition={{duration:.25,ease:[.16,1,.3,1]}}>{page}</motion.div>
+                </Suspense>
               </main>
 
               <FooterCTA
+                compact={route.pathname === "/studio"}
                 onOpenBrief={handleOpenBrief}
                 brand={siteContent.brand}
-                copy={siteContent.copy}
+                copy={refinedContent.copy}
               />
             </div>
 
@@ -322,12 +329,6 @@ export default function App() {
 
             </Suspense>
             <Suspense fallback={null}>
-            {caseMounted && <CaseStudyDrawer
-              study={selectedCaseStudy}
-              onClose={closeCase}
-              onRequestSimilar={handleOpenBrief}
-            />}
-
             </Suspense>
             <Suspense fallback={null}>
             {briefMounted && <GuidedBriefModal

@@ -253,6 +253,10 @@ export function subscribeToProjects(
       const migrated = [...byId.values()].map(p => {
         const bundled = CASE_STUDIES.find(item => item.id === p.id);
         if (!bundled) return p;
+        const artworkUpdates:Record<string,string>={"/assets/amaanity/work/creating-talents.webp": "/assets/refined/books-wide-v3.webp", "/assets/amaanity/gallery/lead-01__academic-interior-mockup.webp": "/assets/refined/books-wide-v3.webp", "/assets/amaanity/gallery/menu-01__cafe-menu-pair.webp": "/assets/refined/cafe-menus-wide-v2.webp"};
+        if(p.id==='creating-talents'||p.id==='cafe-menu-design')return {...p,heroImage:artworkUpdates[p.heroImage]||p.heroImage,galleryImages:p.galleryImages.map(url=>artworkUpdates[url]||url)};
+        if(p.id==='westvue-identity'){const old=['/assets/amaanity/work/westvue.webp','/assets/amaanity/gallery/brand-01__08.webp'];return {...p,heroImage:old.includes(p.heroImage)?'/assets/refined/westvue-wide-v2.webp':p.heroImage,galleryImages:p.galleryImages.map(url=>old.includes(url)?'/assets/refined/westvue-wide-v2.webp':url)};}
+        if(p.id==='team-mascotboy')return {...p,heroImage:p.heroImage.replace('/mascotboy-workwear.webp','/mascotboy-workwear-v2.webp'),galleryImages:p.galleryImages.filter(url=>!url.endsWith('/f0218.webp')).map(url=>url.replace('/mascotboy-workwear.webp','/mascotboy-workwear-v2.webp'))};
         if (p.id === 'game-art-pipeline' && p.heroImage.includes('/game-art.jpg')) return bundled;
         if (p.id === 'ennoshi-bluoom-print' && p.title === 'EnnoShi & Print') return bundled;
         if (p.id === 'far-organics-packaging') return {...p,galleryImages:p.galleryImages.filter(url => !url.includes('ennoshi'))};

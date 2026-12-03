@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+local-preview.mjs
+
+framing-qa.html
+src/framingQA.tsx
+portfolio-publication.json

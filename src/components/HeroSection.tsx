@@ -134,7 +134,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
             </motion.button>
 
             <a
-              href="#work"
+              href="/work/"
               className="inline-flex items-center gap-2 rounded-full bg-white/45 dark:bg-white/[0.07] backdrop-blur-2xl border border-black/10 dark:border-white/15 ring-1 ring-inset ring-white/50 dark:ring-white/10 px-6 py-3 sm:py-3.5 text-sm sm:text-base font-semibold text-[#1C1D1E] dark:text-white hover:bg-white/75 dark:hover:bg-white/16 hover:scale-[1.03] hover:-translate-y-0.5 active:scale-[0.97] hover:shadow-md transition-all duration-350 ease-out shadow-xs"
             >
               <span>{copy.heroSecondaryCta}</span>

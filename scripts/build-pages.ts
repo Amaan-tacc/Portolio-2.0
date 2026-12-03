@@ -1,0 +1,29 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { CASE_STUDIES } from '../src/data/studioData';
+
+const shell=readFileSync('dist/index.html','utf8');
+const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+const routes=[
+ {path:'/',title:'Amaanity Studio — Design from brief to final files',description:'A connected design team for brand identities, books, print, digital products, game art and illustration.'},
+ {path:'/work/',title:'Selected work — Amaanity Studio',description:'Explore branding, books, print, digital products, game art and illustration by the Amaanity team.'},
+ {path:'/studio/',title:'Amaanity Design Studio — Team, process & contact',description:'Meet the design team behind Amaanity. Contact Muhammad Amaan for branding, books, print, game art and illustration. Based in Lahore, working worldwide.'},
+ ...CASE_STUDIES.map(p=>({path:`/work/${p.id}/`,title:`${p.title} — Amaanity Studio`,description:p.summary,image:p.heroImage})),
+];
+for (const route of routes) {
+ const canonical='https://amaanity.com'+route.path;
+ let html=shell.replace(/<title>.*?<\/title>/,`<title>${escape(route.title)}</title>`)
+ .replace(/(<meta name="description" content=")[^"]*/,`$1${escape(route.description)}`)
+ .replace(/(<meta property="og:title" content=")[^"]*/,`$1${escape(route.title)}`)
+ .replace(/(<meta property="og:description" content=")[^"]*/,`$1${escape(route.description)}`)
+ .replace(/(<link rel="canonical" href=")[^"]*/,`$1${canonical}`)
+ .replace(/(<meta property="og:url" content=")[^"]*/,`$1${canonical}`);
+ if('image' in route) html=html.replace(/(<meta property="og:image" content=")[^"]*/,`$1https://amaanity.com${route.image}`);
+ if(route.path!=='/')html=html.replace(/\s*<link rel="preload" as="image"[^>]*>/,'');
+ const links=route.path==='/work/'?CASE_STUDIES.map(p=>`<li><a href="/work/${p.id}/">${escape(p.title)}</a></li>`).join(''):'';
+ html=html.replace('<div id="root"></div>',`<div id="root"></div><noscript><main><h1>${escape(route.title)}</h1><p>${escape(route.description)}</p><nav><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/work/#capabilities">Services</a> · <a href="/studio/">Studio &amp; contact</a></nav>${links?`<ul>${links}</ul>`:''}<p>Contact <a href="mailto:amaan@amaanity.com">amaan@amaanity.com</a>.</p></main></noscript>`);
+ const folder='dist'+(route.path==='/'?'':route.path.slice(0,-1));mkdirSync(folder,{recursive:true});writeFileSync(folder+'/index.html',html);
+}
+writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>`<url><loc>https://amaanity.com${r.path}</loc></url>`).join('')+'</urlset>');
+console.log(`Prepared ${routes.length} static entry pages with individual metadata. Local preview only; no deployment.`);
+
+for(const [alias,target] of Object.entries({'services':'/work/#capabilities','about':'/studio/','contact':'/studio/#contact'})){mkdirSync('dist/'+alias,{recursive:true});writeFileSync('dist/'+alias+'/index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${target}"><link rel="canonical" href="https://amaanity.com${target.split('#')[0]}"><title>Opening Amaanity</title></head><body><a href="${target}">Continue to Amaanity</a></body></html>`);}
