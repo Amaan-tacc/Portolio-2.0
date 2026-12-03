@@ -130,7 +130,7 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
                   </div>
                 </div>
 
-                <a href={activeImage} target="_blank" rel="noopener noreferrer" className="inline-block text-xs sm:text-sm text-[#68696A] dark:text-white/65 underline underline-offset-4 hover:text-[#95600B] dark:hover:text-[#F8B033] transition-colors">
+                <a href={activeImage} target="_blank" rel="noopener noreferrer" className="inline-block text-xs sm:text-sm text-[#68696A] dark:text-white/65 underline underline-offset-4 hover:text-[#F8B033] dark:hover:text-[#F8B033] transition-colors">
                   Open full-size image
                 </a>
 
