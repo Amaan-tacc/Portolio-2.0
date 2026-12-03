@@ -99,14 +99,14 @@ export default function App() {
     const titles:Record<string,string>={'/':'Amaanity Studio — Design from brief to final files','/work':'Design portfolio & services — Amaanity Studio','/studio':'Amaanity Design Studio — Team & contact'};
     document.querySelector('meta[name="robots"]')?.setAttribute('content',project||titles[route.pathname]?'index,follow,max-image-preview:large':'noindex,follow');
     document.title=project?`${project.title} — Amaanity Studio`:titles[route.pathname]||'Page not found — Amaanity';
-    const description=project?.summary || (route.pathname==='/work'?'Explore branding, books, print, digital products, game art and illustration by the Amaanity team.':route.pathname==='/studio'?'Start your design project with Amaanity. Contact Muhammad Amaan by email or WhatsApp, or send a project brief.':'A connected design team for brand identities, books, print, digital products, game art and illustration.');
+    const description=project?.summary || (route.pathname==='/work'?'Explore branding, books, print, digital products, game art and illustration by the Amaanity team.':route.pathname==='/studio'?'Meet the design team behind Amaanity. Contact Muhammad Amaan for branding, books, print, game art and illustration. Based in Lahore, working worldwide.':'A connected design team for brand identities, books, print, digital products, game art and illustration.');
     document.querySelector('meta[name="description"]')?.setAttribute('content',description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);
     const url='https://amaanity.com'+(route.pathname==='/'?'/':route.pathname+'/');
     document.querySelector('link[rel="canonical"]')?.setAttribute('href',url);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content',url);
-    document.querySelector('meta[property="og:image"]')?.setAttribute('content','https://amaanity.com'+(project?.heroImage||'/assets/amaanity/work/westvue.webp'));
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content',new URL(project?.heroImage||'/assets/refined/westvue-wide-v2.webp','https://amaanity.com').href);
   },[route.pathname,projects]);
 
   useEffect(()=>{
@@ -144,8 +144,8 @@ export default function App() {
     if (isAdminRoute) return;
     const elements = document.querySelectorAll<HTMLElement>('.animate-marquee-left, .animate-marquee-right, .animate-ping');
     const visibility = new Map<Element, boolean>();
-    const sync = () => elements.forEach(el => {
-      el.dataset.animationVisible = String(!document.hidden && visibility.get(el) === true);
+    const sync = () => visibility.forEach((visible,el) => {
+      (el as HTMLElement).dataset.animationVisible = String(!document.hidden && visible);
     });
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => visibility.set(entry.target, entry.isIntersecting));
@@ -313,6 +313,7 @@ export default function App() {
             </div>
 
             <MobileDock
+              currentPath={route.pathname}
               isDark={isDark}
               onToggleDark={toggleTheme}
               onOpenBrief={openBrief}

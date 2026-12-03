@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { Search, X, Palette, BookOpen, Package, Gamepad2, PenTool, PanelsTopLeft, Grid2X2 } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { ServicesSection } from '../components/ExpertiseAndProcess';
 import { NICHE_TABS } from '../data/studioData';
 import { WorkVisual } from '../components/WorkVisual';
 import { categoryHref, navigateTo, projectHref } from '../lib/studioRouter';
-import { PageHeading, type PageProps } from './shared';
-const icons = {'all':Grid2X2,'brand-identity':Palette,'ui-ux':PanelsTopLeft,'books-educational':BookOpen,'print-packaging':Package,'game-assets':Gamepad2,illustration:PenTool};
+import type { PageProps } from './shared';
 const labels:Record<string,string> = {'all':'All work','brand-identity':'Branding','ui-ux':'UI/UX','books-educational':'Books','print-packaging':'Print & packaging','game-assets':'Game art & 3D',illustration:'Illustration'};
 export default function WorkPage({projects,content,onOpenBrief,search=''}:PageProps) {
  const params=new URLSearchParams(search);const requested=params.get('category')||'all';
@@ -23,7 +22,7 @@ export default function WorkPage({projects,content,onOpenBrief,search=''}:PagePr
   <section className="work-category-band" aria-label="Find projects by category">
    <div className="studio-container">
     <div className="category-label"><span>Explore by service</span><span>{projects.length} selected projects</span></div>
-    <nav className="work-categories" aria-label="Project categories">{NICHE_TABS.map(t=>{const Icon=icons[t.id];const count=t.id==='all'?projects.length:projects.filter(p=>p.niche===t.id).length;return <a key={t.id} href={categoryHref(t.id)} aria-current={category===t.id?'page':undefined}><Icon aria-hidden="true"/><span>{labels[t.id]}</span><small>{count}</small></a>;})}</nav>
+    <nav className="work-categories" aria-label="Project categories">{NICHE_TABS.map(t=>{const count=t.id==='all'?projects.length:projects.filter(p=>p.niche===t.id).length;return <a key={t.id} href={categoryHref(t.id)} aria-current={category===t.id?'page':undefined}><span>{labels[t.id]}</span><small>{count}</small></a>;})}</nav>
    </div>
   </section>
   <section className="studio-container work-collection" aria-label="Project collection">

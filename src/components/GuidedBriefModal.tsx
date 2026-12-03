@@ -1,6 +1,7 @@
+import { restoreBriefDraft, briefPayloadFits } from '../lib/briefDraft';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUpRight, Check, Copy, Mail, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, X } from 'lucide-react';
 import { SERVICE_DISCIPLINES, STUDIO_BRAND } from '../data/studioData';
 import {
   NicheId,
@@ -44,7 +45,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return { ...INITIAL_FORM, ...JSON.parse(saved) };
+        return restoreBriefDraft(saved,INITIAL_FORM);
       }
     } catch {
       // Ignore storage errors
@@ -129,6 +130,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
       customBudget?: string;
     } = {};
 
+    if (new TextEncoder().encode(form.name.trim()).length>150)nextErrors.name='Please shorten your name.';
     if (!form.name.trim()) {
       nextErrors.name = 'Please enter your name.';
     }
@@ -176,16 +178,18 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
 
   const handleSendBrief = async () => {
     if (sendingRef.current || sendState === 'sent') return;
+    const payload={name:form.name.trim(),email:form.email.trim(),brief:formattedBriefText};
+    if(!briefPayloadFits(payload)){setSendState('error');setSendError('Please shorten your project notes before sending.');return;}
     sendingRef.current=true;
     const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
     setSendState('sending'); setSendError('');
     try {
       const response = await fetch('/api/brief.php', {
         signal:controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: form.name, email: form.email, brief: formattedBriefText }),
+        body: JSON.stringify(payload),
       });
       const result = await response.json();
-      if (!response.ok || !result.ok) throw new Error(result.error || 'Unable to send. Please try again.');
+      if (!response.ok || !result.ok) {setSendState('error');setSendError(typeof result.error==='string'?result.error:'Your brief could not be sent. Please try again.');return;}
       setPreviewSent(result.preview===true);setSendState('sent');setSubmitted(true);requestAnimationFrame(()=>dialogRef.current?.focus());
       try{window.localStorage.removeItem(STORAGE_KEY);}catch{/* Delivery already succeeded. */}
     } catch (error) {
@@ -312,7 +316,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                 </div>
               </div>
             ) : (
-              <form aria-busy={sendState==='sending'} onSubmit={validateAndSubmit} className="p-4 sm:p-8 space-y-5 sm:space-y-6" noValidate><fieldset disabled={sendState==='sending'} className="contents">
+              <form aria-busy={sendState==='sending'} onSubmit={validateAndSubmit} className="p-4 sm:p-8 space-y-5 sm:space-y-6" noValidate><div role="alert" className="sr-only">{Object.values(errors).filter(Boolean).join(" ")}</div><fieldset disabled={sendState==='sending'} className="contents">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-[#68696A] dark:text-white/55 mb-2">
                     1. What do you need?
@@ -446,7 +450,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                       Your name *
                     </label>
                     <input
-                      id="brief-name" autoComplete="name" maxLength={100} aria-invalid={!!errors.name}
+                      id="brief-name" autoComplete="name" maxLength={100} aria-invalid={!!errors.name} aria-describedby={errors.name?"brief-name-error":undefined}
                       type="text"
                       value={form.name}
                       onChange={(e) => {
@@ -457,7 +461,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                       className="w-full rounded-xl border border-black/12 dark:border-white/14 bg-white/70 dark:bg-white/[0.05] backdrop-blur-md px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-[#1C1D1E] dark:text-white focus:outline-none focus:border-[#1C1D1E] dark:focus:border-[#F8B033]"
                     />
                     {errors.name && (
-                      <p className="mt-1 text-xs font-medium text-red-500">{errors.name}</p>
+                      <p id="brief-name-error" className="mt-1 text-xs font-medium text-red-500">{errors.name}</p>
                     )}
                   </div>
 
@@ -469,7 +473,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                       Email *
                     </label>
                     <input
-                      id="brief-email" autoComplete="email" maxLength={254} aria-invalid={!!errors.email}
+                      id="brief-email" autoComplete="email" maxLength={254} aria-invalid={!!errors.email} aria-describedby={errors.email?"brief-email-error":undefined}
                       type="email"
                       value={form.email}
                       onChange={(e) => {
@@ -480,7 +484,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                       className="w-full rounded-xl border border-black/12 dark:border-white/14 bg-white/70 dark:bg-white/[0.05] backdrop-blur-md px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-[#1C1D1E] dark:text-white focus:outline-none focus:border-[#1C1D1E] dark:focus:border-[#F8B033]"
                     />
                     {errors.email && (
-                      <p className="mt-1 text-xs font-medium text-red-500">{errors.email}</p>
+                      <p id="brief-email-error" className="mt-1 text-xs font-medium text-red-500">{errors.email}</p>
                     )}
                   </div>
                 </div>

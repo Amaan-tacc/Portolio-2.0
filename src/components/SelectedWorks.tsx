@@ -383,6 +383,8 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
               {[...reelGallery, ...reelGallery].map((item, idx) => (
                 <motion.button
                   key={`${item.id}-${idx}`}
+                  aria-hidden={idx>=reelGallery.length?true:undefined}
+                  tabIndex={idx>=reelGallery.length?-1:0}
                   type="button"
                   whileHover={{ y: -6, scale: 1.02 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 22 }}

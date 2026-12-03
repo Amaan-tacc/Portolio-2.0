@@ -1,5 +1,5 @@
 import { responsiveImage } from '../lib/responsiveImage';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Pause, Play, RotateCcw, X } from 'lucide-react';
 import { SERVICE_DISCIPLINES, STUDIO_BRAND } from '../data/studioData';
@@ -22,6 +22,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
   brand = STUDIO_BRAND,
   services = SERVICE_DISCIPLINES,
 }) => {
+  const panelRef=useRef<HTMLDivElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [elapsedSec, setElapsedSec] = useState(0);
 
@@ -34,23 +35,30 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
   }, [isOpen]);
 
   useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+    if(!isOpen)return;
+    const previous=document.activeElement as HTMLElement;
+    const siblings=[...document.querySelectorAll<HTMLElement>('.studio-canvas-bg > *')].filter(node=>!node.contains(panelRef.current));
+    const prior=siblings.map(node=>node.inert);siblings.forEach(node=>node.inert=true);
+    const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+    const timer=setTimeout(()=>panelRef.current?.focus(),80);
+    const keys=(event:KeyboardEvent)=>{
+      if(event.key==='Escape')onClose();
+      if(event.key!=='Tab')return;
+      const nodes=panelRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],video[controls],[tabindex="0"]');
+      if(!nodes?.length)return;
+      const first=nodes[0],last=nodes[nodes.length-1],active=document.activeElement;
+      if(event.shiftKey&&(active===first||active===panelRef.current)){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&active===last){event.preventDefault();first.focus();}
     };
-    if (isOpen) {
-      window.addEventListener('keydown', handleEsc);
-      document.body.style.overflow = 'hidden';
-    }
-    return () => {
-      window.removeEventListener('keydown', handleEsc);
-      document.body.style.overflow = '';
-    };
-  }, [isOpen, onClose]);
+    window.addEventListener('keydown',keys);
+    return()=>{clearTimeout(timer);window.removeEventListener('keydown',keys);siblings.forEach((node,i)=>node.inert=prior[i]);document.body.style.overflow=oldOverflow;previous?.focus();};
+  },[isOpen,onClose]);
 
   useEffect(() => {
     if (!isOpen || !isPlaying || hasUploadedVideo) return;
     const tickMs = 100;
     const timer = window.setInterval(() => {
+      if(document.hidden)return;
       setElapsedSec((prev) => {
         const next = prev + tickMs / 1000;
         if (next >= VIDEO_DURATION_SEC) {
@@ -102,8 +110,9 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 14 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            data-lenis-prevent
+            ref={panelRef}
             tabIndex={-1}
+            data-lenis-prevent
             className="relative z-10 w-full max-w-5xl max-h-[92vh] overflow-y-auto overscroll-contain [touch-action:pan-y] rounded-[24px] sm:rounded-[28px] bg-[#16181C]/90 backdrop-blur-2xl border border-white/15 ring-1 ring-inset ring-white/12 shadow-2xl text-white flex flex-col"
           >
             {/* Top Bar */}

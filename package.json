@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build && tsx scripts/build-pages.ts",
+    "build": "tsc --noEmit && vite build && tsx scripts/build-pages.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "check": "npm run lint && tsx scripts/check-portfolio.ts && tsx scripts/check-project-navigation.ts && tsx scripts/check-brief.ts"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
@@ -36,5 +37,10 @@
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
     "@types/express": "^4.17.21"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.7",
+    "cross-spawn": "7.1.0",
+    "websocket-driver": "0.8.3"
   }
 }

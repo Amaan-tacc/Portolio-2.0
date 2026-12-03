@@ -1,0 +1,12 @@
+import {strict as assert} from 'node:assert';
+import {restoreBriefDraft,briefPayloadFits} from '../src/lib/briefDraft';
+import type {ProjectBriefForm} from '../src/types/studio';
+const initial:ProjectBriefForm={name:'',email:'',organization:'',niches:['brand-identity'],timeline:'2 – 4 Weeks',budget:'Custom',customBudget:'',details:''};
+for(const raw of [null,'bad json','null','[]','12'])assert.deepEqual(restoreBriefDraft(raw,initial),initial);
+const cleaned=restoreBriefDraft(JSON.stringify({name:{bad:true},email:'qa@example.test',niches:['bad',null,'game-assets','game-assets'],details:'x'.repeat(9000)}),initial);
+assert.equal(cleaned.name,'');assert.equal(cleaned.email,'qa@example.test');assert.deepEqual(cleaned.niches,['game-assets']);assert.equal(cleaned.details.length,8000);assert.deepEqual(initial.niches,['brand-identity']);
+assert(briefPayloadFits({name:'QA',email:'qa@example.test',brief:'Valid notes '.repeat(20)}));
+assert(!briefPayloadFits({name:'QA',email:'qa@example.test',brief:'字'.repeat(5000)}));
+assert(!briefPayloadFits({name:'字'.repeat(60),email:'qa@example.test',brief:'Valid notes '.repeat(20)}));
+assert(!briefPayloadFits({name:'QA',email:'qa@example.test',brief:'\\'.repeat(9000)}));
+console.log('Draft recovery, invalid shapes, deduplication, field limits and UTF-8 server payload boundaries passed.');
