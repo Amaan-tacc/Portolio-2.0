@@ -4,9 +4,9 @@ import { CASE_STUDIES } from '../src/data/studioData';
 const shell=readFileSync('dist/index.html','utf8');
 const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 const routes=[
- {path:'/',title:'Amaanity Studio — Design from brief to final files',description:'A connected design team for brand identities, books, print, digital products, game art and illustration.'},
- {path:'/work/',title:'Design portfolio & services — Amaanity Studio',description:'Explore branding, books, print, digital products, game art and illustration by the Amaanity team.'},
- {path:'/studio/',title:'Amaanity Design Studio — Team & contact',description:'Meet the design team behind Amaanity. Contact Muhammad Amaan for branding, books, print, game art and illustration. Based in Lahore, working worldwide.'},
+ {path:'/',title:'Branding, Illustration, Packaging & Books — Amaanity Studio',description:'Amaanity creates brand identities, illustration, packaging and book design, plus 3D and game art. Led in Lahore, working with clients worldwide.'},
+ {path:'/work/',title:'Branding, Illustration & Design Portfolio — Amaanity Studio',description:'Explore Amaanity projects in brand identity, illustration, packaging, books, 3D and game art, with clear briefs and finished work.'},
+ {path:'/studio/',title:'About Amaanity Studio — Creative Team & Contact',description:'Meet Muhammad Amaan and the specialist team behind Amaanity. Discuss a branding, illustration, packaging, book, 3D or game art project from anywhere.'},
  ...CASE_STUDIES.map(p=>({path:`/work/${p.id}/`,title:`${p.title} — Amaanity Studio`,description:p.summary,image:p.heroImage})),
 ];
 for (const route of routes) {

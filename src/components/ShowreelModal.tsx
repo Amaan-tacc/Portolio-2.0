@@ -94,7 +94,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label="Muhammad Amaan Services Overview Video"
+          aria-label={hasUploadedVideo ? 'Muhammad Amaan services overview video' : 'Amaanity services overview'}
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -128,7 +128,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close video player"
+                aria-label={hasUploadedVideo ? 'Close video player' : 'Close services overview'}
                 className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-white/10 backdrop-blur-xl ring-1 ring-inset ring-white/20 hover:bg-white hover:text-[#1C1D1E] hover:scale-105 active:scale-95 flex items-center justify-center transition-all duration-300 ease-out cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -165,10 +165,10 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
 
                     <div className="relative z-10 flex items-center gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-white/65">
                       <span className="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md ring-1 ring-inset ring-white/15 text-[#F8B033]">
-                        Single Video Walkthrough
+                        Interactive Services Overview
                       </span>
                       <span className="hidden sm:inline text-white/45">
-                        Direct from {brand.founderRole}
+                        Led by {brand.founderRole}
                       </span>
                     </div>
 

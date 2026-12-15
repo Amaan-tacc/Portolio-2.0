@@ -36,7 +36,7 @@ export const DEFAULT_SITE_COPY: SiteCopyConfig = {
   heroHeadingMain: 'Design that',
   heroHeadingHighlight: 'stands out.',
   heroHeadingHighlightRoll: 'wins trust.',
-  heroSubtitle: 'Branding, UI/UX, books, print packaging, game art & illustration.',
+  heroSubtitle: 'Brand identities, illustration, packaging and books, plus 3D and game art. Designed in Lahore for clients worldwide.',
   heroPrimaryCta: 'Start a Project',
   heroSecondaryCta: 'See Work',
   heroScrollLabel: 'Scroll to Watch Intro',
@@ -54,7 +54,7 @@ export const DEFAULT_SITE_COPY: SiteCopyConfig = {
   specialtiesEyebrow: 'What We Do',
   specialtiesHeading: 'Design around your brief.',
   specialtiesSubtitle:
-    'Branding, UI/UX, books, print, game art & illustration under one roof.',
+    'Brand identity, illustration, print and packaging, and book design, with 3D and game art when the brief calls for them.',
   aboutEyebrow: 'Muhammad Amaan · Creative Lead',
   aboutHeading: 'One lead keeping your whole project connected.',
   aboutBody:
@@ -71,7 +71,7 @@ export const DEFAULT_SITE_COPY: SiteCopyConfig = {
   footerSubtitle:
     'Tell us what you’re building. Direct reply from Muhammad Amaan within 24 hours.',
   footerTagline:
-    'Branding · UI/UX · Books · Print & Packaging · Game Art · Illustration',
+    'Brand Identity · Illustration · Print & Packaging · Book Design · 3D & Game Art',
 };
 
 export const NICHE_TABS: NicheTab[] = [

@@ -165,6 +165,10 @@ export function normalizeSiteContentBundle(
     copy: {
       ...DEFAULT_SITE_CONTENT.copy,
       ...(input.copy || {}),
+      heroSubtitle: !input.copy?.heroSubtitle || [
+        'Branding, UI/UX, books, print packaging, game art & illustration.',
+        'Branding, books, print and game art. Made by our team, led by Amaan.',
+      ].includes(input.copy.heroSubtitle) ? DEFAULT_SITE_CONTENT.copy.heroSubtitle : input.copy.heroSubtitle,
       workHeading: !input.copy?.workHeading || input.copy.workHeading === 'Recent client projects.' ? 'Selected projects.' : input.copy.workHeading,
     },
     metrics:

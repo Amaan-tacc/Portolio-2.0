@@ -96,10 +96,10 @@ export default function App() {
 
   useEffect(()=>{
     const project=route.pathname.startsWith('/work/')?projects.find(p=>route.pathname===`/work/${p.id}`):null;
-    const titles:Record<string,string>={'/':'Amaanity Studio — Design from brief to final files','/work':'Design portfolio & services — Amaanity Studio','/studio':'Amaanity Design Studio — Team & contact'};
+    const titles:Record<string,string>={'/':'Branding, Illustration, Packaging & Books — Amaanity Studio','/work':'Branding, Illustration & Design Portfolio — Amaanity Studio','/studio':'About Amaanity Studio — Creative Team & Contact'};
     document.querySelector('meta[name="robots"]')?.setAttribute('content',project||titles[route.pathname]?'index,follow,max-image-preview:large':'noindex,follow');
     document.title=project?`${project.title} — Amaanity Studio`:titles[route.pathname]||'Page not found — Amaanity';
-    const description=project?.summary || (route.pathname==='/work'?'Explore branding, books, print, digital products, game art and illustration by the Amaanity team.':route.pathname==='/studio'?'Meet the design team behind Amaanity. Contact Muhammad Amaan for branding, books, print, game art and illustration. Based in Lahore, working worldwide.':'A connected design team for brand identities, books, print, digital products, game art and illustration.');
+    const description=project?.summary || (route.pathname==='/work'?'Explore Amaanity projects in brand identity, illustration, packaging, books, 3D and game art, with clear briefs and finished work.':route.pathname==='/studio'?'Meet Muhammad Amaan and the specialist team behind Amaanity. Discuss a branding, illustration, packaging, book, 3D or game art project from anywhere.':'Amaanity creates brand identities, illustration, packaging and book design, plus 3D and game art. Led in Lahore, working with clients worldwide.');
     document.querySelector('meta[name="description"]')?.setAttribute('content',description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);

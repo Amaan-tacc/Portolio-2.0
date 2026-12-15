@@ -120,7 +120,7 @@ const ProjectCardContent = ({study,onSelectCaseStudy,onRequestSimilar,imageStyle
             <div className="lg:col-span-5 p-4 sm:p-8 lg:p-10 flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#68696A] dark:text-white/55 mb-2 sm:mb-3">
-                  <span className="tabular-nums text-[#68696A] dark:text-white/45">
+                  <span className="tabular-nums text-[#68696A] dark:text-white/60">
                     {study.indexNumber}
                   </span>
                   <span aria-hidden="true">/</span>
@@ -149,7 +149,7 @@ const ProjectCardContent = ({study,onSelectCaseStudy,onRequestSimilar,imageStyle
                     whileTap={{ scale: 0.96 }}
                     transition={{ type: 'spring', stiffness: 280, damping: 24 }}
                     onClick={() => onSelectCaseStudy(study)}
-                    aria-label={`View ${study.title} project`}
+                    aria-label={`View Project: ${study.title}`}
                     className="group/btn inline-flex items-center gap-2 rounded-full bg-[#1C1D1E] dark:bg-white/90 backdrop-blur-xl ring-1 ring-inset ring-white/15 dark:ring-white/45 text-white dark:text-[#1C1D1E] px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold hover:bg-[#F8B033] dark:hover:bg-[#F8B033] hover:text-[#1C1D1E] transition-colors duration-350 ease-out cursor-pointer"
                   >
                     <span>View Project</span>
@@ -170,7 +170,7 @@ const ProjectCardContent = ({study,onSelectCaseStudy,onRequestSimilar,imageStyle
             <div className="lg:col-span-7 p-2.5 pt-0 sm:p-4 sm:pt-0 lg:p-5 flex">
               <div
                 onClick={() => onSelectCaseStudy(study)}
-                role="button" tabIndex={0} aria-label={`Open ${study.title}`}
+                role="button" tabIndex={0} aria-label={`Design preview: open ${study.title}`}
                 onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelectCaseStudy(study); } }}
                 className="relative w-full h-[185px] sm:h-[290px] lg:h-full rounded-[16px] md:rounded-[28px] bg-[#ECECEF] dark:bg-[#111215] border border-black/10 dark:border-white/12 ring-1 ring-inset ring-white/75 dark:ring-white/10 overflow-hidden cursor-pointer shadow-inner"
               >
