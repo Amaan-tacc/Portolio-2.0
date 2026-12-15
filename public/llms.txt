@@ -1,0 +1,11 @@
+# Amaanity
+> Design studio based in Lahore, Pakistan, working internationally.
+
+Amaanity specialises in brand identity, illustration, print and packaging, and book design. The studio also provides 3D and game art.
+
+- [Markdown overview](https://amaanity.com/index.md)
+- [Work](https://amaanity.com/work/)
+- [Services](https://amaanity.com/services/brand-identity/)
+- [Journal](https://amaanity.com/journal/)
+- [About and contact](https://amaanity.com/studio/)
+- [Terms and privacy](https://amaanity.com/terms/)

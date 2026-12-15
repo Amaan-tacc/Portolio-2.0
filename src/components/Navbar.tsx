@@ -16,6 +16,7 @@ const NAV_LINKS = [
  {label:'Home',href:'/'},
  {label:'Work & services',href:'/work/'},
  {label:'Studio & contact',href:'/studio/'},
+ {label:'Journal',href:'/journal/'},
 ];
 
 export const Navbar: React.FC<NavbarProps> = React.memo(({
