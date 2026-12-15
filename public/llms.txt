@@ -7,5 +7,6 @@ Amaanity specialises in brand identity, illustration, print and packaging, and b
 - [Work](https://amaanity.com/work/)
 - [Services](https://amaanity.com/services/brand-identity/)
 - [Journal](https://amaanity.com/journal/)
-- [About and contact](https://amaanity.com/studio/)
+- [About](https://amaanity.com/about/)
+- [Contact](https://amaanity.com/contact/)
 - [Terms and privacy](https://amaanity.com/terms/)

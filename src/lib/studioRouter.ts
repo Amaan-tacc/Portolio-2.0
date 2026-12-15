@@ -23,7 +23,7 @@ export function useStudioRouter() {
       if(url.origin !== location.origin || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/api/')) return;
       event.preventDefault(); navigateTo(url.pathname+url.search+url.hash);
     };
-    const loaders:Record<string,()=>Promise<unknown>>={'/':()=>import('../pages/HomePage'),'/work':()=>import('../pages/WorkPage'),'/studio':()=>import('../pages/StudioPage'),'/journal':()=>import('../pages/JournalPage'),'/terms':()=>import('../pages/TermsPage')};
+    const loaders:Record<string,()=>Promise<unknown>>={'/':()=>import('../pages/HomePage'),'/work':()=>import('../pages/WorkPage'),'/studio':()=>import('../pages/StudioPage'),'/about':()=>import('../pages/AboutEntityPage'),'/contact':()=>import('../pages/ContactPage'),'/journal':()=>import('../pages/JournalPage'),'/terms':()=>import('../pages/TermsPage')};
     const warmed=new Set<string>();
     const prefetch=(event:Event)=>{const anchor=(event.target as Element)?.closest<HTMLAnchorElement>('a[href]');if(!anchor||anchor.origin!==location.origin)return;const pathname=anchor.pathname.replace(/\/+$/,'')||'/';const key=pathname.startsWith('/work/')?'/project':pathname.startsWith('/services/')?'/service':pathname.startsWith('/journal/')?'/article':pathname;if(warmed.has(key))return;const loader=key==='/project'?()=>import('../pages/ProjectPage'):key==='/service'?()=>import('../pages/ServicePage'):key==='/article'?()=>import('../pages/JournalPage'):loaders[key];if(loader){warmed.add(key);loader().catch(()=>warmed.delete(key));}};
     document.addEventListener('pointerover',prefetch,{passive:true});document.addEventListener('focusin',prefetch);

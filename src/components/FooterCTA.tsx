@@ -178,11 +178,11 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
                 <a href="/journal/" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">Journal</a>
               </li>
               <li>
-                <a href="/studio/" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
+                <a href="/about/" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
                   About Amaanity
                 </a>
               </li>
-              <li><a href="/studio/#contact" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">Contact</a></li>
+              <li><a href="/contact/" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">Contact</a></li>
               <li><a href="/terms/" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">Terms & privacy</a></li>
               <li>
                 <a
