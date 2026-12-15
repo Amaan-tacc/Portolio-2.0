@@ -44,11 +44,11 @@ Header set Cache-Control "no-cache"
 
 <IfModule mod_headers.c>
 <FilesMatch "^index\.html$">
-Header always set Link "</llms.txt>; rel=describedby; type=\"text/plain\", </index.md>; rel=alternate; type=\"text/markdown\""
-Header merge Vary Accept
+Header always set Link "</llms.txt>; rel=describedby, </index.md>; rel=alternate"
+Header always merge Vary Accept
 </FilesMatch>
 <FilesMatch "^index\.md$">
 Header set Content-Type "text/markdown; charset=UTF-8"
-Header merge Vary Accept
+Header always merge Vary Accept
 </FilesMatch>
 </IfModule>

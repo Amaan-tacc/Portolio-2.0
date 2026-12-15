@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { DEFAULT_SITE_COPY, NICHE_TABS, STUDIO_BRAND } from '../data/studioData';
+import { servicePageHref } from '../data/servicePages';
 import { NicheId, SiteCopyConfig, StudioBrandConfig } from '../types/studio';
 
 interface FooterCTAProps {
@@ -150,15 +151,9 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
               Specialties
             </div>
             <ul className="space-y-2.5 text-white/80">
-              {NICHE_TABS.filter((tab) => tab.id !== 'all').map((tab) => (
+              {NICHE_TABS.filter((tab) => tab.id !== 'all' && tab.id !== 'ui-ux').map((tab) => (
                 <li key={tab.id}>
-                  <button
-                    type="button"
-                    onClick={() => onOpenBrief(tab.id as NicheId)}
-                    className="hover:text-[#F8B033] transition-colors duration-300 ease-out cursor-pointer"
-                  >
-                    {tab.label}
-                  </button>
+                  <a href={servicePageHref(tab.id as NicheId)} className="hover:text-[#F8B033] transition-colors duration-300 ease-out">{tab.label}</a>
                 </li>
               ))}
             </ul>
