@@ -272,7 +272,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
                   </div>
 
                   <span className="text-xs text-white/55">
-                    Direct services intro by {brand.founderName}
+                    Services overview led by {brand.founderName}
                   </span>
                 </div>
               </div>
