@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { CASE_STUDIES, DEFAULT_SITE_CONTENT } from '../src/data/studioData';
 import { SERVICE_PAGES } from '../src/data/servicePages';
-import { ARTICLES } from '../src/data/articles';
+import { ARTICLES, paragraphs, relatedArticles, type ArticleSection } from '../src/data/articles';
 import { DEFAULT_SHARE_IMAGE, STATIC_META, pageMeta } from '../src/data/routeMeta';
 import { HOME_PROJECTS } from '../src/data/portfolioUpdate';
 import { projectHref } from '../src/lib/studioRouter';
@@ -25,6 +25,14 @@ const paths = [
   ...CASE_STUDIES.map(project => `/work/${project.id}`),
 ];
 
+function articleSection(section: ArticleSection): string {
+  const { figure, table, list: items } = section;
+  return `<section>${h2(section.heading)}${paragraphs(section.body).map(p).join('')}`
+    + (figure ? `<figure><img src="${figure.src}" alt="${escape(figure.alt)}" width="${figure.width}" height="${figure.height}" loading="lazy" style="max-width:100%;height:auto"><figcaption>${escape(figure.caption)}</figcaption></figure>` : '')
+    + (table ? `<table><thead><tr>${table.head.map(cell => cell ? `<th scope="col">${escape(cell)}</th>` : '<td></td>').join('')}</tr></thead><tbody>${table.rows.map(row => `<tr>${row.map((cell, i) => i === 0 ? `<th scope="row">${escape(cell)}</th>` : `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '')
+    + (items ? list(items.map(escape)) : '') + '</section>';
+}
+
 /** The same copy the app shows, readable before (or without) JavaScript. */
 function pageBody(path: string): string {
   const service = SERVICE_PAGES.find(page => path === `/services/${page.slug}`);
@@ -34,7 +42,14 @@ function pageBody(path: string): string {
     return `<h1>${escape(service.title)}</h1>${p(service.lead)}${h2(service.heading)}${p(service.detail)}${h2('What we can deliver')}${list((scope?.deliverables || []).map(escape))}${h2('Relevant work')}${projectLinks(proof)}${h2('How it works')}<ol>${service.steps.map(step => `<li><h3>${escape(step.title)}</h3>${p(step.text)}</li>`).join('')}</ol>${h2('Questions clients ask')}<dl>${service.faqs.map(faq => `<dt>${escape(faq.question)}</dt><dd>${escape(faq.answer)}</dd>`).join('')}</dl>`;
   }
   const article = ARTICLES.find(item => path === `/journal/${item.slug}`);
-  if (article) return `<article><h1>${escape(article.title)}</h1>${p(article.intro)}${article.sections.map(section => `<section>${h2(section.heading)}${p(section.body)}</section>`).join('')}${p(article.takeaway)}<p>${link(article.service, 'Related service')} · ${link(article.project, 'See the project')}</p></article>`;
+  if (article) return `<article><h1>${escape(article.title)}</h1><p>Amaanity Studio · <time datetime="${article.updated || article.date}">${article.updated || article.date}</time></p>${p(article.intro)}`
+    + (article.answer ? h2('The short answer') + p(article.answer) : '')
+    + article.sections.map(articleSection).join('')
+    + (article.faqs ? h2('Common questions') + article.faqs.map(faq => `<h3>${escape(faq.question)}</h3>${p(faq.answer)}`).join('') : '')
+    + `${p(article.takeaway)}<p>${link(article.project, 'See the related project')} · ${link(article.service, 'Explore the service')}</p>`
+    + (article.note ? p(article.note) : '')
+    + (article.sources ? h2('Sources') + list(article.sources.map(source => link(source.url, source.label))) : '')
+    + h2('Read next') + list(relatedArticles(article).map(item => link(`/journal/${item.slug}/`, item.title))) + '</article>';
   const project = CASE_STUDIES.find(item => path === `/work/${item.id}`);
   if (project) return `<article><p>${escape(project.roleTag)}</p><h1>${escape(project.title)}</h1>${p(project.summary)}<img src="${project.heroImage}" alt="${escape(`${project.title}, ${project.roleTag}`)}" loading="lazy" width="600">${h2('The brief')}${p(project.challenge)}${h2('Our approach')}${p(project.solution)}${p(project.outcomeContext)}${h2('Delivered')}${list(project.deliverables.map(escape))}</article>`;
   switch (path) {
@@ -59,7 +74,8 @@ function pageSchema(path: string, url: string): object[] {
   ];
   const article = ARTICLES.find(item => path === `/journal/${item.slug}`);
   if (article) return [
-    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: article.title, description: article.description, datePublished: article.date, dateModified: article.updated || article.date, image: SITE + article.image, author: { '@id': `${SITE}/#amaan` }, publisher: org, mainEntityOfPage: url },
+    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: article.title, description: article.description, datePublished: article.date, dateModified: article.updated || article.date, image: SITE + article.image, author: org, publisher: org, mainEntityOfPage: url, articleSection: article.category, inLanguage: 'en', ...(article.sources && { citation: article.sources.map(source => source.url) }) },
+    ...(article.faqs ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: article.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) }] : []),
     crumbs([home, ['Journal', `${SITE}/journal/`], [article.title, url]]),
   ];
   const project = CASE_STUDIES.find(item => path === `/work/${item.id}`);
@@ -97,7 +113,13 @@ for (const path of paths) {
   mkdirSync(folder, { recursive: true });
   writeFileSync(`${folder}/index.html`, html);
 }
-writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + paths.map(path => `<url><loc>${SITE}${path === '/' ? '/' : `${path}/`}</loc><lastmod>${LAST_UPDATED}</lastmod></url>`).join('') + '</urlset>');
+const lastModified = (path: string) => {
+  const article = ARTICLES.find(item => path === `/journal/${item.slug}`);
+  return article ? article.updated || article.date : LAST_UPDATED;
+};
+const guideIndex = `\n## Guides\n${ARTICLES.map(item => `- [${item.title}](${SITE}/journal/${item.slug}/): ${item.description}`).join('\n')}\n`;
+for (const file of ['llms.txt', 'index.md']) writeFileSync(`dist/${file}`, readFileSync(`public/${file}`, 'utf8').trimEnd() + '\n' + guideIndex);
+writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + paths.map(path => `<url><loc>${SITE}${path === '/' ? '/' : `${path}/`}</loc><lastmod>${lastModified(path)}</lastmod></url>`).join('') + '</urlset>');
 
 // Static fallbacks for hosts that do not read .htaccess; Apache answers these with a 301 first.
 for (const [alias, target] of Object.entries({ services: '/work/#capabilities', about: '/studio/', 'services/print-design': '/services/print-packaging/', 'services/books-educational-design': '/services/book-design/', 'services/game-art-assets': '/services/game-art-3d/' })) {

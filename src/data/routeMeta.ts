@@ -38,7 +38,7 @@ export function pageMeta(pathname: string, projects: CaseStudy[]): PageMeta | nu
   const service = SERVICE_PAGES.find(page => pathname === `/services/${page.slug}`);
   if (service) return { title: service.metaTitle, description: service.description, image: projects.find(project => project.id === service.proofIds[0])?.heroImage };
   const article = ARTICLES.find(item => pathname === `/journal/${item.slug}`);
-  if (article) return { title: `${article.title} | Amaanity`, description: article.description, image: article.image };
+  if (article) return { title: article.metaTitle ?? `${article.title} | Amaanity`, description: article.description, image: article.image };
   const project = projects.find(item => pathname === `/work/${item.id}`);
   return project ? projectMeta(project) : null;
 }
