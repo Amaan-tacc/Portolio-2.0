@@ -5,10 +5,12 @@ import { ReviewsSection } from '../components/ExpertiseAndProcess';
 import { ProcessFlow } from '../components/ProcessFlow';
 import { servicePageHref } from '../data/servicePages';
 import { ARTICLES } from '../data/articles';
+import { HOME_PROJECTS } from '../data/portfolioUpdate';
 import type { PageProps } from './shared';
 export default function HomePage({content,projects,onOpenBrief,onOpenReel,onSelectProject}:PageProps) {
+ const featured=HOME_PROJECTS.flatMap(id=>projects.filter(project=>project.id===id));
  return <>
-  <HeroSection featured={projects.slice(0,4)} onOpenBrief={()=>onOpenBrief()} onOpenShowreel={onOpenReel} copy={content.copy} brand={content.brand}/>
+  <HeroSection featured={featured} onOpenBrief={()=>onOpenBrief()} onOpenShowreel={onOpenReel} copy={content.copy} brand={content.brand}/>
   <ManifestoAndMetrics manifestoText={content.copy.manifestoText} metrics={content.metrics} sectors={content.sectors}/>
   <SelectedWorks featured activeFilter="all" onFilterChange={()=>{}} onSelectCaseStudy={onSelectProject} onRequestSimilar={onOpenBrief} projects={projects} reelGallery={content.reelGallery} copy={content.copy}/>
   <section className="studio-container service-preview" aria-labelledby="home-services"><div><p className="studio-eyebrow">What we do</p><h2 id="home-services">Everything your brand needs in print.</h2><a href="/work/#capabilities" className="studio-text-link">See all services</a></div>

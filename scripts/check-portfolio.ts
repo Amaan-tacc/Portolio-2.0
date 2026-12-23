@@ -8,7 +8,7 @@ import responsive from '../src/data/responsiveImages.json';
 
 const ids = CASE_STUDIES.map(p => p.id);
 assert.equal(new Set(ids).size, ids.length, 'Duplicate project IDs');
-assert.equal(CASE_STUDIES.length, 37, 'Expected the full curated collection');
+assert.equal(CASE_STUDIES.length, 27, 'Expected the full curated collection');
 const expected = [1,3,6,7,8,9,11,13,14,17,19,20,21,24,30,31,32,33,34,35,39,43,44,45,46,48,49,50,54,55,56,57,60,61,65,66].map(n=>'P'+String(n).padStart(2,'0'));
 const represented = records.flatMap(p => p.reviewProjectIds);
 assert.deepEqual([...represented].sort(), expected.sort(), 'Recommended project coverage');

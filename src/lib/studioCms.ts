@@ -1,3 +1,4 @@
+import { isRemovedProject } from '../data/portfolioUpdate';
 import { updateReel } from '../data/portfolioUpdate';
 import type { User } from 'firebase/auth';
 import {
@@ -252,7 +253,7 @@ export function subscribeToProjects(
         onUpdate(CASE_STUDIES, false);
         return;
       }
-      const items = snapshot.docs.filter((d) => !(isSuperseded(d.data().updatedAt) && CASE_STUDIES.some((p) => p.id === d.id))).map((d) => {
+      const items = snapshot.docs.filter((d) => !isRemovedProject(d.id) && !(isSuperseded(d.data().updatedAt) && CASE_STUDIES.some((p) => p.id === d.id))).map((d) => {
         const data = d.data() as CaseStudy;
         return {
           ...data,

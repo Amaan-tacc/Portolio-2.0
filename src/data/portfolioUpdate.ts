@@ -11,8 +11,15 @@ const additions: CaseStudy[] = [
   { id: 'technical-guides', title: 'Technical, made readable', niche: 'print-packaging', nicheLabel: 'Information Design', roleTag: 'Technical document design', summary: 'NGINX and Azure concepts organized for clear reading.', client: 'Technical communication', challenge: 'Give technical information a clear hierarchy across diagrams and supporting text.', solution: 'We built structured pages that connect headings, diagrams and explanations.', outcomeMetric: 'Technical guide layouts', outcomeContext: 'Document design; product names identify the subject matter.', deliverables: ['Document layout', 'Diagram hierarchy', 'Information design'], heroImage: gallery+'technical-01__technical-overview.webp', galleryImages: [gallery+'technical-01__technical-overview.webp',gallery+'technical-01__technical-guide.webp',gallery+'technical-01__technical-desk.webp'] },
 ].map((p, i) => ({ ...p, indexNumber: String(i+40), sortOrder: 60+i, accentHex:'#F8B033', specs:[p.roleTag, 'Selected work'] } as CaseStudy));
 
-/** Client branding and print work leads; studies and personal work follow. */
-const LEAD_PROJECTS = ['westvue-identity','far-organics-packaging','creating-talents','de-fontein-print','team-the-clean-genius','bluoom-identity','ennoshi-bluoom-print','copacetic-identity','team-mascotboy','team-cat-clinic-at-cherry-hill','cafe-menu-design','quickgrade-product','team-zia-chicken','team-trancio-siciliano','team-bolter-auto-service','team-dragon-village','team-boulder','team-branding-in-motion','technical-guides'];
+/** Retired from the site at the owner's request. Their old addresses redirect to /work/ in .htaccess. */
+const REMOVED = new Set(['team-trancio-siciliano','team-branding-in-motion','technical-guides','team-porcelain-study','team-product-in-focus','team-made-for-the-road','team-saber-pixel','team-solitaire-ui','team-learning-through-character','team-monster-of-land']);
+export const isRemovedProject = (id: string) => REMOVED.has(id);
+
+/** Real client work shown on the home page, independent of the portfolio order. */
+export const HOME_PROJECTS = ['westvue-identity','far-organics-packaging','creating-talents','de-fontein-print'];
+
+/** Order of "All work". Each category keeps the same relative order. */
+const PROJECT_ORDER = ['westvue-identity','creating-talents','team-the-clean-genius','team-fear-of-failure','de-fontein-print','team-zia-chicken','team-helmet-concept','ennoshi-bluoom-print','team-thunder-birds','team-glacier-canyon','team-meras-e-zil','bluoom-identity','game-art-pipeline','copacetic-identity','team-mascotboy','quickgrade-product','cafe-menu-design','team-cat-clinic-at-cherry-hill','team-corner-supermarket','team-bolter-auto-service','far-organics-packaging','team-dragon-village','team-urban-neighbourhood','team-boulder','team-illustration-lettering','team-fashion-districts','team-onetrip'];
 
 export function buildPortfolio(base: CaseStudy[]): CaseStudy[] {
   const saltanat = TEAM_CASE_STUDIES.find(p => p.id === 'team-saltanat-of-dust')!;
@@ -25,8 +32,8 @@ export function buildPortfolio(base: CaseStudy[]): CaseStudy[] {
   });
   const clean = TEAM_CASE_STUDIES.find(p => p.id === 'team-the-clean-genius')!;
   const merged = [...existing, ...TEAM_CASE_STUDIES.filter(p => p.id !== saltanat.id).map(p => p.id === clean.id ? {...p,sortOrder:5}:p), ...additions];
-  const rank = (p: CaseStudy) => { const i = LEAD_PROJECTS.indexOf(p.id); return i < 0 ? 100 + (p.sortOrder ?? 99) : i + 1; };
-  return merged.map(p => ({...p,sortOrder:rank(p)})).sort((a,b) => a.sortOrder-b.sortOrder).map((p,i) => ({...p,indexNumber:String(i+1).padStart(2,'0')}));
+  const rank = (p: CaseStudy) => { const i = PROJECT_ORDER.indexOf(p.id); return i < 0 ? 100 + (p.sortOrder ?? 99) : i + 1; };
+  return merged.filter(p => !isRemovedProject(p.id)).map(p => ({...p,sortOrder:rank(p)})).sort((a,b) => a.sortOrder-b.sortOrder).map((p,i) => ({...p,indexNumber:String(i+1).padStart(2,'0')}));
 }
 
 export function updateReel(items: ReelVisualItem[]): ReelVisualItem[] {
@@ -37,7 +44,7 @@ export function updateReel(items: ReelVisualItem[]): ReelVisualItem[] {
     if (item.id === 'reel-4' || item.image.endsWith('/game-art.jpg')) return {...item,title:'Saltanat of Dust',image:'/assets/team/f0659.webp',caseStudyId:'game-art-pipeline'};
     return item;
   });
-  const picks = ['team-fashion-districts','team-the-clean-genius','team-product-in-focus','team-branding-in-motion','team-illustration-lettering'];
+  const picks = ['team-fashion-districts','team-the-clean-genius','team-helmet-concept','team-thunder-birds','team-illustration-lettering'];
   const extra = picks.map(id => TEAM_CASE_STUDIES.find(p => p.id===id)!).filter(Boolean).map(p => ({id:'reel-'+p.id,title:p.title,nicheLabel:p.nicheLabel,image:p.heroImage,caseStudyId:p.id}));
   return [...fixed,...extra.filter(p => !fixed.some(item => item.id===p.id))].slice(0,20);
 }

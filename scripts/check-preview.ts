@@ -10,7 +10,7 @@ for(const path of paths){const r=await fetch(base+path);assert.equal(r.status,20
 const images=[...new Set(CASE_STUDIES.flatMap(p=>[p.heroImage,...p.galleryImages]))];
 for(let i=0;i<images.length;i+=8)await Promise.all(images.slice(i,i+8).map(async url=>{const r=await fetch(base+url,{method:'HEAD'});assert.equal(r.status,200,url);assert(r.headers.get('content-type')?.startsWith('image/'),url+' content type');}));
 for(const item of Object.values(manifest))for(const entry of item.srcSet.split(', ')){assert(existsSync('public'+entry.split(' ')[0]),'Missing responsive asset '+entry);}
-const sitemap=readFileSync('dist/sitemap.xml','utf8');assert.equal((sitemap.match(/<loc>/g)||[]).length,53);assert(SERVICE_PAGES.every(page=>sitemap.includes(`/services/${page.slug}/`)));assert(ARTICLES.every(article=>sitemap.includes(`/journal/${article.slug}/`)));assert.equal((sitemap.match(/<lastmod>/g)||[]).length,53);
+const sitemap=readFileSync('dist/sitemap.xml','utf8');assert.equal((sitemap.match(/<loc>/g)||[]).length,43);assert(SERVICE_PAGES.every(page=>sitemap.includes(`/services/${page.slug}/`)));assert(ARTICLES.every(article=>sitemap.includes(`/journal/${article.slug}/`)));assert.equal((sitemap.match(/<lastmod>/g)||[]).length,43);
 assert(!readFileSync('dist/api/brief.php','utf8').includes('preview:true'),'Mock leaked into live API');
 const card=JSON.parse(readFileSync('dist/.well-known/mcp/server-card.json','utf8'));
 assert.equal(card.name,'com.amaanity/studio');

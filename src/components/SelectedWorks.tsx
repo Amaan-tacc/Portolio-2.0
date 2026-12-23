@@ -1,4 +1,5 @@
 import { WorkVisual } from './WorkVisual';
+import { HOME_PROJECTS } from '../data/portfolioUpdate';
 import { useArchiveMotion } from '../lib/useArchiveMotion';
 import React, { useRef } from 'react';
 import {
@@ -200,7 +201,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
   const filteredStudies = React.useMemo(
     () =>
       activeFilter === 'all'
-        ? featured ? projects.slice(0,4) : projects
+        ? featured ? HOME_PROJECTS.flatMap((id) => projects.filter((item) => item.id === id)) : projects
         : projects.filter((item) => item.niche === activeFilter),
     [activeFilter, projects, featured]
   );

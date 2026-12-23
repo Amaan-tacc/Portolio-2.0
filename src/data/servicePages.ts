@@ -73,7 +73,7 @@ export const SERVICE_PAGES: ServicePageInfo[] = [
     heading: 'From the cover to the last page.',
     lead: 'Covers, interiors and learning materials that stay consistent across a whole series.',
     detail: 'For Creating Talents, textbooks, covers and brochures were brought into one visual family over a publishing partnership of more than a year. For De Fontein, the work covered classroom posters, reading aids and illustrated print. Both needed clear pages for learners and dependable files for the printer.',
-    proofIds: ['creating-talents', 'de-fontein-print', 'technical-guides'],
+    proofIds: ['creating-talents', 'de-fontein-print', 'team-fear-of-failure'],
     steps: [
       { title: 'Brief', text: 'Tell us the trim size, page count, number of titles and the state of the manuscript.' },
       { title: 'Sample pages', text: 'We design a few real spreads, including a difficult one, so you can approve the system early.' },
@@ -94,7 +94,7 @@ export const SERVICE_PAGES: ServicePageInfo[] = [
     heading: 'Artwork with a job to do.',
     lead: 'Original drawings for brands, books, posters and products.',
     detail: 'Our illustration work includes classroom materials for De Fontein, mascots for product and service brands, and lettering. We agree the audience, message and final size before drawing, so the artwork fits the page, poster or product it was made for.',
-    proofIds: ['de-fontein-print', 'team-learning-through-character', 'team-illustration-lettering'],
+    proofIds: ['de-fontein-print', 'team-illustration-lettering', 'team-zia-chicken'],
     steps: [
       { title: 'Brief', text: 'Tell us the subject, where the artwork will be used and the style you like.' },
       { title: 'Sketch', text: 'You review the idea and composition while changes are still easy.' },
@@ -113,8 +113,8 @@ export const SERVICE_PAGES: ServicePageInfo[] = [
     description: 'Characters, environments, props and product renders for indie games and brands. See 3D and concept work and send Amaanity your asset list.',
     heading: 'Pieces that belong to the same world.',
     lead: 'Characters, environments, props and product renders in one consistent style.',
-    detail: 'Saltanat of Dust, a thesis project, connects characters, streets and architecture in one setting. Product in focus explores light and material across perfume, audio and eyewear renders. We agree the style, technical limits and file formats before production starts.',
-    proofIds: ['game-art-pipeline', 'team-product-in-focus', 'team-fashion-districts'],
+    detail: 'Saltanat of Dust, a thesis project, connects characters, streets and architecture in one setting. The helmet concept works one prop through shape, colour and material. We agree the style, technical limits and file formats before production starts.',
+    proofIds: ['team-helmet-concept', 'team-glacier-canyon', 'game-art-pipeline'],
     steps: [
       { title: 'Asset list', text: 'Share the platform, engine, references and the list of assets you need.' },
       { title: 'Style test', text: 'We complete one asset first, so you can approve the look and the technical setup.' },

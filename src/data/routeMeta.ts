@@ -8,7 +8,7 @@ export const DEFAULT_SHARE_IMAGE = '/assets/refined/westvue-wide-v2.webp';
 
 export const STATIC_META: Record<string, PageMeta> = {
   '/': { title: 'Brand Identity, Packaging & Print Design | Amaanity', description: 'Amaanity designs brand identities, packaging and print for businesses worldwide. Work online directly with Muhammad Amaan, from first idea to final files.' },
-  '/work': { title: 'Branding, Packaging & Print Portfolio | Amaanity', description: 'See 37 Amaanity projects in brand identity, packaging, print, book design, illustration and 3D, with the brief and approach behind each one.' },
+  '/work': { title: 'Branding, Packaging & Print Portfolio | Amaanity', description: 'See 27 Amaanity projects in brand identity, packaging, print, book design, illustration and 3D, with the brief and approach behind each one.' },
   '/studio': { title: 'About Muhammad Amaan & the Studio | Amaanity', description: 'Meet Muhammad Amaan, who leads every Amaanity project. An online design studio for branding, packaging and print, working worldwide since 2021.' },
   '/contact': { title: 'Start a Branding or Print Project | Amaanity', description: 'Send Amaanity a short project brief, an email or a WhatsApp message. Share what you are making, your timeline and your budget if you have one.' },
   '/journal': { title: 'Branding, Packaging & Print Advice | Amaanity', description: 'Practical advice from Amaanity on brand identity, packaging, print, book design and illustration, written for the people commissioning the work.' },
