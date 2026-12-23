@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   motion,
   MotionValue,
@@ -14,6 +14,20 @@ interface ManifestoAndMetricsProps {
   manifestoText?: string;
   metrics?: StudioMetric[];
   sectors?: string[];
+}
+
+/** Stacked cards and wrapped text need still positions; the drifting version is for wide screens only. */
+const CALM_QUERY = '(max-width: 639px), (prefers-reduced-motion: reduce)';
+function useCalmMotion() {
+  const [calm, setCalm] = useState(() => window.matchMedia(CALM_QUERY).matches);
+  useEffect(() => {
+    const query = window.matchMedia(CALM_QUERY);
+    const update = () => setCalm(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return calm;
 }
 
 const ScrollRevealWord: React.FC<{
@@ -70,6 +84,7 @@ export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = React.mem
   metrics = STUDIO_METRICS,
   sectors = TRUSTED_SECTORS,
 }) => {
+  const calm = useCalmMotion();
   const manifestoRef = useRef<HTMLDivElement>(null);
   const cardsGridRef = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
@@ -114,7 +129,7 @@ export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = React.mem
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
         <div ref={manifestoRef} className="max-w-5xl py-2 sm:py-4">
           <p className="text-[clamp(1.35rem,3.6vw,2.75rem)] font-light leading-[1.32] tracking-[-0.02em] text-[#1C1D1E] dark:text-white">
-            {words.map((word, index) => {
+            {calm ? manifestoText : words.map((word, index) => {
               const start = index / words.length;
               const end = Math.min(1, start + 1.8 / words.length);
               return (
@@ -138,17 +153,17 @@ export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = React.mem
             const isOddCol = index % 2 === 0;
             return (
               <motion.div
-                key={metric.id}
-                style={{
+                key={`${metric.id}-${calm ? 'calm' : 'drift'}`}
+                style={calm ? { backgroundColor: metric.bgHex } : {
                   backgroundColor: metric.bgHex,
                   y: isOddCol ? oddColumnY : evenColumnY,
                   rotate: isOddCol ? oddRotate : evenRotate,
                 }}
-                initial={{ opacity: 0, scale: 0.92 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                whileHover={{ scale: 1.03, y: -6, rotate: 0 }}
+                initial={calm ? { opacity: 0, y: 14 } : { opacity: 0, scale: 0.92 }}
+                whileInView={calm ? { opacity: 1, y: 0 } : { opacity: 1, scale: 1 }}
+                whileHover={calm ? undefined : { scale: 1.03, y: -6, rotate: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{
+                transition={calm ? { duration: 0.5, ease: [0.16, 1, 0.3, 1] } : {
                   opacity: { duration: 0.55, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] },
                   scale: { type: 'spring', stiffness: 300, damping: 22 },
                 }}
