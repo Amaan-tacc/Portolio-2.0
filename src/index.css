@@ -652,3 +652,6 @@ nav[aria-label="Primary Navigation"] a[aria-current="page"]{background:#f8b033;c
 .review-shots li{grid-column:span 2;padding:24px;border-radius:20px;background:#fff;border:1px solid #1c1d1e1f}.review-shots li:nth-child(4){grid-column:2/span 2}
 .review-shots img{display:block;width:100%;height:auto}.review-shots:focus-visible{outline:2px solid #429ad4;outline-offset:4px}
 @media(max-width:1000px){.review-shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;overscroll-behavior-x:contain}.review-shots li{flex:0 0 min(330px,86%);padding:20px;scroll-snap-align:start}}
+/* Logo stripes on the phone figures card. */
+.metric-stripe{transform:skewX(-24deg);animation:metric-stripe 3.2s ease-in-out infinite}@keyframes metric-stripe{0%,100%{transform:skewX(-24deg) translateY(0)}50%{transform:skewX(-24deg) translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.metric-stripe{animation:none}}

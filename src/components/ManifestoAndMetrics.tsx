@@ -16,19 +16,53 @@ interface ManifestoAndMetricsProps {
   sectors?: string[];
 }
 
-/** Stacked cards and wrapped text need still positions; the drifting version is for wide screens only. */
-const CALM_QUERY = '(max-width: 639px), (prefers-reduced-motion: reduce)';
-function useCalmMotion() {
-  const [calm, setCalm] = useState(() => window.matchMedia(CALM_QUERY).matches);
+/** Wide screens drift with the scroll, phones play one entrance, and reduced motion stays still. */
+type MotionMode = 'drift' | 'phone' | 'still';
+const PHONE_QUERY = '(max-width: 639px)';
+const STILL_QUERY = '(prefers-reduced-motion: reduce)';
+const readMode = (): MotionMode =>
+  window.matchMedia(STILL_QUERY).matches ? 'still' : window.matchMedia(PHONE_QUERY).matches ? 'phone' : 'drift';
+function useMotionMode() {
+  const [mode, setMode] = useState<MotionMode>(readMode);
   useEffect(() => {
-    const query = window.matchMedia(CALM_QUERY);
-    const update = () => setCalm(query.matches);
+    const queries = [PHONE_QUERY, STILL_QUERY].map(query => window.matchMedia(query));
+    const update = () => setMode(readMode());
     update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
+    queries.forEach(query => query.addEventListener('change', update));
+    return () => queries.forEach(query => query.removeEventListener('change', update));
   }, []);
-  return calm;
+  return mode;
 }
+
+/** Phone entrances: the wide card rises, the two small ones swing in from their own side. */
+const PHONE_FROM = [
+  { opacity: 0, x: 0, y: 48, rotate: -2.5, scale: 0.94 },
+  { opacity: 0, x: -44, y: 24, rotate: -6, scale: 0.94 },
+  { opacity: 0, x: 44, y: 24, rotate: 6, scale: 0.94 },
+];
+
+/** Phones: wait until a card clears the bottom bar before it plays. */
+const PHONE_MARGIN = '0px 0px -120px 0px';
+
+/** The three logo stripes: they grow in, then sway gently. */
+const LogoStripes = () => (
+  <motion.div className="sm:hidden absolute inset-y-0 right-10 flex items-center gap-2" aria-hidden="true"
+    initial="hidden" whileInView="shown" viewport={{ once: true, margin: PHONE_MARGIN }}>
+    {['#1C1D1E', '#FFFFFF', '#429AD4'].map((color, i) => (
+      <motion.span
+        key={color}
+        className="block origin-bottom"
+        variants={{ hidden: { scaleY: 0, opacity: 0 }, shown: { scaleY: 1, opacity: 1 } }}
+        transition={{ type: 'spring', stiffness: 170, damping: 15, delay: 0.3 + i * 0.12 }}
+      >
+        <span
+          className="metric-stripe block w-3.5 rounded-[5px]"
+          style={{ backgroundColor: color, height: 58 + i * 17, animationDelay: `${i * 0.28}s` }}
+        />
+      </motion.span>
+    ))}
+  </motion.div>
+);
 
 const ScrollRevealWord: React.FC<{
   word: string;
@@ -44,37 +78,30 @@ const ScrollRevealWord: React.FC<{
   );
 };
 
-const AnimatedCounter: React.FC<{ target: number; suffix: string }> = ({ target, suffix }) => {
+const AnimatedCounter: React.FC<{ target: number; suffix: string; still: boolean; margin: '-40px' | typeof PHONE_MARGIN }> = ({ target, suffix, still, margin }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-40px' });
+  const isInView = useInView(ref, { once: true, margin });
 
   useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (still) { node.textContent = String(target); return; }
     if (!isInView) return;
-    let frame = 0;
+    const started = performance.now();
     let frameId = 0;
-    let lastCount = -1;
-    const totalFrames = 64; // Half-speed smooth count up
-    const step = () => {
-      frame += 1;
-      const progress = 1 - Math.pow(1 - frame / totalFrames, 3);
-      const nextCount = Math.round(target * progress);
-      if (nextCount !== lastCount && ref.current) {
-        ref.current.textContent = `${nextCount}${suffix}`;
-        lastCount = nextCount;
-      }
-      if (frame < totalFrames) {
-        frameId = requestAnimationFrame(step);
-      } else {
-        if (ref.current) ref.current.textContent = `${target}${suffix}`;
-      }
+    const step = (now: number) => {
+      const progress = Math.min(1, Math.max(0, now - started) / 1300);
+      node.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+      if (progress < 1) frameId = requestAnimationFrame(step);
     };
     frameId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frameId);
-  }, [isInView, target, suffix]);
+  }, [isInView, target, still]);
 
   return (
-    <span ref={ref} className="tabular-nums">
-      0{suffix}
+    <span className="tabular-nums whitespace-nowrap">
+      <span ref={ref}>0</span>
+      {/^\s*[a-z]/i.test(suffix) ? <span className="text-[0.5em] tracking-[-0.02em]"> {suffix.trim()}</span> : suffix}
     </span>
   );
 };
@@ -84,7 +111,7 @@ export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = React.mem
   metrics = STUDIO_METRICS,
   sectors = TRUSTED_SECTORS,
 }) => {
-  const calm = useCalmMotion();
+  const mode = useMotionMode();
   const manifestoRef = useRef<HTMLDivElement>(null);
   const cardsGridRef = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
@@ -129,7 +156,18 @@ export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = React.mem
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
         <div ref={manifestoRef} className="max-w-5xl py-2 sm:py-4">
           <p className="text-[clamp(1.35rem,3.6vw,2.75rem)] font-light leading-[1.32] tracking-[-0.02em] text-[#1C1D1E] dark:text-white">
-            {calm ? manifestoText : words.map((word, index) => {
+            {mode === 'still' ? manifestoText : mode === 'phone' ? words.map((word, index) => (
+              <motion.span
+                key={`${word}-${index}`}
+                className="inline-block mr-[0.26em]"
+                initial={{ opacity: 0.12, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '0px 0px -12% 0px' }}
+                transition={{ duration: 0.5, delay: index * 0.045, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {word}
+              </motion.span>
+            )) : words.map((word, index) => {
               const start = index / words.length;
               const end = Math.min(1, start + 1.8 / words.length);
               return (
@@ -147,38 +185,42 @@ export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = React.mem
         {/* Supported studio figures */}
         <div
           ref={cardsGridRef}
-          className="mt-8 sm:mt-18 mb-10 sm:mb-24 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5"
+          className="mt-8 sm:mt-18 mb-10 sm:mb-24 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5"
         >
           {metrics.map((metric, index) => {
             const isOddCol = index % 2 === 0;
+            const lead = index === 0;
+            const wide = lead || (index === metrics.length - 1 && index % 2 === 1);
             return (
               <motion.div
-                key={`${metric.id}-${calm ? 'calm' : 'drift'}`}
-                style={calm ? { backgroundColor: metric.bgHex } : {
+                key={`${metric.id}-${mode}`}
+                style={mode !== 'drift' ? { backgroundColor: metric.bgHex } : {
                   backgroundColor: metric.bgHex,
                   y: isOddCol ? oddColumnY : evenColumnY,
                   rotate: isOddCol ? oddRotate : evenRotate,
                 }}
-                initial={calm ? { opacity: 0, y: 14 } : { opacity: 0, scale: 0.92 }}
-                whileInView={calm ? { opacity: 1, y: 0 } : { opacity: 1, scale: 1 }}
-                whileHover={calm ? undefined : { scale: 1.03, y: -6, rotate: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={calm ? { duration: 0.5, ease: [0.16, 1, 0.3, 1] } : {
+                initial={mode === 'still' ? false : mode === 'phone' ? PHONE_FROM[lead ? 0 : isOddCol ? 2 : 1] : { opacity: 0, scale: 0.92 }}
+                whileInView={mode === 'phone' ? { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 } : { opacity: 1, scale: 1 }}
+                whileTap={mode === 'phone' ? { scale: 0.97 } : undefined}
+                whileHover={mode !== 'drift' ? undefined : { scale: 1.03, y: -6, rotate: 0 }}
+                viewport={{ once: true, margin: mode === 'phone' ? PHONE_MARGIN : '-40px' }}
+                transition={mode !== 'drift' ? { type: 'spring', stiffness: 150, damping: 17, delay: isOddCol && !lead ? 0.1 : 0 } : {
                   opacity: { duration: 0.55, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] },
                   scale: { type: 'spring', stiffness: 300, damping: 22 },
                 }}
-                className={`rounded-[22px] sm:rounded-[30px] p-4 sm:p-8 text-[#1C1D1E] flex flex-col justify-between min-h-[155px] sm:min-h-[240px] ring-1 ring-inset ring-white/45 will-change-transform shadow-sm hover:shadow-xl transition-shadow duration-300 ${metric.offsetClass}`}
+                className={`relative overflow-hidden ${wide ? 'col-span-2 sm:col-span-1' : ''} rounded-[22px] sm:rounded-[30px] p-4 sm:p-8 text-[#1C1D1E] flex flex-col justify-between ${lead ? 'min-h-[190px]' : 'min-h-[176px]'} sm:min-h-[240px] ring-1 ring-inset ring-white/45 will-change-transform shadow-sm hover:shadow-xl transition-shadow duration-300 ${metric.offsetClass}`}
               >
-                <div className="font-display text-[clamp(1.95rem,5.5vw,4.5rem)] font-bold leading-none tracking-[-0.04em]">
-                  {metric.value ?? <AnimatedCounter target={metric.targetNumber} suffix={metric.suffix} />}
+                {lead && mode !== 'drift' && <LogoStripes />}
+                <div className={`font-display ${lead ? 'text-[4.6rem]' : 'text-[3.4rem]'} sm:text-[clamp(1.95rem,5.5vw,4.5rem)] font-bold leading-none tracking-[-0.04em]`}>
+                  {metric.value ?? <AnimatedCounter target={metric.targetNumber} suffix={metric.suffix} still={mode === 'still'} margin={mode === 'phone' ? PHONE_MARGIN : '-40px'} />}
                 </div>
 
-                <div>
+                <div className={lead ? 'max-sm:max-w-[62%]' : undefined}>
                   <div className="h-px w-full bg-black/18 mb-2.5 sm:mb-4" />
-                  <div className="text-xs sm:text-base font-bold tracking-tight mb-0.5 sm:mb-1">
+                  <div className="text-sm sm:text-base font-bold tracking-tight mb-0.5 sm:mb-1">
                     {metric.label}
                   </div>
-                  <p className="text-[11px] sm:text-sm text-black/75 leading-snug">{metric.detail}</p>
+                  <p className="text-xs sm:text-sm text-black/75 leading-snug">{metric.detail}</p>
                 </div>
               </motion.div>
             );
