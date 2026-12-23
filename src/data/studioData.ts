@@ -512,8 +512,15 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
-// Add only genuine reviews, with the client's name and permission. The section stays hidden while empty.
-export const TESTIMONIALS: Testimonial[] = [];
+// Genuine client reviews, quoted word for word (some are excerpts). Never reword a quote or change a name inside it.
+export const TESTIMONIALS: Testimonial[] = [
+  { id: "review-brand-us", quote: "His creativity and brand alignment truly EXCEEDED EXPECTATIONS, making the final delivery outstanding. Beyond his impressive skill set, his cooperative nature and fluency in communication made collaboration seamless.", author: "Client, United States", role: "Brand guidelines", organization: '', scope: "Brand guidelines" },
+  { id: "review-revisions-hk", quote: "Very patient, understanding and experienced. Went out of his way to help with numerous edits and revisions, and came up with clever solutions to challenges.", author: "Client, Hong Kong", role: "Design and image editing", organization: '', scope: "Design and image editing" },
+  { id: "review-vision-us", quote: "This seller was very accurate when it came to bringing my vision to life. All I gave were a few details and no sample pics as a guidance.", author: "Client, United States", role: "Design and image editing", organization: '', scope: "Design and image editing" },
+  { id: "review-listened-us", quote: "He was patient and genuinely listened to my input, he was determined to make the project perfect for my needs.", author: "Client, United States", role: "Design and image editing", organization: '', scope: "Design and image editing" },
+  { id: "review-returning-us", quote: "I feel real confident this seller will get it right and knows exactly what I want. Which is why I keep coming back.", author: "Client, United States", role: "Returning client, design and image editing", organization: '', scope: "Returning client, design and image editing" },
+  { id: "review-brand-nl", quote: "Clear communication and fast delivery. Understood the assignment", author: "Client, Netherlands", role: "Brand guidelines", organization: '', scope: "Brand guidelines" },
+];
 
 export const DEFAULT_SITE_CONTENT: SiteContentBundle = {
   brand: STUDIO_BRAND,

@@ -680,3 +680,6 @@ nav[aria-label="Primary Navigation"] a[aria-current="page"]{background:#f8b033;c
 .va-scroll{overflow:auto;margin-top:.8rem}.va table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:left}.va th,.va td{padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--va-line);vertical-align:top}.va th{font-weight:600;color:var(--va-soft)}.va-visits{min-width:820px}.va td small{display:block;color:var(--va-soft);margin-top:.15rem}.va td .va-action{color:var(--va-ink);font-weight:600}
 @media(max-width:1000px){.va-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.va-grid-2{grid-template-columns:minmax(0,1fr)}.va-bars li{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:reduce){.va-spin{animation:none}}
+
+/* Phones: one height for every review, so the page does not jump as they rotate. */
+@media(max-width:640px){.review-stage .review-stage-window{min-height:410px;align-content:center}}
