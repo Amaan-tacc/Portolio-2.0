@@ -30,6 +30,7 @@ import { servicePageForPath } from './data/servicePages';
 import { articleForPath } from './data/articles';
 import { DEFAULT_SHARE_IMAGE, pageMeta } from './data/routeMeta';
 import { registerStudioTools } from './lib/webmcp';
+import { WhatsAppButton } from './components/WhatsAppButton';
 import { listenForVisitorActions, trackAction, trackPage } from './lib/visitorTracking';
 import { CaseStudy, NicheId, SiteContentBundle } from './types/studio';
 
@@ -326,7 +327,9 @@ export default function App() {
               />
             </div>
 
+            <WhatsAppButton href={siteContent.brand.whatsappUrl} />
             <MobileDock
+              whatsappUrl={siteContent.brand.whatsappUrl}
               currentPath={route.pathname}
               isDark={isDark}
               onToggleDark={toggleTheme}

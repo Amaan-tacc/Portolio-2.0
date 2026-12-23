@@ -222,7 +222,7 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 md:pr-20 text-xs text-white/45">
           <div>© {new Date().getFullYear()} {brand.fullName}.</div>
           <div>{copy.footerTagline}</div>
         </div>

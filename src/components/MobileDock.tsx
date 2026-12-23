@@ -1,10 +1,12 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { WhatsAppIcon } from './WhatsAppButton';
 import { ArrowUpRight, Home, LayoutGrid, Moon, Sun, User } from 'lucide-react';
 
 interface MobileDockProps {
   isDark: boolean;
   currentPath?:string;
+  whatsappUrl: string;
   onToggleDark: () => void;
   onOpenBrief: () => void;
 }
@@ -12,6 +14,7 @@ interface MobileDockProps {
 export const MobileDock: React.FC<MobileDockProps> = React.memo(({
   isDark,
   currentPath="/",
+  whatsappUrl,
   onToggleDark,
   onOpenBrief,
 }) => {
@@ -40,6 +43,17 @@ export const MobileDock: React.FC<MobileDockProps> = React.memo(({
       >
         <User className="w-4 h-4 mb-0.5" />
         <span>Studio</span>
+      </a>
+
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="WhatsApp (opens in a new tab)"
+        className="flex-1 flex flex-col items-center justify-center py-1.5 text-[10px] font-semibold text-[#1C1D1E] dark:text-white/85 hover:text-[#F8B033] transition-all duration-300 ease-out rounded-full hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
+      >
+        <WhatsAppIcon className="w-4 h-4 mb-0.5" />
+        <span>WhatsApp</span>
       </a>
 
       <button
