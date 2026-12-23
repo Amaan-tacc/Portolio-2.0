@@ -97,7 +97,7 @@ export const STUDIO_METRICS: StudioMetric[] = [
   },
   {
     id: 'years-online',
-    targetNumber: 5,
+    targetNumber: 6,
     suffix: '+',
     label: 'Years in design',
     detail: 'Logos, packaging, menus, books and artwork.',
