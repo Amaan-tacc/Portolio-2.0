@@ -2,6 +2,7 @@ DirectoryIndex index.html index.php
 ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule ^api/analytics-lib\.php$ - [R=404,L]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.amaanity\.com$ [NC]
 RewriteRule ^ https://amaanity.com%{REQUEST_URI} [R=301,L]
@@ -22,7 +23,7 @@ RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteRule ^$ /index.md [L,T=text/markdown,E=MARKDOWN_REQUEST:1]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(?:work|studio|services|journal|terms|contact)(?:/.*)?$ index.html [L]
+RewriteRule ^(?:work|studio|services|journal|terms|privacy|contact)(?:/.*)?$ index.html [L]
 </IfModule>
 <IfModule mod_expires.c>
 ExpiresActive On

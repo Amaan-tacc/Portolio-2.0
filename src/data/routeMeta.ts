@@ -12,7 +12,8 @@ export const STATIC_META: Record<string, PageMeta> = {
   '/studio': { title: 'About Muhammad Amaan & the Studio | Amaanity', description: 'Meet Muhammad Amaan, who leads every Amaanity project. An online design studio for branding, packaging and print, working worldwide since 2021.' },
   '/contact': { title: 'Start a Branding or Print Project | Amaanity', description: 'Send Amaanity a short project brief, an email or a WhatsApp message. Share what you are making, your timeline and your budget if you have one.' },
   '/journal': { title: 'Branding, Packaging & Print Advice | Amaanity', description: 'Practical advice from Amaanity on brand identity, packaging, print, book design and illustration, written for the people commissioning the work.' },
-  '/terms': { title: 'Website Terms & Privacy | Amaanity', description: 'Website terms, how enquiries are handled and how to contact Amaanity about your information.' },
+  '/terms': { title: 'Website Terms | Amaanity', description: 'The terms for using the Amaanity website, its portfolio images and its project enquiry form.' },
+  '/privacy': { title: 'Privacy Policy | Amaanity', description: 'What the Amaanity website records, how visitor statistics stay anonymous and how your project enquiry details are used.' },
 };
 
 const NICHE_SUFFIX: Record<NicheId, string> = {

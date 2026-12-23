@@ -1,3 +1,4 @@
+import { trackAction } from '../lib/visitorTracking';
 import { restoreBriefDraft, briefPayloadFits } from '../lib/briefDraft';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -190,7 +191,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
       });
       const result = await response.json();
       if (!response.ok || !result.ok) {setSendState('error');setSendError(typeof result.error==='string'?result.error:'Your brief could not be sent. Please try again.');return;}
-      setPreviewSent(result.preview===true);setSendState('sent');setSubmitted(true);requestAnimationFrame(()=>dialogRef.current?.focus());
+      setPreviewSent(result.preview===true);setSendState('sent');setSubmitted(true);if(!result.preview)trackAction('brief_sent');requestAnimationFrame(()=>dialogRef.current?.focus());
       try{window.localStorage.removeItem(STORAGE_KEY);}catch{/* Delivery already succeeded. */}
     } catch (error) {
       setSendState('error');

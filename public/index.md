@@ -12,7 +12,8 @@ Amaanity is an online design studio led by Muhammad Amaan, working with clients 
 - [About the studio](https://amaanity.com/studio/)
 - [Contact](https://amaanity.com/contact/)
 - [Design journal](https://amaanity.com/journal/)
-- [Website terms and privacy](https://amaanity.com/terms/)
+- [Privacy policy](https://amaanity.com/privacy/)
+- [Website terms](https://amaanity.com/terms/)
 
 ## Contact
 Email amaan@amaanity.com to discuss your brief or use the project form on the website.

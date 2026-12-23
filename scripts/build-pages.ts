@@ -4,6 +4,7 @@ import { SERVICE_PAGES } from '../src/data/servicePages';
 import { ARTICLES, paragraphs, relatedArticles, type ArticleSection } from '../src/data/articles';
 import { DEFAULT_SHARE_IMAGE, STATIC_META, pageMeta } from '../src/data/routeMeta';
 import { HOME_PROJECTS } from '../src/data/portfolioUpdate';
+import { PRIVACY_SECTIONS } from '../src/pages/PrivacyPage';
 import { projectHref } from '../src/lib/studioRouter';
 
 const SITE = 'https://amaanity.com';
@@ -57,6 +58,7 @@ function pageBody(path: string): string {
     case '/work': return `<h1>Selected work</h1>${projectLinks(CASE_STUDIES)}${h2('Services')}${serviceLinks}`;
     case '/studio': return `<h1>Amaanity Design Studio</h1><p>Amaanity is an online design studio for brand identity, packaging and print. ${escape(brand.founderName)} has worked with clients around the world since 2021 and leads every project, bringing in specialist designers when the work needs them.</p>`;
     case '/contact': return `<h1>Tell us what you’re making</h1><p>Share the type of work, your audience, the formats you need and your timeline. ${escape(brand.founderName)} reads every brief and replies to you directly.</p>`;
+    case '/privacy': return `<h1>Privacy policy</h1>${PRIVACY_SECTIONS.map(section => h2(section.heading) + p(section.body)).join('')}`;
     case '/journal': return `<h1>Design journal</h1>${list(ARTICLES.map(item => `${link(`/journal/${item.slug}/`, item.title)}: ${escape(item.description)}`))}`;
     default: return `<h1>${escape(STATIC_META[path].title)}</h1>${p(STATIC_META[path].description)}`;
   }
@@ -87,7 +89,7 @@ function pageSchema(path: string, url: string): object[] {
   return [];
 }
 
-const nav = `<nav>${[['/', 'Home'], ['/work/', 'Work'], ...SERVICE_PAGES.map(page => [`/services/${page.slug}/`, page.title]), ['/studio/', 'Studio'], ['/journal/', 'Journal'], ['/contact/', 'Contact'], ['/terms/', 'Terms & privacy']].map(([href, text]) => link(href, text)).join(' · ')}</nav>`;
+const nav = `<nav>${[['/', 'Home'], ['/work/', 'Work'], ...SERVICE_PAGES.map(page => [`/services/${page.slug}/`, page.title]), ['/studio/', 'About us'], ['/journal/', 'Journal'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use']].map(([href, text]) => link(href, text)).join(' · ')}</nav>`;
 
 for (const path of paths) {
   const meta = pageMeta(path, CASE_STUDIES);

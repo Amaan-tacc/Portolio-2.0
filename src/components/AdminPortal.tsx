@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import {
   ArrowLeft,
+  BarChart3,
   Check,
   Edit3,
   ExternalLink,
@@ -30,6 +31,7 @@ import {
   STUDIO_ASSET_LIBRARY,
 } from '../data/studioData';
 import { auth, googleProvider } from '../lib/firebase';
+import { ignoreOwnVisits } from '../lib/visitorTracking';
 import {
   checkIsAdminUser,
   compressImageFileToDataUrl,
@@ -39,7 +41,6 @@ import {
   saveProject,
   saveSiteContent,
   sanitizeId,
-  seedDefaultsToFirestore,
 } from '../lib/studioCms';
 import {
   CaseStudy,
@@ -49,6 +50,8 @@ import {
   Testimonial,
 } from '../types/studio';
 
+const VisitorAnalytics = lazy(() => import('./VisitorAnalytics').then(m => ({ default: m.VisitorAnalytics })));
+
 interface AdminPortalProps {
   isDark: boolean;
   onToggleDark: () => void;
@@ -57,7 +60,7 @@ interface AdminPortalProps {
   onNavigateHome: () => void;
 }
 
-type AdminTab = 'projects' | 'hero' | 'metrics' | 'services' | 'about' | 'brand';
+type AdminTab = 'visitors' | 'projects' | 'hero' | 'metrics' | 'services' | 'about' | 'brand';
 
 const ACCENT_PRESETS = ['#F8B033', '#429AD4', '#AED9E0', '#FFCBB0', '#DEAAFF', '#1C1D1E'];
 
@@ -95,7 +98,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
   const [authError, setAuthError] = useState('');
   const [signingIn, setSigningIn] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<AdminTab>('projects');
+  const [activeTab, setActiveTab] = useState<AdminTab>('visitors');
   const [categoryFilter, setCategoryFilter] = useState<'all' | NicheId>('all');
 
   const [draftContent, setDraftContent] = useState<SiteContentBundle>(siteContent);
@@ -110,7 +113,6 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
 
   const [assetPickerTarget, setAssetPickerTarget] = useState<null | ((url: string) => void)>(null);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  const seededOnceRef = useRef(false);
 
   const showToast = (type: 'success' | 'error', text: string) => {
     setToast({ type, text });
@@ -125,14 +127,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
       if (nextUser) {
         const allowed = await checkIsAdminUser(nextUser);
         setIsAdmin(allowed);
-        if (allowed && !seededOnceRef.current) {
-          seededOnceRef.current = true;
-          try {
-            await seedDefaultsToFirestore(nextUser.uid);
-          } catch (err) {
-            console.warn('Auto-seed skipped or deferred:', err);
-          }
-        }
+        if (allowed) ignoreOwnVisits();
       } else {
         setIsAdmin(false);
       }
@@ -370,6 +365,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
   }
 
   const TABS: { id: AdminTab; label: string; icon: React.ReactNode }[] = [
+    { id: 'visitors', label: 'Visitors', icon: <BarChart3 className="w-4 h-4" /> },
     { id: 'projects', label: `Projects (${projects.length})`, icon: <FolderKanban className="w-4 h-4" /> },
     { id: 'hero', label: 'Hero & Headings', icon: <LayoutTemplate className="w-4 h-4" /> },
     { id: 'metrics', label: 'Metrics & Ticker', icon: <Sparkles className="w-4 h-4" /> },
@@ -421,7 +417,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
-            {activeTab !== 'projects' && (
+            {activeTab !== 'projects' && activeTab !== 'visitors' && (
               <button
                 type="button"
                 disabled={savingContent || !dirtyContent}
@@ -491,6 +487,12 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({
       </header>
 
       <main className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 sm:pt-8 space-y-6">
+        {activeTab === 'visitors' && (
+          <Suspense fallback={<p role="status">Loading your visitors…</p>}>
+            <VisitorAnalytics user={user} />
+          </Suspense>
+        )}
+
         {/* TAB 1: PROJECTS MANAGER */}
         {activeTab === 'projects' && (
           <div className="space-y-6">

@@ -330,19 +330,6 @@ export async function deleteProject(projectId: string): Promise<void> {
   }
 }
 
-export async function seedDefaultsToFirestore(uid: string): Promise<void> {
-  const existingProjects = await getDocs(collection(db, 'projects')).catch(() => null);
-  const existingSiteDoc = await getDoc(doc(db, 'site_content', 'main')).catch(() => null);
-
-  if (!existingSiteDoc || !existingSiteDoc.exists()) {
-    await saveSiteContent(DEFAULT_SITE_CONTENT, uid);
-  }
-
-  if (!existingProjects || existingProjects.empty) {
-    await Promise.all(CASE_STUDIES.map((study) => saveProject(study)));
-  }
-}
-
 export async function forceRestoreAllDefaults(uid: string): Promise<void> {
   await saveSiteContent(DEFAULT_SITE_CONTENT, uid);
   const currentDocs = await getDocs(collection(db, 'projects')).catch((err) =>

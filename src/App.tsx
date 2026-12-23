@@ -18,6 +18,7 @@ const ServicePage=lazy(()=>import('./pages/ServicePage'));
 const JournalPage=lazy(()=>import('./pages/JournalPage').then(m=>({default:m.JournalPage})));
 const ArticlePage=lazy(()=>import('./pages/JournalPage').then(m=>({default:m.ArticlePage})));
 const TermsPage=lazy(()=>import('./pages/TermsPage'));
+const PrivacyPage=lazy(()=>import('./pages/PrivacyPage'));
 const NotFoundPage=lazy(()=>import('./pages/StudioPages').then(m=>({default:m.NotFoundPage})));
 import { navigateTo, projectHref, useStudioRouter } from './lib/studioRouter';
 const GuidedBriefModal = lazy(() => import('./components/GuidedBriefModal').then(m => ({ default: m.GuidedBriefModal })));
@@ -29,6 +30,7 @@ import { servicePageForPath } from './data/servicePages';
 import { articleForPath } from './data/articles';
 import { DEFAULT_SHARE_IMAGE, pageMeta } from './data/routeMeta';
 import { registerStudioTools } from './lib/webmcp';
+import { listenForVisitorActions, trackAction, trackPage } from './lib/visitorTracking';
 import { CaseStudy, NicheId, SiteContentBundle } from './types/studio';
 
 const THEME_STORAGE_KEY = 'amaanity_theme_mode';
@@ -55,6 +57,8 @@ export default function App() {
   const route=useStudioRouter();
   useEffect(()=>registerStudioTools(),[]);
   const isAdminRoute=route.pathname==='/admin'||route.hash==='#/admin';
+  useEffect(()=>{if(!isAdminRoute)trackPage(route.pathname);},[route.pathname,isAdminRoute]);
+  useEffect(()=>isAdminRoute?undefined:listenForVisitorActions(),[isAdminRoute]);
   const [siteContent, setSiteContent] = useState<SiteContentBundle>(DEFAULT_SITE_CONTENT);
   const [projects, setProjects] = useState<CaseStudy[]>(CASE_STUDIES);
 
@@ -258,21 +262,22 @@ export default function App() {
   const handleOpenBrief = useCallback((niche?: NicheId) => {
     setPrefilledNiche(niche && niche !== 'ui-ux' ? niche : null);
     setBriefOpen(true);
+    trackAction('brief_open');
   }, []);
   const openBrief = useCallback(() => handleOpenBrief(), [handleOpenBrief]);
-  const openReel = useCallback(() => setShowreelOpen(true), []);
+  const openReel = useCallback(() => { setShowreelOpen(true); trackAction('video'); }, []);
   const toggleTheme = useCallback(() => setIsDark(previous => !previous), []);
 
   const navigateHome=()=>navigateTo('/');
   const refinedContent=siteContent;
   const pageProps={projects,content:refinedContent,onOpenBrief:handleOpenBrief,onOpenReel:openReel,onSelectProject:setSelectedCaseStudy,search:route.search};
-  const page=route.pathname==='/'?<HomePage {...pageProps}/>:route.pathname==='/work'?<WorkPage {...pageProps}/>:servicePageForPath(route.pathname)?<ServicePage {...pageProps}/>:route.pathname.startsWith('/work/')?<ProjectPage {...pageProps} projectId={safeDecode(route.pathname.slice(6))}/>:route.pathname==='/studio'?<AboutPage {...pageProps}/>:route.pathname==='/contact'?<ContactPage {...pageProps}/>:route.pathname==='/journal'?<JournalPage/>:articleForPath(route.pathname)?<ArticlePage/>:route.pathname==='/terms'?<TermsPage/>:route.pathname==='/services'?<div className="page-loading" role="status">Opening the studio...</div>:<NotFoundPage/>;
+  const page=route.pathname==='/'?<HomePage {...pageProps}/>:route.pathname==='/work'?<WorkPage {...pageProps}/>:servicePageForPath(route.pathname)?<ServicePage {...pageProps}/>:route.pathname.startsWith('/work/')?<ProjectPage {...pageProps} projectId={safeDecode(route.pathname.slice(6))}/>:route.pathname==='/studio'?<AboutPage {...pageProps}/>:route.pathname==='/contact'?<ContactPage {...pageProps}/>:route.pathname==='/journal'?<JournalPage/>:articleForPath(route.pathname)?<ArticlePage/>:route.pathname==='/terms'?<TermsPage/>:route.pathname==='/privacy'?<PrivacyPage/>:route.pathname==='/services'?<div className="page-loading" role="status">Opening the studio...</div>:<NotFoundPage/>;
 
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         {isAdminRoute ? (
-          <Suspense fallback={<div className="p-8">Loading studioâ€¦</div>}><AdminPortal
+          <Suspense fallback={<div className="p-8">Loading studio…</div>}><AdminPortal
             isDark={isDark}
             onToggleDark={toggleTheme}
             siteContent={siteContent}
