@@ -39,6 +39,7 @@ export const SERVICE_PAGES: ServicePageInfo[] = [
       { title: 'Handover', text: 'You receive organised files for print and screen, with guidelines if they are part of the scope.' },
     ],
     faqs: [
+      { question: 'How long does a logo or brand identity take?', answer: 'A logo on its own takes 3 days. Complete brand guidelines take 7 to 10 days. If you also need stationery, signage or other items, the timeline comes with your quote.' },
       { question: 'What is included in a brand identity project?', answer: 'It can include the main logo and its variations, colours, typography, brand guidelines, stationery, signage and social graphics. We agree the exact list in the brief, so you only pay for what you need.' },
       { question: 'Can you refresh an existing brand?', answer: 'Yes. Send what you have now and tell us what is not working. Sometimes a logo needs a full redesign, and sometimes it needs better rules and cleaner files.' },
       { question: 'Which files will I receive?', answer: 'Usually vector files for print and signage, plus PNG or SVG files for screens. Tell us about any special use, such as embroidery or vehicle graphics, before we start.' },
@@ -60,6 +61,7 @@ export const SERVICE_PAGES: ServicePageInfo[] = [
       { title: 'Print files', text: 'You receive files set up to your printer’s specifications, ready for a proof.' },
     ],
     faqs: [
+      { question: 'How long does packaging design take?', answer: 'It depends on the number of products and sizes, and whether your printer has supplied a dieline. Send those details and you will get a timeline with your quote.' },
       { question: 'What do you need to start a packaging project?', answer: 'The product list, label text, dimensions, a dieline if your printer has supplied one, and any legal or ingredient information. If you do not have everything yet, we can start by listing what is needed.' },
       { question: 'Can you design a whole product range?', answer: 'Yes. A range works best when the logo, type and layout stay consistent and colour or illustration separates the variants. That also makes it easier to add products later.' },
       { question: 'Do you print the packaging as well?', answer: 'We design and prepare the files. Your printer produces the packaging, and we can adjust the files to match their technical requirements.' },

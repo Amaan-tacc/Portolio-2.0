@@ -15,5 +15,8 @@ Amaanity is an online design studio led by Muhammad Amaan, working with clients 
 - [Privacy policy](https://amaanity.com/privacy/)
 - [Website terms](https://amaanity.com/terms/)
 
+## Timing
+A logo on its own takes 3 days. Complete brand guidelines take 7 to 10 days. Packaging timelines depend on the number of products and sizes and come with the quote.
+
 ## Contact
 Email amaan@amaanity.com to discuss your brief or use the project form on the website.

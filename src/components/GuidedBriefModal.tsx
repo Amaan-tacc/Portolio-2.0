@@ -21,7 +21,7 @@ interface GuidedBriefModalProps {
 
 const STORAGE_KEY = 'amaanity_studio_brief_draft_v4';
 
-const TIMELINE_OPTIONS = ['Flexible', 'Within a month', '1 – 2 months', 'Ongoing work'];
+const TIMELINE_OPTIONS = ['Flexible', 'Within 2 weeks', 'Within a month', '1 – 2 months', 'Ongoing work'];
 const BUDGET_OPTIONS = ['Not sure yet', 'Under $500', '$500 – $1.5k', '$1.5k – $5k', '$5k+', 'Custom'];
 
 const INITIAL_FORM: ProjectBriefForm = {

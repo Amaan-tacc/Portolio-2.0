@@ -419,7 +419,7 @@ export const SERVICE_DISCIPLINES: ServiceDiscipline[] = [
     title: 'Brand Identity',
     tagline: 'Logos, guidelines & applications built to stay sharp everywhere.',
     idealFor: 'New launches & brand refreshes.',
-    turnaround: '2 – 4 Weeks',
+    turnaround: 'Logo 3 days · Guidelines 7–10 days',
     deliverables: [
       'Wordmarks & logo suites',
       'Type & color rules',
@@ -433,7 +433,7 @@ export const SERVICE_DISCIPLINES: ServiceDiscipline[] = [
     title: 'Print & Packaging',
     tagline: 'Boxes, labels, brochures & menus prepared for your printer.',
     idealFor: 'Retail brands & food/beverage.',
-    turnaround: '2 – 4 Weeks',
+    turnaround: 'Timeline with your quote',
     deliverables: [
       'Packaging dielines & labels',
       'Brochures, menus & banners',
@@ -447,7 +447,7 @@ export const SERVICE_DISCIPLINES: ServiceDiscipline[] = [
     title: 'Books & Educational',
     tagline: 'Book covers, typesetting & multi-volume series ready for print.',
     idealFor: 'Publishers, schools & EdTech.',
-    turnaround: '3 – 6 Weeks',
+    turnaround: 'Timeline with your quote',
     deliverables: [
       'Series covers & spines',
       'Textbook interior grids',
@@ -461,7 +461,7 @@ export const SERVICE_DISCIPLINES: ServiceDiscipline[] = [
     title: 'Custom Illustration',
     tagline: 'Original artwork crafted from scratch for books, brands & games.',
     idealFor: 'Authors, educators & brands.',
-    turnaround: '1 – 3 Weeks',
+    turnaround: 'Timeline with your quote',
     deliverables: [
       'Book & story spreads',
       'Classroom posters',
@@ -475,7 +475,7 @@ export const SERVICE_DISCIPLINES: ServiceDiscipline[] = [
     title: 'Game Art & Assets',
     tagline: '2D & 3D characters, props, worlds & UI built cleanly for devs.',
     idealFor: 'Indie & mobile game studios.',
-    turnaround: '2 – 5 Weeks',
+    turnaround: 'Timeline with your quote',
     deliverables: [
       '2D & 3D character models',
       'Environments & props',
