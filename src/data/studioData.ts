@@ -67,7 +67,7 @@ export const DEFAULT_SITE_COPY: SiteCopyConfig = {
   reviewsHeading: 'Client reviews.',
   footerEyebrow: 'Have a project in mind?',
   footerCtaPhrase: 'Let’s Talk',
-  footerCtaPhraseRoll: 'Start Now',
+  footerCtaPhraseRoll: 'Let’s Talk',
   footerSubtitle:
     'Tell Amaan what you’re making. Send a short brief, an email or a WhatsApp message.',
   footerTagline:
@@ -90,7 +90,7 @@ export const STUDIO_METRICS: StudioMetric[] = [
     id: 'clients-worldwide',
     targetNumber: 300,
     suffix: '+',
-    label: 'Clients on Fiverr since 2021',
+    label: 'Clients since 2021',
     detail: 'Brands, publishers and businesses around the world.',
     bgHex: '#F8B033',
     offsetClass: 'md:translate-y-0',
@@ -108,9 +108,9 @@ export const STUDIO_METRICS: StudioMetric[] = [
     id: 'global',
     targetNumber: 0,
     suffix: '',
-    value: 'Global',
-    label: 'Wherever you are',
-    detail: 'Briefs, feedback and final files, all handled online.',
+    value: 'Yours',
+    label: 'You own the final files',
+    detail: 'Finished files for print and screen, handed over to you.',
     bgHex: '#FFCBB0',
     offsetClass: 'md:translate-y-0',
   },
@@ -137,7 +137,7 @@ const ORIGINAL_CASE_STUDIES: CaseStudy[] = [
     niche: 'books-educational',
     nicheLabel: 'Books & Educational',
     roleTag: 'Book Series & Team Delivery',
-    summary: 'Academic textbooks, covers & brochures built cleanly for press.',
+    summary: 'A textbook series with matching covers, inside pages and brochures, delivered print-ready over more than a year.',
     challenge:
       'Academic series fall apart when interiors, covers, and brochures feel disconnected.',
     solution:
@@ -169,7 +169,7 @@ const ORIGINAL_CASE_STUDIES: CaseStudy[] = [
     niche: 'brand-identity',
     nicheLabel: 'Brand Identity',
     roleTag: 'Identity & Guidelines',
-    summary: 'Sharp logo system, guidelines & rollout applications.',
+    summary: 'WestVue needed its signs, stationery and screens to look like one company. We designed the logo and a full brand guidelines book.',
     challenge:
       'WestVue needed strict rules keeping signage, stationery, and digital consistent.',
     solution:
@@ -489,25 +489,25 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: '01',
     title: 'Clarify',
-    description: 'Lock goals, formats & deadlines.',
+    description: 'Agree the goals, formats and deadline.',
     handoffNote: 'Clear scope and quote',
   },
   {
     step: '02',
     title: 'Direct',
-    description: 'Set type, color & visual route.',
+    description: 'See the look and give feedback before details are final.',
     handoffNote: 'Direction you approve',
   },
   {
     step: '03',
     title: 'Craft',
-    description: 'Team builds with tight feedback.',
-    handoffNote: 'Clear milestones',
+    description: 'See the design take shape and ask for changes.',
+    handoffNote: 'No fixed limit on revisions',
   },
   {
     step: '04',
     title: 'Deliver',
-    description: 'Preflight checked, ready to ship.',
+    description: 'Files are checked and ready for your printer.',
     handoffNote: 'Source + print files',
   },
 ];

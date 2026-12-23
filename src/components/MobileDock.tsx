@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { WhatsAppIcon } from './WhatsAppButton';
-import { ArrowUpRight, Home, LayoutGrid, Moon, Sun, User } from 'lucide-react';
+import { Home, LayoutGrid, Moon, Sun, User } from 'lucide-react';
 
 interface MobileDockProps {
   isDark: boolean;
@@ -72,10 +72,9 @@ export const MobileDock: React.FC<MobileDockProps> = React.memo(({
         whileTap={{ scale: 0.94 }}
         transition={{ type: 'spring', stiffness: 300, damping: 24 }}
         onClick={onOpenBrief}
-        className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#F8B033]/92 backdrop-blur-xl ring-1 ring-inset ring-white/40 text-[#1C1D1E] px-3.5 py-2.5 text-xs font-bold shadow-sm hover:bg-[#1C1D1E] hover:text-white transition-colors duration-300 ease-out cursor-pointer"
+        className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#F8B033]/92 backdrop-blur-xl ring-1 ring-inset ring-white/40 text-[#1C1D1E] px-3 py-2.5 text-xs font-bold whitespace-nowrap shadow-sm hover:bg-[#1C1D1E] hover:text-white transition-colors duration-300 ease-out cursor-pointer"
       >
-        <span>Brief</span>
-        <ArrowUpRight className="w-3.5 h-3.5" />
+        <span>Let’s Talk</span>
       </motion.button>
     </motion.nav>
   );

@@ -107,9 +107,9 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
           </p>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.95, delay: 0.72, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="mt-7 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4"
           >
             <motion.button
@@ -131,23 +131,25 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
               <span>{copy.heroSecondaryCta}</span>
             </a>
           </motion.div>
+          <p className="mt-5 text-xs sm:text-sm font-semibold text-[#434445] dark:text-white/75">300+ clients since 2021 <span aria-hidden="true" className="mx-1.5 text-[#F8B033]">/</span> You own the final files</p>
         </motion.div>
 
         {/* Real work belongs on the first screen */}
         {featured.length > 0 && (
           <motion.ul
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ y: 18 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             aria-label="Featured projects"
             className="mt-10 sm:mt-14 w-full max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-left"
           >
-            {featured.map((study) => (
+            {featured.map((study, i) => (
               <li key={study.id}>
                 <a href={`/work/${study.id}/`} className="group/work block">
                   <img
                     src={study.heroImage}
                     {...responsiveImage(study.heroImage, '(min-width: 768px) 245px, 46vw')}
+                    fetchPriority={i === 0 ? 'high' : 'auto'}
                     alt={`${study.title}, ${study.nicheLabel.toLowerCase()} by Amaanity`}
                     className="w-full aspect-[3/2] object-cover rounded-2xl border border-black/10 dark:border-white/15 transition-transform duration-500 ease-out group-hover/work:-translate-y-1"
                   />

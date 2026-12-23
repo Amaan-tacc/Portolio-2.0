@@ -242,7 +242,7 @@ export const GUIDES: Article[] = [
     faqs: [
       { question: 'Do I own a logo I bought on a freelance website?', answer: 'Check the order terms. Some platforms transfer rights by default and others make commercial rights an extra. Save a copy of the terms and the order.' },
       { question: 'Can a designer show my logo in their portfolio after I own it?', answer: 'Only if you agree, so put it in the contract. Most designers will ask, and you can ask them to wait until you launch.' },
-      { question: 'How does Amaanity handle ownership?', answer: 'Scope, price and rights are agreed for each project before work begins. If you want a full copyright assignment, say so in your brief.' },
+      { question: 'How does Amaanity handle ownership?', answer: 'The final files are yours. Scope and price are agreed before work begins, and if you want a written copyright assignment, say so in your brief.' },
     ],
     sources: [
       { label: 'UK Intellectual Property Office: ownership of copyright works', url: 'https://www.gov.uk/guidance/ownership-of-copyright-works' },

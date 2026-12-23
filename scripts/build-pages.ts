@@ -1,9 +1,11 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { CASE_STUDIES, DEFAULT_SITE_CONTENT } from '../src/data/studioData';
 import { SERVICE_PAGES } from '../src/data/servicePages';
 import { ARTICLES, paragraphs, relatedArticles, type ArticleSection } from '../src/data/articles';
 import { DEFAULT_SHARE_IMAGE, STATIC_META, pageMeta } from '../src/data/routeMeta';
 import { HOME_PROJECTS } from '../src/data/portfolioUpdate';
+import { HOME_FAQS } from '../src/data/homeFaqs';
+import { responsiveImage } from '../src/lib/responsiveImage';
 import { PRIVACY_SECTIONS } from '../src/pages/PrivacyPage';
 import { projectHref } from '../src/lib/studioRouter';
 
@@ -54,7 +56,7 @@ function pageBody(path: string): string {
   const project = CASE_STUDIES.find(item => path === `/work/${item.id}`);
   if (project) return `<article><p>${escape(project.roleTag)}</p><h1>${escape(project.title)}</h1>${p(project.summary)}<img src="${project.heroImage}" alt="${escape(`${project.title}, ${project.roleTag}`)}" loading="lazy" width="600">${h2('The brief')}${p(project.challenge)}${h2('Our approach')}${p(project.solution)}${p(project.outcomeContext)}${h2('Delivered')}${list(project.deliverables.map(escape))}</article>`;
   switch (path) {
-    case '/': return `<h1>${escape(`${copy.heroHeadingMain} ${copy.heroHeadingHighlight}`)}</h1>${p(copy.heroSubtitle)}${p(copy.manifestoText)}${list(metrics.map(metric => escape(`${metric.value ?? `${metric.targetNumber}${metric.suffix}`} ${metric.label}. ${metric.detail}`)))}${h2(copy.workHeading)}${projectLinks(HOME_PROJECTS.flatMap(id => CASE_STUDIES.filter(project => project.id === id)))}${h2('What we do')}${serviceLinks}${h2('How it works')}${list(processSteps.map(step => escape(`${step.title}: ${step.description}`)))}${h2('From the journal')}${list(ARTICLES.map(item => link(`/journal/${item.slug}/`, item.title)))}`;
+    case '/': return `<h1>${escape(`${copy.heroHeadingMain} ${copy.heroHeadingHighlight}`)}</h1>${p(copy.heroSubtitle)}${p(copy.manifestoText)}${list(metrics.map(metric => escape(`${metric.value ?? `${metric.targetNumber}${metric.suffix}`} ${metric.label}. ${metric.detail}`)))}${h2(copy.workHeading)}${projectLinks(HOME_PROJECTS.flatMap(id => CASE_STUDIES.filter(project => project.id === id)))}${h2('What we do')}${serviceLinks}${h2('How it works')}${list(processSteps.map(step => escape(`${step.title}: ${step.description}`)))}${h2('From the journal')}${list(ARTICLES.map(item => link(`/journal/${item.slug}/`, item.title)))}${h2('Before you start')}<dl>${HOME_FAQS.map(faq => `<dt>${escape(faq.question)}</dt><dd>${escape(faq.answer)}</dd>`).join('')}</dl>`;
     case '/work': return `<h1>Selected work</h1>${projectLinks(CASE_STUDIES)}${h2('Services')}${serviceLinks}`;
     case '/studio': return `<h1>Amaanity Design Studio</h1><p>Amaanity is an online design studio for brand identity, packaging and print. ${escape(brand.founderName)} has worked with clients around the world since 2021 and leads every project, bringing in specialist designers when the work needs them.</p>`;
     case '/contact': return `<h1>Tell us what you’re making</h1><p>Share the type of work, your audience, the formats you need and your timeline. ${escape(brand.founderName)} reads every brief and replies to you directly.</p>`;
@@ -85,11 +87,20 @@ function pageSchema(path: string, url: string): object[] {
     { '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.title, description: project.summary, image: SITE + project.heroImage, url, creator: org },
     crumbs([home, ['Work', `${SITE}/work/`], [project.title, url]]),
   ];
-  if (path === '/') return [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: 'Meet Muhammad Amaan of Amaanity', description: 'A short introduction to Amaanity and how Muhammad Amaan helps businesses stand out with branding and print design.', thumbnailUrl: `${SITE}/assets/video/amaanity-introduction-v1.webp`, contentUrl: SITE + brand.introVideoUrl, uploadDate: '2026-12-23T09:00:00Z', duration: 'PT41S' }];
+  if (path === '/') return [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: HOME_FAQS.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) }, { '@context': 'https://schema.org', '@type': 'VideoObject', name: 'Meet Muhammad Amaan of Amaanity', description: 'A short introduction to Amaanity and how Muhammad Amaan helps businesses stand out with branding and print design.', thumbnailUrl: `${SITE}/assets/video/amaanity-introduction-v1.webp`, contentUrl: SITE + brand.introVideoUrl, uploadDate: '2026-12-23T09:00:00Z', duration: 'PT41S' }];
   return [];
 }
 
 const nav = `<nav>${[['/', 'Home'], ['/work/', 'Work'], ...SERVICE_PAGES.map(page => [`/services/${page.slug}/`, page.title]), ['/studio/', 'About us'], ['/journal/', 'Journal'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use']].map(([href, text]) => link(href, text)).join(' · ')}</nav>`;
+
+/** Lets the browser fetch the home page code and first project image without waiting for the main script. */
+function homePreloads(): string {
+  const chunk = readdirSync('dist/assets').find(name => /^HomePage-[\w-]+\.js$/.test(name));
+  const hero = CASE_STUDIES.find(project => project.id === HOME_PROJECTS[0])!.heroImage;
+  const image = responsiveImage(hero, '(min-width: 768px) 245px, 46vw') as { srcSet?: string; sizes?: string };
+  if (!chunk || !image.srcSet) throw new Error('Home page preload targets missing');
+  return `<link rel="modulepreload" crossorigin href="/assets/${chunk}"><link rel="preload" as="image" fetchpriority="high" href="${hero}" imagesrcset="${image.srcSet}" imagesizes="${image.sizes}">`;
+}
 
 for (const path of paths) {
   const meta = pageMeta(path, CASE_STUDIES);
@@ -107,7 +118,7 @@ for (const path of paths) {
   html = set(html, /(<meta property="og:url" content=")[^"]*/, url);
   html = set(html, /(<meta property="og:image" content=")[^"]*/, SITE + (meta.image || DEFAULT_SHARE_IMAGE));
   const schema = pageSchema(path, url).map(item => `<script type="application/ld+json">${JSON.stringify(item).replace(/</g, '\\u003c')}</script>`).join('');
-  html = html.replace('</head>', () => `${schema}</head>`);
+  html = html.replace('</head>', () => `${schema}${path === '/' ? homePreloads() : ''}</head>`);
   const body = `<div class="prerender"><main>${pageBody(path)}</main>${nav}<p>Email ${link(`mailto:${brand.email}`, brand.email)}</p></div>`;
   if (!html.includes('<div id="root"></div>')) throw new Error('App root missing from template');
   html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);

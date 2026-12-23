@@ -201,7 +201,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
   const filteredStudies = React.useMemo(
     () =>
       activeFilter === 'all'
-        ? featured ? HOME_PROJECTS.flatMap((id) => projects.filter((item) => item.id === id)) : projects
+        ? featured ? HOME_PROJECTS.flatMap((id) => projects.filter((item) => item.id === id)).map((item, i) => ({ ...item, indexNumber: String(i + 1).padStart(2, '0') })) : projects
         : projects.filter((item) => item.niche === activeFilter),
     [activeFilter, projects, featured]
   );

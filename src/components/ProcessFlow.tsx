@@ -63,7 +63,7 @@ export function ProcessFlow({ steps }: { steps: ProcessStep[] }) {
       </ol>
       <div className="process-flow-footer">
         <p className="flex items-center gap-3 text-sm sm:text-base font-medium"><span className="h-7 w-0.5 bg-[#F8B033] rounded-full" />You’re involved at every step.</p>
-        <span className="flex items-center gap-2 text-xs text-[#68696A] dark:text-white/55">One team, from start to finish <ArrowRight size={15} className="text-[#429AD4]" aria-hidden="true" /></span>
+        <span className="flex items-center gap-2 text-xs text-[#68696A] dark:text-white/55">Amaan leads it from start to finish <ArrowRight size={15} className="text-[#429AD4]" aria-hidden="true" /></span>
       </div>
     </div>
   );

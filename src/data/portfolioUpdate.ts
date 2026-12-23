@@ -25,9 +25,9 @@ export function buildPortfolio(base: CaseStudy[]): CaseStudy[] {
   const saltanat = TEAM_CASE_STUDIES.find(p => p.id === 'team-saltanat-of-dust')!;
   const existing = base.map(p => {
     if (p.id === 'game-art-pipeline') return { ...saltanat, id:p.id, sortOrder:4, indexNumber:'04' };
-    if (p.id === 'de-fontein-print') return { ...p, roleTag:'Educational print & illustration', galleryImages:[p.galleryImages[0], '/assets/team/f1703.webp','/assets/team/f1705.webp','/assets/team/f1704.webp', ...p.galleryImages.slice(1)], deliverables:[...p.deliverables,'Reading guides & bookmarks'], summary:'Classroom posters, reading aids and illustrated print for a returning client.' };
+    if (p.id === 'de-fontein-print') return { ...p, roleTag:'Educational print & illustration', galleryImages:[p.galleryImages[0], '/assets/team/f1703.webp','/assets/team/f1705.webp','/assets/team/f1704.webp', ...p.galleryImages.slice(1)], deliverables:[...p.deliverables,'Reading guides & bookmarks'], summary:'Maths posters and reading aids that children can follow from across the classroom, made for a returning client.' };
     if (p.id === 'far-organics-packaging') return { ...p, galleryImages:p.galleryImages.filter(url => !url.includes('ennoshi')), sortOrder:6 };
-    if (p.id === 'ennoshi-bluoom-print') return { ...p, title:'EnnoShi', client:'EnnoShi', roleTag:'Identity & retail applications', summary:'A restrained identity across cartons, stationery and signage.', challenge:'Carry one identity across retail and showroom applications.', solution:'We applied the identity to retail cartons, signage and stationery.', outcomeMetric:'Coordinated identity applications', outcomeContext:'Carton, signage and stationery scenes are concept mockups.', deliverables:['Retail carton presentation','Showroom signage','Stationery'], galleryImages:[gallery+'enno-01__ennoshi-retail-cartons.webp',gallery+'enno-01__ennoshi-showroom-sign.webp',gallery+'enno-01__05.webp'] };
+    if (p.id === 'ennoshi-bluoom-print') return { ...p, title:'EnnoShi', client:'EnnoShi', roleTag:'Identity & retail applications', summary:'One calm, recognisable look carried across retail cartons, showroom signs and stationery.', challenge:'Carry one identity across retail and showroom applications.', solution:'We applied the identity to retail cartons, signage and stationery.', outcomeMetric:'Coordinated identity applications', outcomeContext:'Carton, signage and stationery scenes are concept mockups.', deliverables:['Retail carton presentation','Showroom signage','Stationery'], galleryImages:[gallery+'enno-01__ennoshi-retail-cartons.webp',gallery+'enno-01__ennoshi-showroom-sign.webp',gallery+'enno-01__05.webp'] };
     return p;
   });
   const clean = TEAM_CASE_STUDIES.find(p => p.id === 'team-the-clean-genius')!;
@@ -38,6 +38,7 @@ export function buildPortfolio(base: CaseStudy[]): CaseStudy[] {
 
 export function updateReel(items: ReelVisualItem[]): ReelVisualItem[] {
   const fixed = items.map(item => {
+    if (item.caseStudyId === 'quickgrade-product') return {...item,title:'EnnoShi Cartons',nicheLabel:'Packaging',image:gallery+'enno-01__ennoshi-retail-cartons.webp',caseStudyId:'ennoshi-bluoom-print'};
     if (item.id === 'reel-1') return {...item,caseStudyId:'bluoom-identity'};
     if (item.id === 'reel-6') return {...item,caseStudyId:'copacetic-identity'};
     if (item.id === 'reel-7') return {...item,caseStudyId:'cafe-menu-design'};

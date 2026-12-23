@@ -148,9 +148,11 @@ export default function App() {
       }).catch(error => console.warn('Using bundled studio content.', error));
     };
     // Keep SDK parsing out of the initial reveal; live CMS subscriptions are unchanged.
-    const idle = !isAdminRoute && 'requestIdleCallback' in window;
-    const timer = idle ? window.requestIdleCallback(load, { timeout: 2000 }) : window.setTimeout(load, isAdminRoute ? 0 : 500);
-    return () => { disposed = true; if (idle) window.cancelIdleCallback(timer); else window.clearTimeout(timer); cleanup(); };
+    let timer = 0;
+    const schedule = () => { timer = window.setTimeout(load, isAdminRoute ? 0 : 2500); };
+    if (isAdminRoute || document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => { disposed = true; window.removeEventListener('load', schedule); window.clearTimeout(timer); cleanup(); };
   }, [isAdminRoute]);
 
   // CSS effects keep their exact styling/timing; invisible loops need no GPU work.

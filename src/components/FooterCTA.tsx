@@ -105,7 +105,7 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
                   onClick={() => onOpenBrief()}
                   className="hover:text-[#F8B033] transition-colors duration-300 ease-out cursor-pointer font-semibold text-white"
                 >
-                  Start a Project Brief
+                  Start a Project
                 </button>
               </li>
               <li>
