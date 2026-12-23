@@ -25,6 +25,16 @@ import {
 import { db } from './firebaseDb';
 import { ADMIN_EMAILS } from './adminAccess';
 
+/**
+ * Content saved before this release contained retired reviews, figures and copy.
+ * Older saves give way to the bundled version; anything saved in /admin afterwards wins as usual.
+ */
+const CONTENT_BASELINE = Date.parse('2026-12-23T08:45:00Z');
+const isSuperseded = (updatedAt: unknown) => {
+  const millis = (updatedAt as { toMillis?: () => number } | null | undefined)?.toMillis?.();
+  return typeof millis === 'number' && millis < CONTENT_BASELINE;
+};
+
 async function reportFirestoreError(error: unknown, operation: 'WRITE' | 'DELETE' | 'LIST', path: string): Promise<never> {
   const { handleFirestoreError, OperationType } = await import('./firebase');
   return handleFirestoreError(error, OperationType[operation], path);
@@ -217,7 +227,7 @@ export function subscribeToSiteContent(
   return onSnapshot(
     doc(db, 'site_content', 'main'),
     (snap) => {
-      if (snap.exists()) {
+      if (snap.exists() && !isSuperseded(snap.data().updatedAt)) {
         const data = snap.data() as Partial<SiteContentBundle>;
         onUpdate(normalizeSiteContentBundle(data), true);
       } else {
@@ -242,7 +252,7 @@ export function subscribeToProjects(
         onUpdate(CASE_STUDIES, false);
         return;
       }
-      const items = snapshot.docs.map((d) => {
+      const items = snapshot.docs.filter((d) => !(isSuperseded(d.data().updatedAt) && CASE_STUDIES.some((p) => p.id === d.id))).map((d) => {
         const data = d.data() as CaseStudy;
         return {
           ...data,

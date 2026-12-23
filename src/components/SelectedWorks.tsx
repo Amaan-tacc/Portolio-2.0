@@ -155,13 +155,6 @@ const ProjectCardContent = ({study,onSelectCaseStudy,onRequestSimilar,imageStyle
                     <span>View Project</span>
                     <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                   </motion.button>
-                  <button
-                    type="button"
-                    onClick={() => onRequestSimilar(study.niche)}
-                    className="text-xs sm:text-sm font-medium text-[#434445] dark:text-white/75 hover:text-[#1C1D1E] dark:hover:text-[#F8B033] border-b border-black/25 dark:border-white/25 hover:border-[#1C1D1E] dark:hover:border-[#F8B033] pb-0.5 transition-colors duration-300 ease-out cursor-pointer"
-                  >
-                    Discuss your project
-                  </button>
                 </div>
               </div>
             </div>

@@ -1,6 +1,6 @@
 # Amaanity — Design studio
 
-Amaanity is a design studio in Lahore, Pakistan, serving clients internationally. We specialise in brand identity, illustration, print and packaging, book design, and offer 3D and game art.
+Amaanity is an online design studio led by Muhammad Amaan, working with clients worldwide since 2021. We specialise in brand identity, packaging and print design, and also offer book design, illustration, 3D and game art.
 
 ## Explore
 - [Selected work](https://amaanity.com/work/)
@@ -9,7 +9,7 @@ Amaanity is a design studio in Lahore, Pakistan, serving clients internationally
 - [Print and packaging](https://amaanity.com/services/print-packaging/)
 - [Book design](https://amaanity.com/services/book-design/)
 - [3D and game art](https://amaanity.com/services/game-art-3d/)
-- [About the studio](https://amaanity.com/about/)
+- [About the studio](https://amaanity.com/studio/)
 - [Contact](https://amaanity.com/contact/)
 - [Design journal](https://amaanity.com/journal/)
 - [Website terms and privacy](https://amaanity.com/terms/)

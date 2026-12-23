@@ -8,6 +8,12 @@ RewriteRule ^ https://amaanity.com%{REQUEST_URI} [R=301,L]
 # Multipage studio entry points; keep existing files and server-side forms intact.
 RewriteRule ^work/index\.html$ /work/ [R=301,L]
 RewriteRule ^services/?$ /work/#capabilities [R=301,L,NE]
+# Retired pages from the earlier site, replaced by one current page each.
+RewriteRule ^services/print-design(?:/.*)?$ /services/print-packaging/ [R=301,L]
+RewriteRule ^services/books-educational-design(?:/.*)?$ /services/book-design/ [R=301,L]
+RewriteRule ^services/game-art-assets(?:/.*)?$ /services/game-art-3d/ [R=301,L]
+RewriteRule ^about(?:/.*)?$ /studio/ [R=301,L]
+RewriteRule ^assets/aistudio/.*\.html$ - [G,L,NC]
 RewriteRule ^(?:projects|project)(?:/index\.html)?/?$ /work/ [R=301,L,QSD]
 RewriteRule ^admin/?$ index.html [L]
 # Offer a concise, human-maintained text representation to agents requesting Markdown.
@@ -15,7 +21,7 @@ RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteRule ^$ /index.md [L,T=text/markdown,E=MARKDOWN_REQUEST:1]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(?:work|studio|services|journal|terms|about|contact)(?:/.*)?$ index.html [L]
+RewriteRule ^(?:work|studio|services|journal|terms|contact)(?:/.*)?$ index.html [L]
 </IfModule>
 <IfModule mod_expires.c>
 ExpiresActive On

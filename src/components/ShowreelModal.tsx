@@ -94,7 +94,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label={hasUploadedVideo ? 'Muhammad Amaan services overview video' : 'Amaanity services overview'}
+          aria-label={hasUploadedVideo ? 'Introduction video from Muhammad Amaan' : 'Amaanity services overview'}
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -121,7 +121,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
                 <span className="w-2 h-2 rounded-full bg-[#F8B033] shrink-0" />
                 <span className="w-2 h-2 rounded-full bg-[#429AD4] shrink-0" />
                 <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-white/80 truncate ml-1">
-                  Muhammad Amaan · Services Overview
+                  Meet Muhammad Amaan
                 </span>
               </div>
 
@@ -141,10 +141,11 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
                 {hasUploadedVideo ? (
                   <video
                     src={brand.introVideoUrl}
+                    poster="/assets/video/amaanity-introduction-v1.webp"
                     controls
                     autoPlay
                     playsInline
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 ) : (
                   <div className="relative w-full h-full flex flex-col justify-between p-4 sm:p-8 lg:p-10 bg-[radial-gradient(circle_at_22%_25%,rgba(248,176,51,0.16),transparent_50%),linear-gradient(135deg,#1d1d1f_0%,#121213_60%,#09090a_100%)]">

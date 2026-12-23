@@ -129,10 +129,10 @@ export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = React.mem
           </p>
         </div>
 
-        {/* 4 Experience & 300+ Clients Cards — Compact 2x2 on Mobile */}
+        {/* Supported studio figures */}
         <div
           ref={cardsGridRef}
-          className="mt-8 sm:mt-18 mb-10 sm:mb-24 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
+          className="mt-8 sm:mt-18 mb-10 sm:mb-24 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5"
         >
           {metrics.map((metric, index) => {
             const isOddCol = index % 2 === 0;

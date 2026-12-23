@@ -1,14 +1,14 @@
 import { responsiveImage } from '../lib/responsiveImage';
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { DEFAULT_SITE_COPY, STUDIO_BRAND } from '../data/studioData';
 import { CaseStudy, SiteCopyConfig, StudioBrandConfig } from '../types/studio';
 
 interface HeroSectionProps {
   onOpenBrief: () => void;
   onOpenShowreel: () => void;
-  onSelectCaseStudy?: (study: CaseStudy) => void;
+  featured?: CaseStudy[];
   copy?: SiteCopyConfig;
   brand?: StudioBrandConfig;
 }
@@ -16,6 +16,7 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
   onOpenBrief,
   onOpenShowreel,
+  featured = [],
   copy = DEFAULT_SITE_COPY,
   brand = STUDIO_BRAND,
 }) => {
@@ -49,7 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
       <div
         id="hero-top"
         ref={heroTitleRef}
-        className="min-h-[100svh] flex flex-col justify-center items-center px-4 sm:px-8 py-20 text-center relative"
+        className="min-h-[100svh] flex flex-col justify-center items-center px-4 sm:px-8 pt-24 pb-28 md:pb-12 text-center relative"
       >
         <motion.div
           style={{ y: headlineY, scale: headlineScale, opacity: headlineOpacity }}
@@ -66,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
 
           {/* Main Heading: Roll triggers strictly when cursor is over the highlighted phrase */}
           <h1
-            className="font-display text-[clamp(2.75rem,9vw,8.25rem)] font-bold leading-[1.02] tracking-[-0.045em] text-[#1C1D1E] dark:text-white text-balance select-none"
+            className="font-display text-[clamp(2.6rem,7.6vw,6.75rem)] font-bold leading-[1.02] tracking-[-0.045em] text-[#1C1D1E] dark:text-white text-balance select-none"
             aria-label={`${copy.heroHeadingMain} ${copy.heroHeadingHighlight}`}
           >
             <span className="inline-block overflow-hidden mr-[0.22em] pb-1 align-top">
@@ -81,7 +82,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
                 className="group/roll relative inline-grid overflow-hidden whitespace-nowrap align-top cursor-pointer"
               >
                 <span
-                  className={`col-start-1 row-start-1 block transition-transform duration-400 ease-out group-hover/roll:-translate-y-full text-[#F8B033] ${
+                  className={`col-start-1 row-start-1 block transition-transform duration-400 ease-out group-hover/roll:-translate-y-full text-[#B36B00] dark:text-[#F8B033] ${
                     headingRolled ? '-translate-y-full' : ''
                   }`}
                 >
@@ -89,7 +90,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`col-start-1 row-start-1 block transition-transform duration-400 ease-out group-hover/roll:translate-y-0 text-[#429AD4] ${
+                  className={`col-start-1 row-start-1 block transition-transform duration-400 ease-out group-hover/roll:translate-y-0 text-[#1D6FA5] dark:text-[#429AD4] ${
                     headingRolled ? 'translate-y-0' : 'translate-y-full'
                   }`}
                 >
@@ -132,18 +133,31 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
           </motion.div>
         </motion.div>
 
-        {/* Subtle Scroll Indicator at Bottom of Full-Screen Hero */}
-        <motion.a
-          href="#studio-reel"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.05 }}
-          aria-label={hasIntroVideo ? 'Scroll to founder video' : 'Scroll to services overview'}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#68696A] dark:text-white/45 hover:text-[#429AD4] dark:hover:text-[#F8B033] transition-colors duration-300 ease-out"
-        >
-          <span>{hasIntroVideo ? copy.heroScrollLabel : 'Explore services'}</span>
-          <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
-        </motion.a>
+        {/* Real work belongs on the first screen */}
+        {featured.length > 0 && (
+          <motion.ul
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            aria-label="Featured projects"
+            className="mt-10 sm:mt-14 w-full max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-left"
+          >
+            {featured.map((study) => (
+              <li key={study.id}>
+                <a href={`/work/${study.id}/`} className="group/work block">
+                  <img
+                    src={study.heroImage}
+                    {...responsiveImage(study.heroImage, '(min-width: 768px) 245px, 46vw')}
+                    alt={`${study.title}, ${study.nicheLabel.toLowerCase()} by Amaanity`}
+                    className="w-full aspect-[3/2] object-cover rounded-2xl border border-black/10 dark:border-white/15 transition-transform duration-500 ease-out group-hover/work:-translate-y-1"
+                  />
+                  <span className="mt-2 block text-xs sm:text-sm font-semibold text-[#1C1D1E] dark:text-white">{study.title}</span>
+                  <span className="block text-xs text-[#555659] dark:text-white/65">{study.nicheLabel}</span>
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+        )}
       </div>
 
       {/* PART 2: Single Founder Services Explanation Video Stage */}
@@ -162,7 +176,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
           <button
             type="button"
             onClick={onOpenShowreel}
-            aria-label={hasIntroVideo ? 'Watch Services Overview video with Muhammad Amaan' : 'Explore our services in the interactive overview'}
+            aria-label={hasIntroVideo ? 'Watch the introduction video from Muhammad Amaan' : 'Explore our services in the interactive overview'}
             className="group relative block w-full h-[38vh] min-h-[250px] sm:h-[72vh] sm:min-h-[460px] max-h-[740px] rounded-[20px] sm:rounded-[28px] bg-[#111318] overflow-hidden cursor-pointer text-left"
           >
             {/* Atmospheric Dark Architectural Stage with Subtle Gold Lighting */}
@@ -188,7 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 sm:bg-gradient-to-r sm:from-black/80 sm:via-black/35 sm:to-transparent" />
 
             {/* Centered Play Button */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 text-center">
+            <div className="absolute inset-0 flex flex-col items-end justify-start sm:items-center sm:justify-center p-4 sm:p-6 text-center">
               <div className="relative flex items-center justify-center">
                 <span
                   aria-hidden="true"
@@ -200,7 +214,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
                 </span>
               </div>
 
-              <div className="mt-4 sm:mt-5 inline-flex items-center gap-2 rounded-full bg-black/50 backdrop-blur-xl ring-1 ring-inset ring-white/20 px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-white">
+              <div className="mt-4 sm:mt-5 hidden sm:inline-flex items-center gap-2 rounded-full bg-black/50 backdrop-blur-xl ring-1 ring-inset ring-white/20 px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-white">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#F8B033]" />
                 <span className="w-1.5 h-1.5 rounded-full bg-[#429AD4]" />
                 <span>{hasIntroVideo ? copy.videoBadgeLabel : 'Explore our services'}</span>

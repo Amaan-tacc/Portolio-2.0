@@ -18,18 +18,18 @@ interface GuidedBriefModalProps {
   services?: ServiceDiscipline[];
 }
 
-const STORAGE_KEY = 'amaanity_studio_brief_draft_v3';
+const STORAGE_KEY = 'amaanity_studio_brief_draft_v4';
 
-const TIMELINE_OPTIONS = ['2 – 4 Weeks', '1 – 2 Months', 'Ongoing Retainer'];
-const BUDGET_OPTIONS = ['$1.5k – $3k', '$3k – $7.5k', '$7.5k – $15k', '$15k+', 'Custom'];
+const TIMELINE_OPTIONS = ['Flexible', 'Within a month', '1 – 2 months', 'Ongoing work'];
+const BUDGET_OPTIONS = ['Not sure yet', 'Under $500', '$500 – $1.5k', '$1.5k – $5k', '$5k+', 'Custom'];
 
 const INITIAL_FORM: ProjectBriefForm = {
   name: '',
   email: '',
   organization: '',
-  niches: ['brand-identity'],
-  timeline: '2 – 4 Weeks',
-  budget: '$3k – $7.5k',
+  niches: [],
+  timeline: 'Flexible',
+  budget: 'Not sure yet',
   customBudget: '',
   details: '',
 };
@@ -393,14 +393,14 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                               }
                             }}
                             className={`rounded-xl px-3 py-2 sm:py-2.5 text-left text-xs sm:text-sm font-medium border backdrop-blur-xl ring-1 ring-inset transition-all duration-300 ease-out cursor-pointer tabular-nums ${
-                              isCustom ? 'col-span-2' : ''
+                              isCustom ? '' : ''
                             } ${
                               active
                                 ? 'bg-white/85 dark:bg-white/14 border-[#1C1D1E] dark:border-[#F8B033] ring-white/50 dark:ring-white/15 text-[#1C1D1E] dark:text-white font-semibold'
                                 : 'bg-white/55 dark:bg-white/[0.05] border-black/10 dark:border-white/12 ring-white/40 dark:ring-white/10 text-[#68696A] dark:text-white/65 hover:border-[#434445]'
                             }`}
                           >
-                            {option === 'Custom' ? 'Custom Budget Amount' : option}
+                            {option === 'Custom' ? 'Enter my own budget' : option}
                           </button>
                         );
                       })}
@@ -535,7 +535,7 @@ export const GuidedBriefModal: React.FC<GuidedBriefModalProps> = ({
                     transition={{ type: 'spring', stiffness: 280, damping: 24 }}
                     className="group inline-flex items-center gap-2 rounded-full bg-[#1C1D1E]/90 dark:bg-white/92 backdrop-blur-xl ring-1 ring-inset ring-white/20 dark:ring-black/10 text-white dark:text-[#1C1D1E] px-6 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold hover:bg-[#F8B033] dark:hover:bg-[#F8B033] hover:text-[#1C1D1E] transition-colors duration-350 ease-out cursor-pointer"
                   >
-                    <span>{sendState==='sending'?'Sending…':'Generate & send brief'}</span>
+                    <span>{sendState==='sending'?'Sending…':'Send brief'}</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </motion.button>
                 </div>

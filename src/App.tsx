@@ -13,7 +13,6 @@ const HomePage=lazy(()=>import('./pages/HomePage'));
 const WorkPage=lazy(()=>import('./pages/WorkPage'));
 const ProjectPage=lazy(()=>import('./pages/ProjectPage'));
 const AboutPage=lazy(()=>import('./pages/StudioPage'));
-const AboutEntityPage=lazy(()=>import('./pages/AboutEntityPage'));
 const ContactPage=lazy(()=>import('./pages/ContactPage'));
 const ServicePage=lazy(()=>import('./pages/ServicePage'));
 const JournalPage=lazy(()=>import('./pages/JournalPage').then(m=>({default:m.JournalPage})));
@@ -28,6 +27,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { CASE_STUDIES, DEFAULT_SITE_CONTENT } from './data/studioData';
 import { servicePageForPath } from './data/servicePages';
 import { articleForPath } from './data/articles';
+import { DEFAULT_SHARE_IMAGE, pageMeta } from './data/routeMeta';
 import { registerStudioTools } from './lib/webmcp';
 import { CaseStudy, NicheId, SiteContentBundle } from './types/studio';
 
@@ -100,26 +100,22 @@ export default function App() {
   },[route.pathname,route.hash]);
 
   useEffect(()=>{
-    const aliases:Record<string,string>={'/services':'/work/#capabilities'};
+    const aliases:Record<string,string>={'/services':'/work/#capabilities','/about':'/studio/'};
     if(aliases[route.pathname])navigateTo(aliases[route.pathname],true);
   },[route.pathname]);
 
   useEffect(()=>{
-    const project=route.pathname.startsWith('/work/')?projects.find(p=>route.pathname===`/work/${p.id}`):null;
-    const servicePage=servicePageForPath(route.pathname);
-    const article=articleForPath(route.pathname);
-    const titles:Record<string,string>={'/':'Branding, Illustration, Packaging & Books — Amaanity Studio','/work':'Branding, Illustration & Design Portfolio — Amaanity Studio','/studio':'About Amaanity Studio — Creative Team & Contact','/about':'About Amaanity — Design Studio in Pakistan','/contact':'Contact Amaanity — Start a Design Project','/journal':'Design Journal — Amaanity Studio','/terms':'Website Terms & Privacy — Amaanity Studio'};
-    document.querySelector('meta[name="robots"]')?.setAttribute('content',project||servicePage||article||titles[route.pathname]?'index,follow,max-image-preview:large':'noindex,follow');
-    document.title=project?`${project.title} — Amaanity Studio`:article?`${article.title} — Amaanity Studio`:servicePage?.metaTitle||titles[route.pathname]||'Page not found — Amaanity';
-    const description=project?.summary || servicePage?.description || article?.description || (route.pathname==='/work'?'Explore Amaanity projects in brand identity, illustration, packaging, books, 3D and game art, with clear briefs and finished work.':route.pathname==='/studio'?'Meet Muhammad Amaan and the specialist team behind Amaanity. Discuss a branding, illustration, packaging, book, 3D or game art project from anywhere.':route.pathname==='/about'?'Amaanity is a design studio in Lahore, Pakistan, led by Muhammad Amaan and working with clients internationally.':route.pathname==='/contact'?'Contact Amaanity about branding, illustration, packaging, book design, 3D or game art. Email the studio or start a project brief.':'Amaanity creates brand identities, illustration, packaging and book design, plus 3D and game art. Led in Lahore, working with clients worldwide.');
+    const meta=pageMeta(route.pathname,projects);
+    document.querySelector('meta[name="robots"]')?.setAttribute('content',meta?'index,follow,max-image-preview:large':'noindex,follow');
+    document.title=meta?.title||'Page not found | Amaanity';
+    const description=meta?.description||'This page is not available.';
     document.querySelector('meta[name="description"]')?.setAttribute('content',description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);
     const url='https://amaanity.com'+(route.pathname==='/'?'/':route.pathname+'/');
     document.querySelector('link[rel="canonical"]')?.setAttribute('href',url);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content',url);
-    const serviceImage=servicePage&&projects.find(item=>item.id===servicePage.proofIds[0])?.heroImage;
-    document.querySelector('meta[property="og:image"]')?.setAttribute('content',new URL(project?.heroImage||article?.image||serviceImage||'/assets/refined/westvue-wide-v2.webp','https://amaanity.com').href);
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content',new URL(meta?.image||DEFAULT_SHARE_IMAGE,'https://amaanity.com').href);
   },[route.pathname,projects]);
 
   useEffect(()=>{
@@ -260,7 +256,7 @@ export default function App() {
   });
 
   const handleOpenBrief = useCallback((niche?: NicheId) => {
-    setPrefilledNiche(niche ?? null);
+    setPrefilledNiche(niche && niche !== 'ui-ux' ? niche : null);
     setBriefOpen(true);
   }, []);
   const openBrief = useCallback(() => handleOpenBrief(), [handleOpenBrief]);
@@ -268,9 +264,9 @@ export default function App() {
   const toggleTheme = useCallback(() => setIsDark(previous => !previous), []);
 
   const navigateHome=()=>navigateTo('/');
-  const refinedContent={...siteContent,copy:{...siteContent.copy,heroHeadingMain:'Good design.',heroHeadingHighlight:'Well delivered.',heroHeadingHighlightRoll:'Made together.',heroSubtitle:'Brand identities, illustration, packaging and books, plus 3D and game art. Designed in Lahore for clients worldwide.',heroSecondaryCta:'Explore the work',videoHeadline:'Meet the person leading your project',videoEyebrow:'Muhammad Amaan / Founder & Creative Lead',videoBadgeLabel:'Meet your creative lead',heroScrollLabel:'Meet the studio',manifestoText:'You bring the brief. We design, refine and deliver.',specialtiesHeading:'Design around your brief.',specialtiesSubtitle:'Brand identity, illustration, print and packaging, and book design, with 3D and game art when the brief calls for them.',workHeading:'Selected work.',footerSubtitle:'Tell Amaan what you have in mind.',reviewsHeading:'Client reviews.',reviewsEyebrow:'In their words',footerTagline:'Brand Identity · Illustration · Print & Packaging · Book Design · 3D & Game Art'}};
+  const refinedContent=siteContent;
   const pageProps={projects,content:refinedContent,onOpenBrief:handleOpenBrief,onOpenReel:openReel,onSelectProject:setSelectedCaseStudy,search:route.search};
-  const page=route.pathname==='/'?<HomePage {...pageProps}/>:route.pathname==='/work'?<WorkPage {...pageProps}/>:servicePageForPath(route.pathname)?<ServicePage {...pageProps}/>:route.pathname.startsWith('/work/')?<ProjectPage {...pageProps} projectId={safeDecode(route.pathname.slice(6))}/>:route.pathname==='/studio'?<AboutPage {...pageProps}/>:route.pathname==='/about'?<AboutEntityPage/>:route.pathname==='/contact'?<ContactPage {...pageProps}/>:route.pathname==='/journal'?<JournalPage/>:articleForPath(route.pathname)?<ArticlePage/>:route.pathname==='/terms'?<TermsPage/>:route.pathname==='/services'?<div className="page-loading" role="status">Opening the studio...</div>:<NotFoundPage/>;
+  const page=route.pathname==='/'?<HomePage {...pageProps}/>:route.pathname==='/work'?<WorkPage {...pageProps}/>:servicePageForPath(route.pathname)?<ServicePage {...pageProps}/>:route.pathname.startsWith('/work/')?<ProjectPage {...pageProps} projectId={safeDecode(route.pathname.slice(6))}/>:route.pathname==='/studio'?<AboutPage {...pageProps}/>:route.pathname==='/contact'?<ContactPage {...pageProps}/>:route.pathname==='/journal'?<JournalPage/>:articleForPath(route.pathname)?<ArticlePage/>:route.pathname==='/terms'?<TermsPage/>:route.pathname==='/services'?<div className="page-loading" role="status">Opening the studio...</div>:<NotFoundPage/>;
 
   return (
     <ErrorBoundary>

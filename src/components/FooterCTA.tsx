@@ -125,6 +125,11 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
                 </a>
               </li>
               <li>
+                <a href={brand.whatsappUrl} target="_blank" rel="noreferrer" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
+                  Message on WhatsApp
+                </a>
+              </li>
+              <li>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
@@ -178,7 +183,7 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
                 <a href="/journal/" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">Journal</a>
               </li>
               <li>
-                <a href="/about/" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
+                <a href="/studio/" className="hover:text-[#F8B033] transition-colors duration-300 ease-out">
                   About Amaanity
                 </a>
               </li>

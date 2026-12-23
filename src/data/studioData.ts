@@ -19,119 +19,111 @@ export const STUDIO_BRAND: StudioBrandConfig = {
   email: 'amaan@amaanity.com',
   secondaryEmail: 'amaanityofficial@gmail.com',
   phone: '+92 325 8082369',
-  whatsappUrl: 'https://wa.me/923258082369',
-  location: 'Lahore, Pakistan · Worldwide',
+  whatsappUrl: 'https://wa.me/923258082369?text=Hi%20Amaan%2C%20I%27d%20like%20to%20discuss%20a%20project.',
+  location: 'Working online with clients worldwide',
   founderName: 'Muhammad Amaan',
   founderRole: 'Founder & Creative Lead',
   instagramUrl: 'https://www.instagram.com/amaanity._/reels/',
   linkedinUrl: 'https://www.linkedin.com/in/muhammad-amaan-79bb28204/',
   logoPositive: '/assets/amaanity/amaanity-logo-original.webp',
   logoNegative: '/assets/amaanity/amaanity-negative.png',
-  founderAvatar: '/assets/amaanity/amaan-avatar.webp',
-  introVideoUrl: '', // Set your hosted MP4 / video file URL here or via /admin
+  founderAvatar: '/assets/amaanity/amaan-portrait-v1.webp',
+  introVideoUrl: '/assets/video/amaanity-introduction-v1.mp4',
 };
 
 export const DEFAULT_SITE_COPY: SiteCopyConfig = {
   heroEyebrow: 'Amaanity Studio',
-  heroHeadingMain: 'Design that',
-  heroHeadingHighlight: 'stands out.',
-  heroHeadingHighlightRoll: 'wins trust.',
-  heroSubtitle: 'Brand identities, illustration, packaging and books, plus 3D and game art. Designed in Lahore for clients worldwide.',
+  heroHeadingMain: 'Branding and print,',
+  heroHeadingHighlight: 'ready to launch.',
+  heroHeadingHighlightRoll: 'made with you.',
+  heroSubtitle: 'Brand identities, packaging and print design for businesses worldwide. Work directly with Amaan, from first idea to final files.',
   heroPrimaryCta: 'Start a Project',
-  heroSecondaryCta: 'See Work',
+  heroSecondaryCta: 'See the work',
   heroScrollLabel: 'Scroll to Watch Intro',
-  videoBadgeLabel: 'Watch Services Overview',
-  videoEyebrow: 'Founder Video · Muhammad Amaan',
+  videoBadgeLabel: 'Watch the intro',
+  videoEyebrow: 'Muhammad Amaan · Founder & Creative Lead',
   videoHeadline: 'Meet the person leading your project',
   videoCtaLabel: 'Watch video',
   manifestoText:
-    'Clear briefs. Sharp direction. One team from first concept to final files—trusted by clients worldwide.',
+    'You bring the idea. We turn it into a brand people recognise, with files ready for print and screen.',
   workEyebrow: 'Selected Work',
   workHeading: 'Selected projects.',
-  reelEyebrow: 'Archive',
-  reelHeading: 'Selected frames across niches.',
-  reelSubtext: 'Click any visual to inspect its project',
+  reelEyebrow: 'Gallery',
+  reelHeading: 'More work from the studio.',
+  reelSubtext: 'Open any image to see the project',
   specialtiesEyebrow: 'What We Do',
   specialtiesHeading: 'Design around your brief.',
   specialtiesSubtitle:
-    'Brand identity, illustration, print and packaging, and book design, with 3D and game art when the brief calls for them.',
+    'Branding first, then the print, packaging, books and artwork that carry it.',
   aboutEyebrow: 'Muhammad Amaan · Creative Lead',
   aboutHeading: 'One lead keeping your whole project connected.',
   aboutBody:
     'I work directly with clients and guide our specialist designers from first brief through final digital, print, and game-ready files.',
   aboutFocusLabel: 'Design Focus',
-  aboutFocusText: 'Art Direction · Visual Systems · Brand, UI/UX & Print Craft',
+  aboutFocusText: 'Art Direction · Brand Systems · Packaging & Print',
   processEyebrow: 'Process',
   processHeading: 'Brief to handoff in four steps.',
-  reviewsEyebrow: 'Client Proof',
-  reviewsHeading: 'Why clients stay with Amaanity.',
+  reviewsEyebrow: 'In their words',
+  reviewsHeading: 'Client reviews.',
   footerEyebrow: 'Have a project in mind?',
   footerCtaPhrase: 'Let’s Talk',
   footerCtaPhraseRoll: 'Start Now',
   footerSubtitle:
-    'Tell us what you’re building. Direct reply from Muhammad Amaan within 24 hours.',
+    'Tell Amaan what you’re making. Send a short brief, an email or a WhatsApp message.',
   footerTagline:
-    'Brand Identity · Illustration · Print & Packaging · Book Design · 3D & Game Art',
+    'Brand Identity · Packaging & Print · Book Design · Illustration · 3D & Game Art',
 };
 
 export const NICHE_TABS: NicheTab[] = [
   { id: 'all', label: 'All' },
   { id: 'brand-identity', label: 'Branding' },
-  { id: 'ui-ux', label: 'UI/UX Design' },
-  { id: 'books-educational', label: 'Books' },
   { id: 'print-packaging', label: 'Print & Packaging' },
-  { id: 'game-assets', label: 'Game Art' },
+  { id: 'books-educational', label: 'Books' },
   { id: 'illustration', label: 'Illustration' },
+  { id: 'game-assets', label: 'Game Art' },
+  { id: 'ui-ux', label: 'UI/UX' },
 ];
 
+// Only claims the studio can support belong here.
 export const STUDIO_METRICS: StudioMetric[] = [
   {
     id: 'clients-worldwide',
     targetNumber: 300,
     suffix: '+',
-    label: 'Clients served worldwide',
-    detail: 'Brands, SaaS products, publishers & game studios.',
+    label: 'Clients on Fiverr since 2021',
+    detail: 'Brands, publishers and businesses around the world.',
     bgHex: '#F8B033',
     offsetClass: 'md:translate-y-0',
   },
   {
-    id: 'experience-years',
-    targetNumber: 5,
-    suffix: '+ yrs',
-    label: 'Studio experience',
-    detail: 'Hands-on creative direction from brief to launch.',
-    bgHex: '#DEAAFF',
-    offsetClass: 'md:translate-y-12',
-  },
-  {
-    id: 'accountability',
-    targetNumber: 100,
-    suffix: '%',
-    label: 'Direct team lead',
-    detail: 'One accountable lead guiding every specialist.',
-    bgHex: '#FFCBB0',
-    offsetClass: 'md:translate-y-0',
-  },
-  {
-    id: 'repeat-clients',
-    targetNumber: 85,
-    suffix: '%',
-    label: 'Returning clients',
-    detail: 'Long-term partnerships across digital, books & print.',
+    id: 'selected-projects',
+    targetNumber: 37,
+    suffix: '',
+    label: 'Projects to explore',
+    detail: 'Branding, packaging, print, books, illustration and game art.',
     bgHex: '#AED9E0',
     offsetClass: 'md:translate-y-12',
+  },
+  {
+    id: 'one-lead',
+    targetNumber: 1,
+    suffix: '',
+    label: 'Person leading your project',
+    detail: 'You talk to Amaan from the first message to the final files.',
+    bgHex: '#FFCBB0',
+    offsetClass: 'md:translate-y-0',
   },
 ];
 
 export const TRUSTED_SECTORS: string[] = [
   'Brand Identity',
-  'UI/UX Design',
+  'Packaging Design',
+  'Print Design',
   'Books & Publishing',
-  'Print & Packaging',
   'Game Art',
   'Custom Illustration',
-  'Design Systems',
-  'Team Direction',
+  'Brand Guidelines',
+  'Signage & Vehicle Graphics',
 ];
 
 const ORIGINAL_CASE_STUDIES: CaseStudy[] = [
@@ -182,7 +174,7 @@ const ORIGINAL_CASE_STUDIES: CaseStudy[] = [
     solution:
       'Built the primary mark, assembled the brand book, and delivered rollout mockups.',
     outcomeMetric: 'Complete brand system & manual',
-    outcomeContext: 'Logo rules, type scale, palette & physical rollouts.',
+    outcomeContext: 'Logo rules, type scale and palette. Stationery and signage scenes are concept mockups.',
     deliverables: [
       'Logo mark & clearspace',
       'Brand guidelines book',
@@ -246,7 +238,7 @@ const ORIGINAL_CASE_STUDIES: CaseStudy[] = [
     solution:
       'Locked one repeatable label architecture with clear ingredient color coding.',
     outcomeMetric: 'Scalable multi-SKU packaging',
-    outcomeContext: 'Print mechanicals across bottles, clay jars & boxes.',
+    outcomeContext: 'Label designs across bottles and jars. Product scenes are concept mockups.',
     deliverables: [
       'Bottle & jar labels',
       'Variant color coding',
@@ -336,8 +328,8 @@ const ORIGINAL_CASE_STUDIES: CaseStudy[] = [
       'Physical brands lose trust when boxes, menus, and signs clash.',
     solution:
       'Unified typography and print specs across cartons, glass signage & menus.',
-    outcomeMetric: 'Zero-defect print rollout',
-    outcomeContext: 'Press-tested layouts ready for print and fabrication.',
+    outcomeMetric: 'Coordinated print applications',
+    outcomeContext: 'Layouts prepared for print and fabrication.',
     deliverables: [
       'Retail cartons & sleeves',
       'Reception & showroom signs',
@@ -436,16 +428,16 @@ export const SERVICE_DISCIPLINES: ServiceDiscipline[] = [
   },
   {
     number: '02',
-    id: 'ui-ux',
-    title: 'UI/UX Design',
-    tagline: 'Web apps, mobile interfaces, wireframes & design systems built for clarity.',
-    idealFor: 'SaaS startups, web apps & digital platforms.',
-    turnaround: '2 – 5 Weeks',
+    id: 'print-packaging',
+    title: 'Print & Packaging',
+    tagline: 'Boxes, labels, brochures & menus prepared for your printer.',
+    idealFor: 'Retail brands & food/beverage.',
+    turnaround: '2 – 4 Weeks',
     deliverables: [
-      'User flows & wireframes',
-      'Responsive web & mobile UI',
-      'Figma component systems',
-      'Developer-ready specs',
+      'Packaging dielines & labels',
+      'Brochures, menus & banners',
+      'Catalogs & guides',
+      'CMYK printer handoff',
     ],
   },
   {
@@ -464,16 +456,16 @@ export const SERVICE_DISCIPLINES: ServiceDiscipline[] = [
   },
   {
     number: '04',
-    id: 'print-packaging',
-    title: 'Print & Packaging',
-    tagline: 'Boxes, labels, brochures & menus engineered for zero-defect print.',
-    idealFor: 'Retail brands & food/beverage.',
-    turnaround: '2 – 4 Weeks',
+    id: 'illustration',
+    title: 'Custom Illustration',
+    tagline: 'Original artwork crafted from scratch for books, brands & games.',
+    idealFor: 'Authors, educators & brands.',
+    turnaround: '1 – 3 Weeks',
     deliverables: [
-      'Packaging dielines & labels',
-      'Brochures, menus & banners',
-      'Catalogs & guides',
-      'CMYK printer handoff',
+      'Book & story spreads',
+      'Classroom posters',
+      'Brand artwork scenes',
+      'RGB & CMYK masters',
     ],
   },
   {
@@ -490,20 +482,6 @@ export const SERVICE_DISCIPLINES: ServiceDiscipline[] = [
       'Engine-ready files',
     ],
   },
-  {
-    number: '06',
-    id: 'illustration',
-    title: 'Custom Illustration',
-    tagline: 'Original artwork crafted from scratch for books, brands & games.',
-    idealFor: 'Authors, educators & brands.',
-    turnaround: '1 – 3 Weeks',
-    deliverables: [
-      'Book & story spreads',
-      'Classroom posters',
-      'Brand artwork scenes',
-      'RGB & CMYK masters',
-    ],
-  },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
@@ -511,13 +489,13 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Clarify',
     description: 'Lock goals, formats & deadlines.',
-    handoffNote: 'Brief locked in 24h',
+    handoffNote: 'Clear scope and quote',
   },
   {
     step: '02',
     title: 'Direct',
     description: 'Set type, color & visual route.',
-    handoffNote: 'Direction in 48h',
+    handoffNote: 'Direction you approve',
   },
   {
     step: '03',
@@ -533,35 +511,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    id: 'publishing-lead',
-    quote:
-      'One point of contact guiding multiple designers kept our entire book lineup consistent all year.',
-    author: 'Publishing Partner',
-    role: 'De Fontein & Creating Talents',
-    organization: 'Education Press',
-    scope: 'Books & Print',
-  },
-  {
-    id: 'quickgrade-team',
-    quote:
-      'Direction moved straight from our brief into clean UI screens our developers shipped without rework.',
-    author: 'Product Lead',
-    role: 'QuickGrade Launch',
-    organization: 'EdTech Platform',
-    scope: 'UI & Coordination',
-  },
-  {
-    id: 'packaging-retail',
-    quote:
-      'Our oils, clays, and aloe jars finally read as one unmistakable brand family on retail shelves.',
-    author: 'Retail Team',
-    role: 'FAR Organics & EnnoShi',
-    organization: 'Consumer Goods',
-    scope: 'Packaging & Print',
-  },
-];
+// Add only genuine reviews, with the client's name and permission. The section stays hidden while empty.
+export const TESTIMONIALS: Testimonial[] = [];
 
 export const DEFAULT_SITE_CONTENT: SiteContentBundle = {
   brand: STUDIO_BRAND,
@@ -593,5 +544,5 @@ export const STUDIO_ASSET_LIBRARY: { label: string; url: string }[] = [
   { label: 'QuickGrade Review', url: '/assets/amaanity/gallery/digital-01__quickgrade-review-v4.webp' },
   { label: 'Happy Spread Art', url: '/assets/amaanity/gallery/lead-01__happy-spread-original.webp' },
   { label: 'EnnoShi Cartons', url: '/assets/amaanity/gallery/enno-01__ennoshi-retail-cartons.webp' },
-  { label: 'Muhammad Amaan Portrait', url: '/assets/amaanity/amaan-avatar.webp' },
+  { label: 'Muhammad Amaan Portrait', url: '/assets/amaanity/amaan-portrait-v1.webp' },
 ];

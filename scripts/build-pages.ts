@@ -1,39 +1,106 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { CASE_STUDIES } from '../src/data/studioData';
+import { CASE_STUDIES, DEFAULT_SITE_CONTENT } from '../src/data/studioData';
 import { SERVICE_PAGES } from '../src/data/servicePages';
 import { ARTICLES } from '../src/data/articles';
+import { DEFAULT_SHARE_IMAGE, STATIC_META, pageMeta } from '../src/data/routeMeta';
+import { projectHref } from '../src/lib/studioRouter';
 
-const shell=readFileSync('dist/index.html','utf8');
-const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-const routes=[
- {path:'/',title:'Branding, Illustration, Packaging & Books — Amaanity Studio',description:'Amaanity creates brand identities, illustration, packaging and book design, plus 3D and game art. Led in Lahore, working with clients worldwide.'},
- {path:'/work/',title:'Branding, Illustration & Design Portfolio — Amaanity Studio',description:'Explore Amaanity projects in brand identity, illustration, packaging, books, 3D and game art, with clear briefs and finished work.'},
- {path:'/studio/',title:'About Amaanity Studio — Creative Team & Contact',description:'Meet Muhammad Amaan and the specialist team behind Amaanity. Discuss a branding, illustration, packaging, book, 3D or game art project from anywhere.'},
- {path:'/about/',title:'About Amaanity — Design Studio in Pakistan',description:'Amaanity is a design studio in Lahore, Pakistan, led by Muhammad Amaan and working with clients internationally.'},
- {path:'/contact/',title:'Contact Amaanity — Start a Design Project',description:'Contact Amaanity about branding, illustration, packaging, book design, 3D or game art. Email the studio or start a project brief.'},
- {path:'/journal/',title:'Design Journal — Amaanity Studio',description:'Practical notes from Amaanity on brand identity, illustration, packaging, books and game art.'},
- {path:'/terms/',title:'Website Terms & Privacy — Amaanity Studio',description:'Website terms, inquiry privacy and contact information for Amaanity, a design studio based in Pakistan.'},
- ...ARTICLES.map(article=>({path:`/journal/${article.slug}/`,title:`${article.title} — Amaanity Studio`,description:article.description,image:article.image})),
- ...SERVICE_PAGES.map(page=>({path:`/services/${page.slug}/`,title:page.metaTitle,description:page.description,image:CASE_STUDIES.find(project=>project.id===page.proofIds[0])?.heroImage||'/assets/refined/westvue-wide-v2.webp'})),
- ...CASE_STUDIES.map(p=>({path:`/work/${p.id}/`,title:`${p.title} — Amaanity Studio`,description:p.summary,image:p.heroImage})),
+const SITE = 'https://amaanity.com';
+const LAST_UPDATED = '2026-12-23';
+const shell = readFileSync('dist/index.html', 'utf8');
+const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+const p = (text: string) => `<p>${escape(text)}</p>`;
+const h2 = (text: string) => `<h2>${escape(text)}</h2>`;
+const list = (items: string[]) => `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
+const link = (href: string, text: string) => `<a href="${href}">${escape(text)}</a>`;
+const { copy, brand, services, metrics, processSteps } = DEFAULT_SITE_CONTENT;
+const projectLinks = (items: typeof CASE_STUDIES) => list(items.map(item => `${link(projectHref(item.id), item.title)}: ${escape(item.summary)}`));
+const serviceLinks = list(SERVICE_PAGES.map(page => `${link(`/services/${page.slug}/`, page.title)}: ${escape(page.lead)}`));
+
+const paths = [
+  ...Object.keys(STATIC_META),
+  ...ARTICLES.map(article => `/journal/${article.slug}`),
+  ...SERVICE_PAGES.map(page => `/services/${page.slug}`),
+  ...CASE_STUDIES.map(project => `/work/${project.id}`),
 ];
-for (const route of routes) {
- const canonical='https://amaanity.com'+route.path;
- let html=shell.replace(/<title>.*?<\/title>/,()=>`<title>${escape(route.title)}</title>`)
- .replace(/(<meta name="description" content=")[^"]*/,(_match,prefix)=>`${prefix}${escape(route.description)}`)
- .replace(/(<meta property="og:title" content=")[^"]*/,(_match,prefix)=>`${prefix}${escape(route.title)}`)
- .replace(/(<meta property="og:description" content=")[^"]*/,(_match,prefix)=>`${prefix}${escape(route.description)}`)
- .replace(/(<link rel="canonical" href=")[^"]*/,(_match,prefix)=>`${prefix}${canonical}`)
- .replace(/(<meta property="og:url" content=")[^"]*/,(_match,prefix)=>`${prefix}${canonical}`);
- if('image' in route) html=html.replace(/(<meta property="og:image" content=")[^"]*/,(_match,prefix)=>`${prefix}https://amaanity.com${route.image}`);
- if(route.path!=='/')html=html.replace(/\s*<link rel="preload" as="image"[^>]*>/,'');
- const article=ARTICLES.find(a=>route.path===`/journal/${a.slug}/`);
- if(article){const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:article.title,description:article.description,datePublished:article.date,dateModified:article.date,image:'https://amaanity.com'+article.image,author:{'@type':'Organization',name:'Amaanity Studio'},publisher:{'@type':'Organization',name:'Amaanity Studio'},mainEntityOfPage:canonical};html=html.replace('</head>',`<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);}
- const links=route.path==='/journal/'?ARTICLES.map(a=>`<li><a href="/journal/${a.slug}/">${escape(a.title)}</a></li>`).join(''):route.path==='/work/'?CASE_STUDIES.map(p=>`<li><a href="/work/${p.id}/">${escape(p.title)}</a></li>`).join(''):'';
- html=html.replace('<div id="root"></div>',()=>`<div id="root"></div><noscript><main><h1>${escape(route.title)}</h1><p>${escape(route.description)}</p><nav><a href="/">Home</a> · <a href="/work/">Work</a> · <a href="/work/#capabilities">Services</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/journal/">Journal</a> · <a href="/terms/">Terms &amp; privacy</a></nav>${links?`<ul>${links}</ul>`:''}${article?`<article><p>${escape(article.intro)}</p>${article.sections.map(section=>`<section><h2>${escape(section.heading)}</h2><p>${escape(section.body)}</p></section>`).join('')}<p>${escape(article.takeaway)}</p></article>`:''}<p>Contact <a href="mailto:amaan@amaanity.com">amaan@amaanity.com</a>.</p></main></noscript>`);
- const folder='dist'+(route.path==='/'?'':route.path.slice(0,-1));mkdirSync(folder,{recursive:true});writeFileSync(folder+'/index.html',html);
-}
-writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>`<url><loc>https://amaanity.com${r.path}</loc><lastmod>2026-12-16</lastmod></url>`).join('')+'</urlset>');
-console.log(`Prepared ${routes.length} static entry pages with individual metadata. Local preview only; no deployment.`);
 
-for(const [alias,target] of Object.entries({'services':'/work/#capabilities'})){mkdirSync('dist/'+alias,{recursive:true});writeFileSync('dist/'+alias+'/index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${target}"><link rel="canonical" href="https://amaanity.com${target.split('#')[0]}"><title>Opening Amaanity</title></head><body><a href="${target}">Continue to Amaanity</a></body></html>`);}
+/** The same copy the app shows, readable before (or without) JavaScript. */
+function pageBody(path: string): string {
+  const service = SERVICE_PAGES.find(page => path === `/services/${page.slug}`);
+  if (service) {
+    const scope = services.find(item => item.id === service.niche);
+    const proof = service.proofIds.flatMap(id => CASE_STUDIES.filter(project => project.id === id));
+    return `<h1>${escape(service.title)}</h1>${p(service.lead)}${h2(service.heading)}${p(service.detail)}${h2('What we can deliver')}${list((scope?.deliverables || []).map(escape))}${h2('Relevant work')}${projectLinks(proof)}${h2('How it works')}<ol>${service.steps.map(step => `<li><h3>${escape(step.title)}</h3>${p(step.text)}</li>`).join('')}</ol>${h2('Questions clients ask')}<dl>${service.faqs.map(faq => `<dt>${escape(faq.question)}</dt><dd>${escape(faq.answer)}</dd>`).join('')}</dl>`;
+  }
+  const article = ARTICLES.find(item => path === `/journal/${item.slug}`);
+  if (article) return `<article><h1>${escape(article.title)}</h1>${p(article.intro)}${article.sections.map(section => `<section>${h2(section.heading)}${p(section.body)}</section>`).join('')}${p(article.takeaway)}<p>${link(article.service, 'Related service')} · ${link(article.project, 'See the project')}</p></article>`;
+  const project = CASE_STUDIES.find(item => path === `/work/${item.id}`);
+  if (project) return `<article><p>${escape(project.roleTag)}</p><h1>${escape(project.title)}</h1>${p(project.summary)}<img src="${project.heroImage}" alt="${escape(`${project.title}, ${project.roleTag}`)}" loading="lazy" width="600">${h2('The brief')}${p(project.challenge)}${h2('Our approach')}${p(project.solution)}${p(project.outcomeContext)}${h2('Delivered')}${list(project.deliverables.map(escape))}</article>`;
+  switch (path) {
+    case '/': return `<h1>${escape(`${copy.heroHeadingMain} ${copy.heroHeadingHighlight}`)}</h1>${p(copy.heroSubtitle)}${p(copy.manifestoText)}${list(metrics.map(metric => escape(`${metric.targetNumber}${metric.suffix} ${metric.label}. ${metric.detail}`)))}${h2(copy.workHeading)}${projectLinks(CASE_STUDIES.slice(0, 4))}${h2('What we do')}${serviceLinks}${h2('From the journal')}${list(ARTICLES.map(item => link(`/journal/${item.slug}/`, item.title)))}`;
+    case '/work': return `<h1>Selected work</h1>${projectLinks(CASE_STUDIES)}${h2('Services')}${serviceLinks}`;
+    case '/studio': return `<h1>Amaanity Design Studio</h1><p>Amaanity is an online design studio for brand identity, packaging and print. ${escape(brand.founderName)} has worked with clients around the world since 2021 and leads every project, bringing in specialist designers when the work needs them.</p>${h2('How it works')}${list(processSteps.map(step => escape(`${step.title}: ${step.description}`)))}`;
+    case '/contact': return `<h1>Tell us what you’re making</h1><p>Share the type of work, your audience, the formats you need and your timeline. ${escape(brand.founderName)} reads every brief and replies to you directly.</p>`;
+    case '/journal': return `<h1>Design journal</h1>${list(ARTICLES.map(item => `${link(`/journal/${item.slug}/`, item.title)}: ${escape(item.description)}`))}`;
+    default: return `<h1>${escape(STATIC_META[path].title)}</h1>${p(STATIC_META[path].description)}`;
+  }
+}
+
+function pageSchema(path: string, url: string): object[] {
+  const org = { '@id': `${SITE}/#studio` };
+  const crumbs = (items: [string, string][]) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+  const home: [string, string] = ['Home', `${SITE}/`];
+  const service = SERVICE_PAGES.find(page => path === `/services/${page.slug}`);
+  if (service) return [
+    { '@context': 'https://schema.org', '@type': 'Service', name: service.title, description: service.description, url, provider: org, areaServed: 'Worldwide' },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: service.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
+    crumbs([home, ['Work & services', `${SITE}/work/`], [service.title, url]]),
+  ];
+  const article = ARTICLES.find(item => path === `/journal/${item.slug}`);
+  if (article) return [
+    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: article.title, description: article.description, datePublished: article.date, dateModified: article.updated || article.date, image: SITE + article.image, author: { '@id': `${SITE}/#amaan` }, publisher: org, mainEntityOfPage: url },
+    crumbs([home, ['Journal', `${SITE}/journal/`], [article.title, url]]),
+  ];
+  const project = CASE_STUDIES.find(item => path === `/work/${item.id}`);
+  if (project) return [
+    { '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.title, description: project.summary, image: SITE + project.heroImage, url, creator: org },
+    crumbs([home, ['Work', `${SITE}/work/`], [project.title, url]]),
+  ];
+  if (path === '/') return [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: 'Meet Muhammad Amaan of Amaanity', description: 'A short introduction to Amaanity and how Muhammad Amaan helps businesses stand out with branding and print design.', thumbnailUrl: `${SITE}/assets/video/amaanity-introduction-v1.webp`, contentUrl: SITE + brand.introVideoUrl, uploadDate: '2026-12-23T09:00:00Z', duration: 'PT41S' }];
+  return [];
+}
+
+const nav = `<nav>${[['/', 'Home'], ['/work/', 'Work'], ...SERVICE_PAGES.map(page => [`/services/${page.slug}/`, page.title]), ['/studio/', 'Studio'], ['/journal/', 'Journal'], ['/contact/', 'Contact'], ['/terms/', 'Terms & privacy']].map(([href, text]) => link(href, text)).join(' · ')}</nav>`;
+
+for (const path of paths) {
+  const meta = pageMeta(path, CASE_STUDIES);
+  if (!meta) throw new Error(`No metadata for ${path}`);
+  const url = SITE + (path === '/' ? '/' : `${path}/`);
+  const set = (source: string, pattern: RegExp, value: string) => {
+    if (!pattern.test(source)) throw new Error(`Template tag missing: ${pattern}`);
+    return source.replace(pattern, (_match, prefix) => prefix + escape(value));
+  };
+  let html = shell.replace(/<title>.*?<\/title>/, () => `<title>${escape(meta.title)}</title>`);
+  html = set(html, /(<meta name="description" content=")[^"]*/, meta.description);
+  html = set(html, /(<meta property="og:title" content=")[^"]*/, meta.title);
+  html = set(html, /(<meta property="og:description" content=")[^"]*/, meta.description);
+  html = set(html, /(<link rel="canonical" href=")[^"]*/, url);
+  html = set(html, /(<meta property="og:url" content=")[^"]*/, url);
+  html = set(html, /(<meta property="og:image" content=")[^"]*/, SITE + (meta.image || DEFAULT_SHARE_IMAGE));
+  const schema = pageSchema(path, url).map(item => `<script type="application/ld+json">${JSON.stringify(item).replace(/</g, '\\u003c')}</script>`).join('');
+  html = html.replace('</head>', () => `${schema}</head>`);
+  const body = `<div class="prerender"><main>${pageBody(path)}</main>${nav}<p>Email ${link(`mailto:${brand.email}`, brand.email)}</p></div>`;
+  if (!html.includes('<div id="root"></div>')) throw new Error('App root missing from template');
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+  const folder = 'dist' + (path === '/' ? '' : path);
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(`${folder}/index.html`, html);
+}
+writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + paths.map(path => `<url><loc>${SITE}${path === '/' ? '/' : `${path}/`}</loc><lastmod>${LAST_UPDATED}</lastmod></url>`).join('') + '</urlset>');
+
+// Static fallbacks for hosts that do not read .htaccess; Apache answers these with a 301 first.
+for (const [alias, target] of Object.entries({ services: '/work/#capabilities', about: '/studio/', 'services/print-design': '/services/print-packaging/', 'services/books-educational-design': '/services/book-design/', 'services/game-art-assets': '/services/game-art-3d/' })) {
+  mkdirSync(`dist/${alias}`, { recursive: true });
+  writeFileSync(`dist/${alias}/index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${target}"><link rel="canonical" href="${SITE}${target.split('#')[0]}"><title>Opening Amaanity</title></head><body><a href="${target}">Continue to Amaanity</a></body></html>`);
+}
+console.log(`Prepared ${paths.length} static pages with full text, metadata and structured data.`);
