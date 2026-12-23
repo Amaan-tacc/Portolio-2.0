@@ -1,7 +1,8 @@
 import { responsiveImage } from '../lib/responsiveImage';
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { IntroVideo } from './IntroVideo';
 import { DEFAULT_SITE_COPY, STUDIO_BRAND } from '../data/studioData';
 import { CaseStudy, SiteCopyConfig, StudioBrandConfig } from '../types/studio';
 
@@ -173,12 +174,12 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
             scale: cardScale,
             borderRadius: cardRadius,
           }}
-          className="max-w-[1380px] mx-auto p-2 sm:p-3.5 bg-white/55 dark:bg-white/[0.06] backdrop-blur-2xl border border-black/10 dark:border-white/15 ring-1 ring-inset ring-white/50 dark:ring-white/12 shadow-2xl will-change-transform origin-top"
+          className="max-w-[min(1380px,calc(84svh*16/9))] mx-auto p-2 sm:p-3.5 bg-white/55 dark:bg-white/[0.06] backdrop-blur-2xl border border-black/10 dark:border-white/15 ring-1 ring-inset ring-white/50 dark:ring-white/12 shadow-2xl will-change-transform origin-top"
         >
-          <button
+          {hasIntroVideo ? <IntroVideo src={brand.introVideoUrl!} /> : <button
             type="button"
             onClick={onOpenShowreel}
-            aria-label={hasIntroVideo ? 'Watch the introduction video from Muhammad Amaan' : 'Explore our services in the interactive overview'}
+            aria-label="Explore our services in the interactive overview"
             className="group relative block w-full h-[38vh] min-h-[250px] sm:h-[72vh] sm:min-h-[460px] max-h-[740px] rounded-[20px] sm:rounded-[28px] bg-[#111318] overflow-hidden cursor-pointer text-left"
           >
             {/* Atmospheric Dark Architectural Stage with Subtle Gold Lighting */}
@@ -212,11 +213,10 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
               </span>
               <span className="flex items-center gap-4 sm:mt-8">
                 <span className="w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0 rounded-full bg-white text-[#1C1D1E] flex items-center justify-center shadow-2xl group-hover:scale-105 group-hover:bg-[#F8B033] transition-all duration-300 ease-out">
-                  {hasIntroVideo ? <Play className="w-6 h-6 fill-current ml-0.5" /> : <ArrowUpRight className="w-6 h-6" />}
+                  <ArrowUpRight className="w-6 h-6" />
                 </span>
                 <span className="hidden sm:block text-white">
-                  <span className="block text-base font-semibold">{hasIntroVideo ? copy.videoBadgeLabel : 'Explore our services'}</span>
-                  {hasIntroVideo && <span className="block text-sm text-white/60">41 seconds</span>}
+                  <span className="block text-base font-semibold">Explore our services</span>
                 </span>
               </span>
             </div>
@@ -225,14 +225,14 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
             <div className="sm:hidden absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-4 text-white">
               <div className="rounded-xl sm:rounded-2xl bg-black/45 backdrop-blur-xl ring-1 ring-inset ring-white/18 px-3 sm:px-4 py-2 sm:py-2.5 max-w-md">
                 <div className="text-[9px] sm:text-xs font-semibold uppercase tracking-widest text-[#429AD4]">
-                  {hasIntroVideo ? copy.videoEyebrow : `Services overview · ${brand.founderName}`}
+                  {`Services overview · ${brand.founderName}`}
                 </div>
                 <div className="font-display text-xs sm:text-lg font-bold tracking-tight mt-0.5">
                   {copy.videoHeadline}
                 </div>
               </div>
             </div>
-          </button>
+          </button>}
         </motion.div>
       </div>
     </section>
