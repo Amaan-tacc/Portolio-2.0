@@ -18,7 +18,7 @@ export const GUIDES: Article[] = [
     sections: [
       {
         heading: 'What a brand identity costs in 2026',
-        body: 'We compared the price guides listed at the end of this page. They mostly come from companies that sell design, so treat them as a rough map. Where they disagree, the table shows the wider range.',
+        body: 'We compared the price guides listed at the end of this page. They mostly come from companies that sell design, so treat them as a rough map. Where they disagree, the table shows the range most of them share, so you will find some prices outside it.',
         table: {
           head: ['What you buy', 'Typical price', 'Who usually does it'],
           rows: [
