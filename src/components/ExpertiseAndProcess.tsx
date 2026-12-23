@@ -53,7 +53,6 @@ export const ServicesSection: React.FC<ExpertiseAndProcessProps> = ({onScopeServ
               className="lg:col-span-4 lg:sticky lg:top-28"
             >
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#68696A] dark:text-white/55 mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#429AD4]" aria-hidden="true" />
                 <span>{copy.specialtiesEyebrow}</span>
               </div>
               <h2 className="font-display text-[clamp(2rem,4.5vw,3.85rem)] font-bold leading-[1.0] tracking-[-0.038em] text-balance">
@@ -211,8 +210,6 @@ export const StudioAbout: React.FC<ExpertiseAndProcessProps> = ({brand=STUDIO_BR
 
             <div className="lg:col-span-8 space-y-3 sm:space-y-4 text-center lg:text-left">
               <div className="inline-flex items-center justify-center lg:justify-start gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#68696A] dark:text-white/55">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F8B033]" aria-hidden="true" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#429AD4]" aria-hidden="true" />
                 <span>{copy.aboutEyebrow}</span>
               </div>
               <h2 className="font-display text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1C1D1E] dark:text-white">
@@ -234,7 +231,6 @@ export const StudioAbout: React.FC<ExpertiseAndProcessProps> = ({brand=STUDIO_BR
 
               <div className="pt-3 sm:pt-4 border-t border-black/10 dark:border-white/12 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#68696A] dark:text-white/50">
                 <span className="inline-flex items-center gap-1.5 text-[#429AD4]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#429AD4]" aria-hidden="true" />
                   <span>{copy.aboutFocusLabel}</span>
                 </span>
                 <span className="text-[#1C1D1E] dark:text-white/85">

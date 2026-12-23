@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import { MessageCircle, Layers, FolderCheck } from 'lucide-react';
-import { ProcessFlow } from '../components/ProcessFlow';
 import { responsiveImage } from '../lib/responsiveImage';
 import type { PageProps } from './shared';
 export default function StudioPage({content,onOpenBrief}:PageProps) {
@@ -15,7 +14,6 @@ export default function StudioPage({content,onOpenBrief}:PageProps) {
    [Layers,'The right team','Specialists chosen for your project.'],
    [FolderCheck,'Ready to use','Organized source files and final exports.'],
   ].map(([Icon,title,text]:any)=><div key={title}><Icon aria-hidden="true" size={24}/><h2>{title}</h2><p>{text}</p></div>)}</section>
-  <section id="process" className="studio-process studio-container"><div className="studio-section-heading"><p className="studio-eyebrow">How we work</p><h2>How it works.</h2></div><ProcessFlow steps={content.processSteps}/></section>
   <section id="contact" className="studio-contact studio-container"><div><p className="studio-eyebrow">Start a conversation</p><h2>What are you<br/>working on?</h2><p>Share your idea, references and timeline.</p><button onClick={()=>onOpenBrief()} className="studio-button studio-button--gold">Send a brief</button></div><div className="studio-contact-details"><span>Prefer to talk first?</span><a href={`mailto:${b.email}`}>{b.email}</a><a href={b.whatsappUrl} target="_blank" rel="noreferrer">Message on WhatsApp</a><a href={`tel:${b.phone.replace(/\s/g,'')}`}>{b.phone}</a><p>Working online with clients worldwide</p><div><a href={b.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a><a href={b.instagramUrl} target="_blank" rel="noreferrer">Instagram</a><a href="https://www.youtube.com/@amaanity" target="_blank" rel="noreferrer">YouTube</a></div></div></section>
  </>;
 }

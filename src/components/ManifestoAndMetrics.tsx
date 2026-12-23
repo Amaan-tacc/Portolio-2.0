@@ -155,7 +155,7 @@ export const ManifestoAndMetrics: React.FC<ManifestoAndMetricsProps> = React.mem
                 className={`rounded-[22px] sm:rounded-[30px] p-4 sm:p-8 text-[#1C1D1E] flex flex-col justify-between min-h-[155px] sm:min-h-[240px] ring-1 ring-inset ring-white/45 will-change-transform shadow-sm hover:shadow-xl transition-shadow duration-300 ${metric.offsetClass}`}
               >
                 <div className="font-display text-[clamp(1.95rem,5.5vw,4.5rem)] font-bold leading-none tracking-[-0.04em]">
-                  <AnimatedCounter target={metric.targetNumber} suffix={metric.suffix} />
+                  {metric.value ?? <AnimatedCounter target={metric.targetNumber} suffix={metric.suffix} />}
                 </div>
 
                 <div>

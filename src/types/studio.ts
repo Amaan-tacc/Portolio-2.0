@@ -15,6 +15,8 @@ export interface StudioMetric {
   id: string;
   targetNumber: number;
   suffix: string;
+  /** Shown instead of the animated number. */
+  value?: string;
   label: string;
   detail: string;
   bgHex: string;

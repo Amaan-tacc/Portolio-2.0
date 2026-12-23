@@ -82,7 +82,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
                 className="group/roll relative inline-grid overflow-hidden whitespace-nowrap align-top cursor-pointer"
               >
                 <span
-                  className={`col-start-1 row-start-1 block transition-transform duration-400 ease-out group-hover/roll:-translate-y-full text-[#B36B00] dark:text-[#F8B033] ${
+                  className={`col-start-1 row-start-1 block transition-transform duration-400 ease-out group-hover/roll:-translate-y-full text-[#F8B033] ${
                     headingRolled ? '-translate-y-full' : ''
                   }`}
                 >
@@ -90,7 +90,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`col-start-1 row-start-1 block transition-transform duration-400 ease-out group-hover/roll:translate-y-0 text-[#1D6FA5] dark:text-[#429AD4] ${
+                  className={`col-start-1 row-start-1 block transition-transform duration-400 ease-out group-hover/roll:translate-y-0 text-[#429AD4] ${
                     headingRolled ? 'translate-y-0' : 'translate-y-full'
                   }`}
                 >
@@ -101,7 +101,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
           </h1>
 
           <p
-            className="mt-6 sm:mt-8 max-w-xl mx-auto text-sm sm:text-xl text-[#434445] dark:text-white/70"
+            className="mt-6 sm:mt-8 max-w-xl mx-auto text-balance text-sm sm:text-xl text-[#434445] dark:text-white/70"
           >
             {copy.heroSubtitle}
           </p>
@@ -201,28 +201,26 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 sm:bg-gradient-to-r sm:from-black/80 sm:via-black/35 sm:to-transparent" />
 
-            {/* Centered Play Button */}
-            <div className="absolute inset-0 flex flex-col items-end justify-start sm:items-center sm:justify-center p-4 sm:p-6 text-center">
-              <div className="relative flex items-center justify-center">
-                <span
-                  aria-hidden="true"
-                  className="absolute w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-[#F8B033]/20 animate-ping"
-                  style={{ animationDuration: '2.6s' }}
-                />
-                <span className="relative w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-white/80 backdrop-blur-2xl ring-2 ring-inset ring-white/75 text-[#1C1D1E] flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-[#F8B033] transition-all duration-350 ease-out">
-                  {hasIntroVideo ? <Play className="w-6 h-6 sm:w-8 sm:h-8 fill-current ml-0.5 sm:ml-1" /> : <ArrowUpRight className="w-6 h-6 sm:w-8 sm:h-8" />}
+            {/* Introduction beside the portrait; phones keep the play button clear of the face */}
+            <div className="absolute inset-0 flex flex-col items-end justify-start p-4 sm:items-start sm:justify-center sm:p-10 lg:p-16">
+              <span className="hidden sm:block max-w-[46%]">
+                <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#F8B033]">{copy.videoEyebrow}</span>
+                <span className="mt-4 block font-display text-[clamp(2.25rem,5vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.045em] text-white">Hi, I’m Amaan.</span>
+                <span className="mt-4 block max-w-[24rem] text-base lg:text-lg leading-relaxed text-white/75">I help businesses look the part, from the first logo to the finished box.</span>
+              </span>
+              <span className="flex items-center gap-4 sm:mt-8">
+                <span className="w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0 rounded-full bg-white text-[#1C1D1E] flex items-center justify-center shadow-2xl group-hover:scale-105 group-hover:bg-[#F8B033] transition-all duration-300 ease-out">
+                  {hasIntroVideo ? <Play className="w-6 h-6 fill-current ml-0.5" /> : <ArrowUpRight className="w-6 h-6" />}
                 </span>
-              </div>
-
-              <div className="mt-4 sm:mt-5 hidden sm:inline-flex items-center gap-2 rounded-full bg-black/50 backdrop-blur-xl ring-1 ring-inset ring-white/20 px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-white">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F8B033]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#429AD4]" />
-                <span>{hasIntroVideo ? copy.videoBadgeLabel : 'Explore our services'}</span>
-              </div>
+                <span className="hidden sm:block text-white">
+                  <span className="block text-base font-semibold">{hasIntroVideo ? copy.videoBadgeLabel : 'Explore our services'}</span>
+                  {hasIntroVideo && <span className="block text-sm text-white/60">41 seconds</span>}
+                </span>
+              </span>
             </div>
 
             {/* Bottom Corner Founder Video Caption */}
-            <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-7 sm:left-7 sm:right-7 flex items-end justify-between gap-4 text-white">
+            <div className="sm:hidden absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-4 text-white">
               <div className="rounded-xl sm:rounded-2xl bg-black/45 backdrop-blur-xl ring-1 ring-inset ring-white/18 px-3 sm:px-4 py-2 sm:py-2.5 max-w-md">
                 <div className="text-[9px] sm:text-xs font-semibold uppercase tracking-widest text-[#429AD4]">
                   {hasIntroVideo ? copy.videoEyebrow : `Services overview · ${brand.founderName}`}
@@ -231,10 +229,6 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
                   {copy.videoHeadline}
                 </div>
               </div>
-              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-black/40 backdrop-blur-xl ring-1 ring-inset ring-white/15 px-3.5 py-2 text-xs font-semibold text-white/85 group-hover:text-white group-hover:bg-black/60 transition-all duration-300 ease-out">
-                <span>{hasIntroVideo ? copy.videoCtaLabel : 'Explore services'}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#F8B033] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
             </div>
           </button>
         </motion.div>

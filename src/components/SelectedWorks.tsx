@@ -266,7 +266,6 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
           <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-black/10 dark:border-white/12">
             <div className="shrink-0">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#1D6FA5] dark:text-[#F8B033] mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#429AD4]" aria-hidden="true" />
                 <span>{copy.workEyebrow}</span>
               </div>
               <h2 className="font-display text-[clamp(1.85rem,4.2vw,3.9rem)] font-bold leading-[1.0] tracking-[-0.038em] text-balance">
@@ -359,7 +358,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = React.memo(({
 
         <div className="marquee-mask overflow-hidden py-3">
           <motion.div style={{ x: reelShiftX }} className="will-change-transform">
-        <div ref={stripRef} data-lenis-prevent role="region" aria-label="Project image gallery" tabIndex={0}
+        <div ref={stripRef} data-lenis-prevent-horizontal role="region" aria-label="Project image gallery" tabIndex={0}
           onKeyDown={e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); scrollArchive(e.key === 'ArrowRight' ? 1 : -1); } }}
           onPointerEnter={e => { if (e.pointerType === 'mouse') archive.hover(true); }}
           onFocusCapture={e => { archive.focus((e.target as HTMLElement).matches(':focus-visible')); }}

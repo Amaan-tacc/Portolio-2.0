@@ -118,8 +118,6 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
             {/* Top Bar */}
             <div className="flex items-center justify-between gap-4 px-4 sm:px-7 py-3.5 sm:py-4 bg-white/[0.04] backdrop-blur-2xl border-b border-white/10">
               <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                <span className="w-2 h-2 rounded-full bg-[#F8B033] shrink-0" />
-                <span className="w-2 h-2 rounded-full bg-[#429AD4] shrink-0" />
                 <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-white/80 truncate ml-1">
                   Meet Muhammad Amaan
                 </span>
