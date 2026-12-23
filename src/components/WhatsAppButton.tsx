@@ -4,7 +4,7 @@ export const WhatsAppIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-/** Computers only; on phones WhatsApp sits in the MobileDock. */
+/** Floats bottom right; on phones it sits just above the MobileDock. */
 export const WhatsAppButton = ({ href }: { href: string }) => (
   <a
     href={href}
@@ -12,7 +12,7 @@ export const WhatsAppButton = ({ href }: { href: string }) => (
     rel="noreferrer"
     aria-label="Message us on WhatsApp (opens in a new tab)"
     title="Message us on WhatsApp"
-    className="fixed bottom-6 right-6 z-40 hidden md:grid place-items-center w-14 h-14 rounded-full bg-[#1C1D1E] text-white dark:bg-white dark:text-[#1C1D1E] border border-black/10 dark:border-white/14 shadow-2xl hover:bg-[#F8B033] hover:text-[#1C1D1E] dark:hover:bg-[#F8B033] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F8B033] transition-colors duration-300 ease-out print:hidden"
+    className="fixed bottom-[84px] right-3 md:bottom-6 md:right-6 z-40 grid place-items-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#1C1D1E] text-white dark:bg-white dark:text-[#1C1D1E] border border-black/10 dark:border-white/14 shadow-2xl hover:bg-[#F8B033] hover:text-[#1C1D1E] dark:hover:bg-[#F8B033] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F8B033] transition-colors duration-300 ease-out print:hidden"
   >
     <WhatsAppIcon className="w-6 h-6" />
   </a>

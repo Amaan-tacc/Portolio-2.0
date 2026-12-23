@@ -44,7 +44,7 @@ export const FooterCTA: React.FC<FooterCTAProps> = React.memo(({
       id="studio-footer"
       ref={footerRef}
       style={{ scale: footerScale, y: footerY }}
-      className="relative overflow-clip studio-dark-band text-white rounded-t-[28px] md:rounded-t-[56px] pt-12 sm:pt-22 pb-28 md:pb-10 origin-bottom will-change-transform border-t border-white/12 ring-1 ring-inset ring-white/10"
+      className="relative overflow-clip studio-dark-band text-white rounded-t-[28px] md:rounded-t-[56px] pt-12 sm:pt-22 pb-38 md:pb-10 origin-bottom will-change-transform border-t border-white/12 ring-1 ring-inset ring-white/10"
     >
       <div
         aria-hidden="true"

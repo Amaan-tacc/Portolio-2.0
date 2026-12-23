@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
             onClick={onToggleDark}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={isDark ? 'Light mode' : 'Dark mode'}
-            className="studio-nav-theme hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/55 dark:bg-white/[0.08] backdrop-blur-2xl border border-black/10 dark:border-white/14 ring-1 ring-inset ring-white/45 dark:ring-white/10 text-[#1C1D1E] dark:text-[#F8B033] hover:bg-white/85 dark:hover:bg-white/18 hover:scale-105 active:scale-95 transition-all duration-300 ease-out cursor-pointer shadow-xs"
+            className="studio-nav-theme inline-flex items-center justify-center w-11 h-11 md:w-9 md:h-9 rounded-full bg-white/55 dark:bg-white/[0.08] backdrop-blur-2xl border border-black/10 dark:border-white/14 ring-1 ring-inset ring-white/45 dark:ring-white/10 text-[#1C1D1E] dark:text-[#F8B033] hover:bg-white/85 dark:hover:bg-white/18 hover:scale-105 active:scale-95 transition-all duration-300 ease-out cursor-pointer shadow-xs"
           >
             <motion.span
               key={isDark ? 'sun' : 'moon'}
@@ -102,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
           <button
             type="button"
             onClick={onOpenBrief}
-            className="studio-nav-cta group inline-flex items-center gap-1.5 rounded-full bg-[#1C1D1E]/88 dark:bg-white/90 backdrop-blur-xl ring-1 ring-inset ring-white/20 dark:ring-black/10 text-white dark:text-[#1C1D1E] px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold hover:bg-[#F8B033] dark:hover:bg-[#F8B033] hover:text-[#1C1D1E] hover:scale-[1.03] active:scale-[0.97] hover:shadow-md transition-all duration-300 ease-out cursor-pointer whitespace-nowrap shadow-xs"
+            className="studio-nav-cta group hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#1C1D1E]/88 dark:bg-white/90 backdrop-blur-xl ring-1 ring-inset ring-white/20 dark:ring-black/10 text-white dark:text-[#1C1D1E] px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold hover:bg-[#F8B033] dark:hover:bg-[#F8B033] hover:text-[#1C1D1E] hover:scale-[1.03] active:scale-[0.97] hover:shadow-md transition-all duration-300 ease-out cursor-pointer whitespace-nowrap shadow-xs"
           >
             <span>Let’s Talk</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

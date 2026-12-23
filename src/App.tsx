@@ -331,10 +331,7 @@ export default function App() {
 
             <WhatsAppButton href={siteContent.brand.whatsappUrl} />
             <MobileDock
-              whatsappUrl={siteContent.brand.whatsappUrl}
               currentPath={route.pathname}
-              isDark={isDark}
-              onToggleDark={toggleTheme}
               onOpenBrief={openBrief}
             />
 
