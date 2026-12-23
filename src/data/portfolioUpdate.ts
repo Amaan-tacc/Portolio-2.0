@@ -15,8 +15,8 @@ const additions: CaseStudy[] = [
 const REMOVED = new Set(['team-trancio-siciliano','team-branding-in-motion','technical-guides','team-porcelain-study','team-product-in-focus','team-made-for-the-road','team-saber-pixel','team-solitaire-ui','team-learning-through-character','team-monster-of-land']);
 export const isRemovedProject = (id: string) => REMOVED.has(id);
 
-/** Real client work shown on the home page, independent of the portfolio order. */
-export const HOME_PROJECTS = ['westvue-identity','far-organics-packaging','creating-talents','de-fontein-print'];
+/** Work shown on the home page, independent of the portfolio order. */
+export const HOME_PROJECTS = ['westvue-identity','ennoshi-bluoom-print','creating-talents','de-fontein-print'];
 
 /** Order of "All work". Each category keeps the same relative order. */
 const PROJECT_ORDER = ['westvue-identity','creating-talents','team-the-clean-genius','team-fear-of-failure','de-fontein-print','team-zia-chicken','team-helmet-concept','ennoshi-bluoom-print','team-thunder-birds','team-glacier-canyon','team-meras-e-zil','bluoom-identity','game-art-pipeline','copacetic-identity','team-mascotboy','quickgrade-product','cafe-menu-design','team-cat-clinic-at-cherry-hill','team-corner-supermarket','team-bolter-auto-service','far-organics-packaging','team-dragon-village','team-urban-neighbourhood','team-boulder','team-illustration-lettering','team-fashion-districts','team-onetrip'];
