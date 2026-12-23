@@ -1,4 +1,4 @@
-import { ReviewRows } from './ReviewRows';
+import { ReviewShots } from './ReviewShots';
 import { ProcessFlow } from './ProcessFlow';
 import { responsiveImage } from '../lib/responsiveImage';
 import React, { useRef, useState } from 'react';
@@ -15,7 +15,6 @@ import {
   PROCESS_STEPS,
   SERVICE_DISCIPLINES,
   STUDIO_BRAND,
-  TESTIMONIALS,
 } from '../data/studioData';
 import {
   NicheId,
@@ -263,7 +262,7 @@ export const StudioAbout: React.FC<ExpertiseAndProcessProps> = ({brand=STUDIO_BR
 
 </div>);
 };
-export const ReviewsSection: React.FC<ExpertiseAndProcessProps> = ({copy=DEFAULT_SITE_COPY,testimonials=TESTIMONIALS}) => (<div>      {/* Section 3: Client Proof */}
+export const ReviewsSection: React.FC<ExpertiseAndProcessProps> = ({copy=DEFAULT_SITE_COPY}) => (<div>      {/* Section 3: Client Proof */}
       <section id="reviews" className="scroll-mt-20 sm:scroll-mt-24 py-12 sm:py-20">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
           <motion.div
@@ -281,6 +280,6 @@ export const ReviewsSection: React.FC<ExpertiseAndProcessProps> = ({copy=DEFAULT
             </h2>
           </motion.div>
 
-          <ReviewRows reviews={testimonials} />
+          <ReviewShots />
         </div>
       </section></div>);
